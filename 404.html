@@ -70,10 +70,28 @@
   }
 
   var root = siteRoot();
+
+  // GitHub Pages matches paths case-sensitively, so /cratervolt 404s while the
+  // real page sits at /CraterVolt. Any directory whose name is not all-lowercase
+  // will eventually be typed in the wrong case, off a slide or from memory, so
+  // map a mis-cased first segment back to its canonical spelling before telling
+  // the visitor there is nothing here.
+  var CANONICAL = ['CraterVolt', 'ACSA'];
+  var rest = location.pathname.indexOf(root) === 0 ? location.pathname.slice(root.length) : '';
+  var seg = rest.split('/')[0];
+  for (var c = 0; c < CANONICAL.length; c++) {
+    if (seg && seg !== CANONICAL[c] && seg.toLowerCase() === CANONICAL[c].toLowerCase()) {
+      var tail = rest.slice(seg.length).replace(/^\/+/, '');
+      location.replace(root + CANONICAL[c] + '/' + tail + location.search + location.hash);
+      return;
+    }
+  }
+
   var ways = [
     ['Home', ''],
     ['Everything here', 'products'],
-    ['Flows', 'flows/']
+    ['Flows', 'flows/'],
+    ['The Lab', 'lab']
   ];
 
   var nav = document.getElementById('ways');

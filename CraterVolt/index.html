@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CraterVolt &middot; LCSI, one plug for every lunar rover &middot; TexFlow</title>
+<meta name="description" content="CraterVolt is a Conrad Challenge project: LCSI, the Lunar Standard Charging Interface, and a network of charge posts that keeps rovers and Lunar Terrain Vehicles moving at the lunar south pole. Dust-immune coupling, a thermal rail, and one handshake every fleet can speak.">
+<meta name="author" content="B. Dyke">
+<meta name="theme-color" content="#05070e">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://texflow.work/CraterVolt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TexFlow">
+<meta property="og:title" content="CraterVolt — one plug for every lunar rover">
+<meta property="og:description" content="LCSI, the Lunar Standard Charging Interface, plus a network of charge posts for the lunar south pole. A Conrad Challenge project.">
+<meta property="og:url" content="https://texflow.work/CraterVolt/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070a12'/%3E%3Cpath d='M54 12 30 56h16l-6 32 28-46H52z' fill='%235be58c'/%3E%3C/svg%3E">
+<style>
+/* Fonts live in this directory on purpose. A competition hall's wifi is the
+   least reliable thing in the room, and nothing on this page should wait on
+   a CDN to become readable. */
+@font-face{font-family:'Inter var';src:url('inter-var.woff2') format('woff2');
+  font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk var';src:url('space-grotesk-var.woff2') format('woff2');
+  font-weight:300 700;font-style:normal;font-display:swap}
+
+:root{
+  /* Electricity is green, the shadowed floor is cyan, the sunlit rim is amber,
+     regolith is the dull tan that gets on everything. */
+  --volt:#5be58c; --volt-deep:#16a34a;
+  --cold:#4cc5fb; --cold-deep:#0a7fc2;
+  --sun:#ffb039;  --sun-deep:#c2740b;
+  --dust:#c2a98d;
+  --warn:#ff6b5a;
+  --ink:#f2f6fd; --ink-2:#c2cde2; --ink-3:#93a1ba;
+  --base:#05070e;
+  --glass:rgba(10,14,24,.74); --glass-2:rgba(16,22,38,.6);
+  --line:rgba(255,255,255,.12); --line-soft:rgba(255,255,255,.07);
+  --sans:'Inter var','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Space Grotesk var','Space Grotesk','Inter var',system-ui,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --r:16px; --r-sm:11px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--base);color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  min-height:100%;position:relative;overflow-x:hidden}
+
+/* A charged pad low on the page, a sunlit rim up top. */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(1000px 600px at 82% -10%, rgba(255,176,57,.14), transparent 68%),
+    radial-gradient(900px 680px at 6% 102%, rgba(91,229,140,.15), transparent 66%),
+    radial-gradient(700px 520px at 46% 44%, rgba(76,197,251,.07), transparent 70%),
+    var(--base)}
+
+.wrap{max-width:1000px;margin:0 auto;padding:1rem 1rem 3rem;
+  padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+
+a{color:var(--volt)}
+::selection{background:rgba(91,229,140,.28)}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px;border-radius:4px}
+
+/* ---- top bar ---- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0 1.4rem}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand b{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.01em}
+.brand span{color:var(--ink-3);font-size:.88rem}
+.up{font-size:.82rem;color:var(--ink-3);text-decoration:none;border:1px solid var(--line);
+  border-radius:999px;padding:.42rem .82rem;white-space:nowrap;transition:.18s}
+.up:hover,.up:focus-visible{color:var(--ink);border-color:var(--volt)}
+
+/* ---- hero ---- */
+.eyebrow{font-family:var(--display);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--volt)}
+h1{font-family:var(--display);font-size:clamp(2rem,8.4vw,3.4rem);font-weight:600;
+  line-height:1.03;letter-spacing:-.018em;margin:.5rem 0 .25rem}
+.sub{font-family:var(--display);font-size:clamp(1rem,4vw,1.3rem);font-weight:400;
+  color:var(--ink-2);letter-spacing:-.01em;margin-bottom:.8rem}
+.sub em{font-style:normal;color:var(--volt)}
+.lede{color:var(--ink-2);font-size:clamp(.97rem,3.6vw,1.12rem);line-height:1.6;max-width:64ch}
+.lede b{color:var(--ink);font-weight:600}
+
+/* One swipeable line of numbers, so the page's first claim fits above the fold. */
+.figs{display:flex;gap:.42rem;margin:1.2rem -1rem 1.4rem;padding:0 1rem;overflow-x:auto;
+  scrollbar-width:none;-ms-overflow-style:none}
+.figs::-webkit-scrollbar{display:none}
+.fig{flex:none;background:var(--glass-2);border:1px solid var(--line-soft);border-radius:999px;
+  padding:.44rem .84rem;white-space:nowrap;font-size:.76rem;color:var(--ink-3)}
+.fig b{font-family:var(--display);font-weight:600;font-size:.86rem;color:var(--ink)}
+.fig.v b{color:var(--volt)} .fig.s b{color:var(--sun)} .fig.c b{color:var(--cold)}
+
+.jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 2.4rem}
+.jump a{font-size:.78rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);
+  border-radius:999px;padding:.4rem .78rem;transition:.18s;background:var(--glass-2)}
+.jump a:hover,.jump a:focus-visible{color:var(--ink);border-color:var(--volt)}
+
+/* ---- sections ---- */
+section{margin:0 0 3.2rem;scroll-margin-top:1rem}
+.sec-n{font-family:var(--display);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:.4rem}
+.sec-n i{font-style:normal;color:var(--volt);margin-right:.5rem}
+h2{font-family:var(--display);font-size:clamp(1.4rem,5.6vw,2rem);font-weight:600;
+  line-height:1.12;letter-spacing:-.014em;margin-bottom:.6rem}
+h3{font-family:var(--display);font-size:clamp(1.05rem,4.2vw,1.22rem);font-weight:600;
+  line-height:1.2;margin:0 0 .4rem}
+.sec-lede{color:var(--ink-2);font-size:clamp(.94rem,3.4vw,1.04rem);line-height:1.62;max-width:66ch}
+section p+p{margin-top:.8rem}
+.body{color:var(--ink-2);font-size:.95rem;line-height:1.64;max-width:66ch}
+.body b,.sec-lede b{color:var(--ink);font-weight:600}
+
+/* ---- cards ---- */
+.cards{display:grid;gap:.85rem;margin-top:1.3rem}
+@media(min-width:720px){.cards.three{grid-template-columns:repeat(3,1fr)}
+  .cards.two{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;background:var(--glass);border:1px solid var(--line);
+  border-radius:var(--r);padding:1.05rem 1.1rem 1.1rem;--accent:var(--volt)}
+.card::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--accent);opacity:.85}
+.card .n{font-family:var(--display);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.3rem}
+.card p{color:var(--ink-2);font-size:.9rem;line-height:1.56}
+.card p+p{margin-top:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem}
+.chip{font-size:.71rem;color:var(--ink-3);border:1px solid var(--line-soft);border-radius:999px;
+  padding:.24rem .6rem;background:var(--glass-2);white-space:nowrap}
+
+/* ---- figures ---- */
+figure{margin:1.4rem 0 0;background:var(--glass);border:1px solid var(--line);
+  border-radius:var(--r);padding:1rem .85rem .9rem;overflow:hidden}
+figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:.8rem;padding-top:.75rem;border-top:1px solid var(--line-soft);
+  color:var(--ink-3);font-size:.81rem;line-height:1.55}
+figcaption b{color:var(--ink-2);font-weight:600}
+.dlabel{font-family:var(--display);font-size:11px;font-weight:500;fill:var(--ink-3)}
+.dlabel.k{fill:var(--ink)}
+.dnum{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.dtitle{font-family:var(--display);font-size:12.5px;font-weight:600;fill:var(--ink);
+  letter-spacing:.06em;text-transform:uppercase}
+
+/* ---- tables ---- */
+.tscroll{margin:1.3rem -1rem 0;padding:0 1rem;overflow-x:auto;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.86rem}
+caption{text-align:left;color:var(--ink-3);font-size:.8rem;padding-bottom:.6rem}
+th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid var(--line-soft);
+  vertical-align:top;line-height:1.45}
+thead th{font-family:var(--display);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--ink-3);border-bottom:1px solid var(--line);white-space:nowrap}
+tbody th{font-weight:500;color:var(--ink-2);white-space:nowrap}
+td{color:var(--ink-2)}
+td b{color:var(--ink);font-weight:600}
+td code,.body code,.card code{font-family:var(--mono);font-size:.84em;color:var(--volt);
+  background:rgba(91,229,140,.1);padding:.1em .38em;border-radius:5px}
+.col-1{color:var(--volt)} .col-2{color:var(--cold)} .col-3{color:var(--sun)}
+thead th.col-1,thead th.col-2,thead th.col-3{color:inherit}
+thead th b{display:block;font-size:.84rem;letter-spacing:0;text-transform:none}
+thead th.col-1 b{color:var(--volt)} thead th.col-2 b{color:var(--cold)} thead th.col-3 b{color:var(--sun)}
+
+/* ---- the session ladder ----
+   An HTML ladder rather than an SVG sequence diagram: the step labels are long,
+   they have to reflow on a phone, and a screen reader should read them in order. */
+.ladder{list-style:none;margin:1.4rem 0 0;counter-reset:step}
+.ladder li{position:relative;counter-increment:step;padding:0 0 1.15rem 3.1rem}
+.ladder li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;
+  width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:.76rem;color:var(--volt);
+  background:var(--glass-2);border:1px solid var(--line)}
+/* The rail that makes it read as a sequence. */
+.ladder li::after{content:'';position:absolute;left:1.05rem;top:2.25rem;bottom:.2rem;width:1px;
+  background:linear-gradient(var(--line),var(--line-soft))}
+.ladder li:last-child{padding-bottom:0}
+.ladder li:last-child::after{display:none}
+.ladder .who{font-family:var(--display);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-3);display:flex;align-items:center;gap:.4rem;margin-bottom:.15rem}
+.ladder .who em{font-style:normal;color:var(--volt)}
+.ladder .msg{font-family:var(--mono);font-size:.84rem;color:var(--ink);letter-spacing:.02em}
+.ladder p{color:var(--ink-2);font-size:.88rem;line-height:1.55;margin-top:.22rem;max-width:62ch}
+.ladder li.gate::before{color:var(--warn);border-color:rgba(255,107,90,.4)}
+.ladder li.gate .msg{color:var(--warn)}
+
+/* ---- calculator ---- */
+.calc{margin-top:1.4rem;background:var(--glass);border:1px solid var(--line);
+  border-radius:var(--r);padding:1.1rem}
+.calc-grid{display:grid;gap:1rem}
+@media(min-width:760px){.calc-grid{grid-template-columns:1fr 1fr;gap:1.4rem}}
+.field{margin-bottom:.95rem}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;
+  font-size:.83rem;color:var(--ink-2);margin-bottom:.4rem}
+.field label output{font-family:var(--mono);font-size:.84rem;color:var(--volt);
+  background:rgba(91,229,140,.1);padding:.1em .45em;border-radius:5px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;
+  cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:999px;
+  background:linear-gradient(90deg,var(--volt-deep),var(--volt))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+  width:20px;height:20px;border-radius:50%;background:var(--ink);margin-top:-8px;
+  border:3px solid var(--volt-deep);box-shadow:0 1px 6px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;
+  background:linear-gradient(90deg,var(--volt-deep),var(--volt))}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);
+  border:3px solid var(--volt-deep)}
+.readout{background:var(--glass-2);border:1px solid var(--line-soft);border-radius:var(--r-sm);
+  padding:.9rem}
+.rrow{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;
+  padding:.42rem 0;border-bottom:1px solid var(--line-soft);font-size:.86rem;color:var(--ink-3)}
+.rrow:last-of-type{border-bottom:none}
+.rrow b{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.verdict{margin-top:.75rem;border-radius:var(--r-sm);padding:.7rem .85rem;font-size:.86rem;
+  line-height:1.5;border:1px solid}
+.verdict b{font-family:var(--display);display:block;font-size:.92rem;margin-bottom:.15rem}
+.verdict.ok{background:rgba(91,229,140,.1);border-color:rgba(91,229,140,.35);color:var(--ink-2)}
+.verdict.ok b{color:var(--volt)}
+.verdict.thin{background:rgba(255,176,57,.1);border-color:rgba(255,176,57,.35);color:var(--ink-2)}
+.verdict.thin b{color:var(--sun)}
+.verdict.bad{background:rgba(255,107,90,.1);border-color:rgba(255,107,90,.35);color:var(--ink-2)}
+.verdict.bad b{color:var(--warn)}
+.calc-note{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line-soft);
+  color:var(--ink-3);font-size:.79rem;line-height:1.55}
+.calc-note code{font-family:var(--mono);color:var(--ink-2)}
+
+/* ---- roadmap ---- */
+.road{list-style:none;margin:1.3rem 0 0;display:grid;gap:.7rem}
+.road li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;
+  background:var(--glass);border:1px solid var(--line);border-radius:var(--r-sm);padding:.85rem .95rem}
+.road .trl{font-family:var(--mono);font-size:.7rem;color:var(--ink-3);border:1px solid var(--line);
+  border-radius:999px;padding:.26rem .55rem;white-space:nowrap;margin-top:.1rem}
+.road li.now{border-color:rgba(91,229,140,.4)}
+.road li.now .trl{color:var(--volt);border-color:rgba(91,229,140,.4)}
+.road h3{font-size:1rem;margin-bottom:.22rem}
+.road p{color:var(--ink-2);font-size:.88rem;line-height:1.55}
+
+/* ---- team ----
+   A card is now just a name, so the grid reflows on its own rather than through
+   a breakpoint per column count: one up on a phone, five across on a wide screen. */
+.team{display:grid;gap:.7rem;margin-top:1.3rem;
+  grid-template-columns:repeat(auto-fit,minmax(166px,1fr))}
+.member{background:var(--glass);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:.95rem .8rem;text-align:center}
+.member .nm{font-family:var(--display);font-size:1rem;font-weight:600;color:var(--ink);
+  letter-spacing:-.005em;line-height:1.25}
+
+/* ---- open questions ---- */
+.qs{list-style:none;margin:1.2rem 0 0;display:grid;gap:.6rem}
+.qs li{position:relative;padding-left:1.5rem;color:var(--ink-2);font-size:.92rem;line-height:1.58}
+.qs li::before{content:'?';position:absolute;left:0;top:0;font-family:var(--display);
+  font-weight:600;color:var(--sun)}
+.qs li b{color:var(--ink)}
+
+/* ---- callout ---- */
+.note{margin-top:1.3rem;background:var(--glass-2);border:1px solid var(--line);
+  border-left:3px solid var(--sun);border-radius:var(--r-sm);padding:.9rem 1rem;
+  color:var(--ink-2);font-size:.89rem;line-height:1.58}
+.note b{color:var(--ink);font-weight:600}
+
+/* ---- footer ---- */
+footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);
+  color:var(--ink-3);font-size:.81rem;line-height:1.62}
+footer p+p{margin-top:.7rem}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover,footer a:focus-visible{color:var(--ink);border-color:var(--volt)}
+.url{font-family:var(--mono);color:var(--volt)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="/"><img src="/texflowlogo.png" alt="TexFlow"><b>TexFlow</b><span>/ CraterVolt</span></a>
+    <a class="up" href="/lab">&larr; The Lab</a>
+  </div>
+
+  <header>
+    <p class="eyebrow">Conrad Challenge &middot; Aerospace &amp; Aviation</p>
+    <h1>CraterVolt</h1>
+    <p class="sub">One plug for every rover on the <em>Moon</em>.</p>
+    <p class="lede">
+      Artemis will put more driving machines on the lunar south pole than every mission before it
+      combined &mdash; crew terrain vehicles, prospecting rovers, cargo haulers, landers from four
+      space agencies. Each one arrives with its own battery, its own connector, and its own idea of
+      what a charging handshake looks like. CraterVolt is two things: <b>LCSI</b>, an open
+      <b>Lunar Standard Charging Interface</b>, and a network of charge posts along the illuminated
+      crater rims that any LCSI-conformant vehicle can pull into and leave full.
+    </p>
+
+    <div class="figs" aria-label="Headline figures">
+      <span class="fig v"><b>120 V</b> DC rover bus</span>
+      <span class="fig v"><b>3.3 kW</b> dust-immune pad</span>
+      <span class="fig c"><b>12 kW</b> conducted probe</span>
+      <span class="fig"><b>0</b> mating parts in Mode 1</span>
+      <span class="fig s"><b>500 W</b> thermal rail</span>
+      <span class="fig c"><b>100 K</b> cold-start survivable</span>
+    </div>
+
+    <nav class="jump" aria-label="On this page">
+      <a href="#problem">The problem</a>
+      <a href="#lcsi">The standard</a>
+      <a href="#coupling">The coupling head</a>
+      <a href="#session">The handshake</a>
+      <a href="#network">The network</a>
+      <a href="#reach">Spacing calculator</a>
+      <a href="#power">Where the power comes from</a>
+      <a href="#business">How it pays for itself</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#open">Open questions</a>
+      <a href="#team">Team</a>
+    </nav>
+  </header>
+
+  <main>
+
+  <!-- ============================ THE PROBLEM ============================ -->
+  <section id="problem">
+    <p class="sec-n"><i>01</i> The problem</p>
+    <h2>Three problems that all turn out to be one interface</h2>
+    <p class="sec-lede">
+      Lunar surface mobility is being built fleet by fleet, and nobody owns the gap between the
+      fleets. That gap is where rovers will strand.
+    </p>
+
+    <div class="cards three">
+      <article class="card" style="--accent:var(--ink)">
+        <p class="n">Fragmentation</p>
+        <h3>A fleet with no common plug</h3>
+        <p>
+          In April 2024 NASA selected three teams &mdash; Intuitive Machines, Lunar Outpost and
+          Venturi Astrolab &mdash; to mature Lunar Terrain Vehicle designs, with one to be picked
+          for a demonstration ahead of Artemis&nbsp;V. Around them sit CLPS payload rovers,
+          international pressurised rovers, and commercial prospectors, each designing its own
+          charge port right now.
+        </p>
+        <p>
+          Earth took fifteen years and three incompatible standards to learn this lesson, and could
+          afford to, because an adapter is a part you buy in a shop. On the Moon an adapter costs a
+          launch and an hour of the most expensive labour in the solar system.
+        </p>
+        <div class="chips"><span class="chip">multi-vendor</span><span class="chip">no retrofit path</span></div>
+      </article>
+
+      <article class="card" style="--accent:var(--dust)">
+        <p class="n">Environment</p>
+        <h3>Dust and vacuum eat connectors</h3>
+        <p>
+          Lunar regolith is abrasive, electrostatically charged and shaped like broken glass.
+          Apollo watched it chew through seals, bearings and connectors within hours of an EVA.
+          Vacuum adds its own trap: clean metal contacts with no oxide layer between them can
+          cold-weld, so a mated pair may not come apart.
+        </p>
+        <p>
+          A plug pushed into a socket is close to the worst mechanism you could choose here.
+          The standard has to assume the dust wins.
+        </p>
+        <div class="chips"><span class="chip">regolith</span><span class="chip">cold welding</span><span class="chip">no arc quenching</span></div>
+      </article>
+
+      <article class="card" style="--accent:var(--cold)">
+        <p class="n">Thermal</p>
+        <h3>A cold battery cannot take a charge</h3>
+        <p>
+          A rover parked in polar shadow soaks toward 100&nbsp;K. Push current into lithium cells
+          below 0&nbsp;&deg;C and you plate metallic lithium onto the anode: capacity gone for
+          good, and in the worst case an internal short.
+        </p>
+        <p>
+          So the first thing a stranded rover needs is not electricity. It is heat. A lunar charger
+          that only delivers amps has solved the easy half of the problem.
+        </p>
+        <div class="chips"><span class="chip">100 K shadow</span><span class="chip">no charge below 0 &deg;C</span></div>
+      </article>
+    </div>
+
+    <div class="note">
+      <b>The move CraterVolt makes:</b> stop treating charging as a vehicle feature and treat it as
+      an interface. Publish the interface, let every fleet build to it, and make the network of
+      posts the thing you operate. The hard engineering is not the power electronics &mdash; it is
+      agreeing, in writing, on a geometry, a voltage, a bonding sequence and a thermal service that
+      a dozen organisations can each independently build to and have it work on first contact.
+    </div>
+  </section>
+
+  <!-- ============================ THE STANDARD ============================ -->
+  <section id="lcsi">
+    <p class="sec-n"><i>02</i> The standard</p>
+    <h2>LCSI &mdash; the Lunar Standard Charging Interface</h2>
+    <p class="sec-lede">
+      LCSI is a published, versioned, royalty-free interface specification. It fixes five things and
+      deliberately leaves everything else to the vehicle builder: a <b>geometry</b>, a
+      <b>voltage band</b>, a <b>bonding and safety sequence</b>, a <b>message set</b>, and a
+      <b>thermal service</b>. It says nothing about your chemistry, your chassis, your motors or
+      your software stack.
+    </p>
+    <p class="body" style="margin-top:.9rem">
+      It comes in three modes, because a 40&nbsp;kg prospecting rover parked for a lunar night and a
+      crew terrain vehicle on a 90-minute turnaround are not the same problem. All three modes share
+      one message set, one bonding rule and one thermal rail, so a vehicle that speaks any of them
+      speaks all of them.
+    </p>
+
+    <div class="tscroll">
+      <table>
+        <caption>LCSI draft v0.9 &mdash; mode summary. Figures are this project's proposal, not an adopted standard.</caption>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col" class="col-1">Mode 1 <b>Pad</b></th>
+            <th scope="col" class="col-2">Mode 2 <b>Probe</b></th>
+            <th scope="col" class="col-3">Mode 3 <b>Depot</b></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Coupling</th>
+            <td>Inductive, 85 kHz</td>
+            <td>Conducted, shrouded coaxial probe</td>
+            <td>Conducted, hard dock, six contacts</td></tr>
+          <tr><th scope="row">Bus voltage</th>
+            <td><b>120 V DC</b> <span style="color:var(--ink-3)">(100&ndash;150 V)</span></td>
+            <td><b>120 V DC</b> <span style="color:var(--ink-3)">(100&ndash;150 V)</span></td>
+            <td><b>600 V DC</b> <span style="color:var(--ink-3)">(500&ndash;750 V)</span></td></tr>
+          <tr><th scope="row">Continuous power</th>
+            <td><b>3.3 kW</b></td>
+            <td><b>12 kW</b> at 100 A</td>
+            <td><b>60 kW</b> at 100 A</td></tr>
+          <tr><th scope="row">Alignment envelope</th>
+            <td>50&ndash;150 mm gap, &plusmn;60 mm lateral, &plusmn;8&deg;</td>
+            <td>&plusmn;25 mm lateral, &plusmn;3&deg;, funnel-guided</td>
+            <td>Mechanically captured, &plusmn;10 mm</td></tr>
+          <tr><th scope="row">Mating parts</th>
+            <td><b>None.</b> Nothing touches, nothing to clog</td>
+            <td>Bond ring + 2 contacts, behind a dust shutter</td>
+            <td>Bond ring + 6 contacts, sealed shroud</td></tr>
+          <tr><th scope="row">Thermal rail</th>
+            <td>50&ndash;500 W, independent of transfer</td>
+            <td>50&ndash;500 W, independent of transfer</td>
+            <td>Up to 2 kW, plus coolant-loop port</td></tr>
+          <tr><th scope="row">20 kWh pack to 80%</th>
+            <td>about 5 h &mdash; an overnight park</td>
+            <td>about 1 h 40 min &mdash; a crew turnaround</td>
+            <td>not offered to rovers</td></tr>
+          <tr><th scope="row">Built for</th>
+            <td>Small rovers, dusty sites, unattended parking, anything that will sit still anyway</td>
+            <td>Crew terrain vehicles, cargo haulers, fast turnaround at a staffed site</td>
+            <td>Landers, ISRU plant, habitat tie-in, post-to-post trunk feed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:2.2rem">The three decisions the rest of the spec falls out of</h3>
+    <div class="cards three">
+      <article class="card">
+        <p class="n">Decision one</p>
+        <h3>Dust won the argument</h3>
+        <p>
+          Mode 1 is the default and Mode 2 is the exception, not the other way round. A vehicle may
+          ship with <em>only</em> a Mode 1 pad and still be fully conformant. Anything that has to
+          survive a lunar night unattended should have no moving coupling at all.
+        </p>
+      </article>
+      <article class="card" style="--accent:var(--cold)">
+        <p class="n">Decision two</p>
+        <h3>There is no ground to fall back on</h3>
+        <p>
+          No earth, no water table, nothing to sink a fault into. LCSI runs an <b>isolated,
+          chassis-referenced floating bus</b>, measures both rails to chassis continuously, and
+          equalises the rover and post potentials <em>before</em> any power moves. Triboelectric
+          charging on a driving rover is real and it is not small.
+        </p>
+      </article>
+      <article class="card" style="--accent:var(--sun)">
+        <p class="n">Decision three</p>
+        <h3>Heat is a product, not an accessory</h3>
+        <p>
+          The thermal rail is a first-class service with its own conductors, its own negotiation and
+          its own availability guarantee. It runs when the main transfer cannot &mdash; including
+          into a vehicle at 0% state of charge that is too cold to accept a single amp.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ THE COUPLING HEAD ============================ -->
+  <section id="coupling">
+    <p class="sec-n"><i>03</i> The coupling head</p>
+    <h2>Two ways to move a kilowatt across a dusty gap</h2>
+    <p class="sec-lede">
+      Mode 1 moves power through a vacuum gap with nothing touching. Mode 2 touches, but only
+      behind a shutter, in a fixed order, and never while current is flowing.
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 680 330" role="img" aria-labelledby="pad-t pad-d">
+        <title id="pad-t">LCSI Mode 1 inductive pad, drawn in cross-section</title>
+        <desc id="pad-d">A rover underbody carries a secondary coil and ferrite plate. Below it, across a
+          vacuum gap of 50 to 150 millimetres containing drifting dust, a primary coil sits sealed inside
+          a charge post pad raised 400 millimetres above the regolith on a pedestal. Magnetic flux lines
+          cross the gap. Nothing mechanical bridges it.</desc>
+        <defs>
+          <marker id="cv-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#93a1ba"/>
+          </marker>
+          <pattern id="cv-reg" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#c2a98d" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+
+        <text class="dtitle" x="2" y="13">LCSI&#8209;1 &middot; inductive pad &middot; cross&#8209;section</text>
+
+        <!-- regolith grade -->
+        <rect x="20" y="282" width="640" height="28" fill="url(#cv-reg)" opacity=".26"/>
+        <line x1="20" y1="282" x2="660" y2="282" stroke="#c2a98d" stroke-width="1.4" opacity=".55"/>
+        <text class="dnum" x="658" y="302" text-anchor="end">regolith</text>
+
+        <!-- rover -->
+        <rect x="200" y="48" width="300" height="24" rx="3" fill="#141a28" stroke="rgba(255,255,255,.12)"/>
+        <rect x="265" y="72" width="170" height="32" rx="3" fill="#10151f" stroke="rgba(255,255,255,.12)"/>
+        <rect x="267" y="74" width="166" height="11" fill="#2a3246"/>
+        <g fill="none" stroke="#5be58c" stroke-width="2">
+          <circle cx="283" cy="94" r="5"/><circle cx="307" cy="94" r="5"/><circle cx="331" cy="94" r="5"/>
+          <circle cx="355" cy="94" r="5"/><circle cx="379" cy="94" r="5"/><circle cx="403" cy="94" r="5"/>
+          <circle cx="427" cy="94" r="5"/>
+        </g>
+
+        <!-- the gap: flux and dust -->
+        <g fill="none" stroke="#5be58c" stroke-width="1.4" opacity=".42">
+          <path d="M283 106 C 246 128 246 152 283 174"/>
+          <path d="M307 106 C 288 128 288 152 307 174"/>
+          <path d="M355 106 L355 174"/>
+          <path d="M403 106 C 422 128 422 152 403 174"/>
+          <path d="M427 106 C 464 128 464 152 427 174"/>
+        </g>
+        <g fill="#c2a98d" opacity=".6">
+          <circle cx="320" cy="160" r="2.2"/><circle cx="291" cy="148" r="1.6"/><circle cx="381" cy="144" r="2"/>
+          <circle cx="410" cy="166" r="1.7"/><circle cx="344" cy="129" r="1.5"/><circle cx="302" cy="169" r="2.3"/>
+          <circle cx="396" cy="119" r="1.5"/><circle cx="366" cy="155" r="1.8"/><circle cx="430" cy="138" r="1.6"/>
+        </g>
+
+        <!-- post pad + pedestal -->
+        <path d="M315 220 L385 220 L407 282 L293 282 Z" fill="#141a28" stroke="rgba(255,255,255,.12)"/>
+        <rect x="255" y="176" width="190" height="44" rx="3" fill="#10151f" stroke="rgba(255,255,255,.12)"/>
+        <rect x="257" y="178" width="186" height="7" fill="#1f2a3d"/>
+        <g fill="none" stroke="#5be58c" stroke-width="2">
+          <circle cx="283" cy="196" r="5"/><circle cx="307" cy="196" r="5"/><circle cx="331" cy="196" r="5"/>
+          <circle cx="355" cy="196" r="5"/><circle cx="379" cy="196" r="5"/><circle cx="403" cy="196" r="5"/>
+          <circle cx="427" cy="196" r="5"/>
+        </g>
+        <rect x="267" y="206" width="166" height="11" fill="#2a3246"/>
+
+        <!-- gap dimension -->
+        <line x1="470" y1="104" x2="470" y2="176" stroke="#93a1ba" stroke-width="1.2"
+              marker-start="url(#cv-ar)" marker-end="url(#cv-ar)"/>
+        <line x1="462" y1="104" x2="478" y2="104" stroke="#93a1ba" stroke-width=".8" opacity=".6"/>
+        <line x1="462" y1="176" x2="478" y2="176" stroke="#93a1ba" stroke-width=".8" opacity=".6"/>
+
+        <!-- labels, left -->
+        <g class="dlabel" text-anchor="end">
+          <text x="192" y="63">rover underbody</text>
+          <text x="192" y="92">secondary coil</text>
+          <text x="192" y="106">+ ferrite plate</text>
+          <text x="192" y="143">85 kHz flux</text>
+          <text x="192" y="193">primary coil</text>
+          <text x="192" y="207">+ ferrite plate</text>
+          <text x="192" y="252">400 mm standoff</text>
+        </g>
+        <g stroke="rgba(255,255,255,.2)" stroke-width="1">
+          <line x1="197" y1="59" x2="200" y2="59"/>
+          <line x1="197" y1="94" x2="263" y2="94"/>
+          <line x1="197" y1="140" x2="258" y2="140"/>
+          <line x1="197" y1="196" x2="253" y2="196"/>
+          <line x1="197" y1="249" x2="300" y2="249"/>
+        </g>
+
+        <!-- labels, right -->
+        <g class="dlabel">
+          <text x="482" y="92">&plusmn;60 mm lateral, &plusmn;8&deg;</text>
+          <text x="482" y="148">50&ndash;150 mm gap</text>
+          <text x="482" y="196">sealed &mdash; no seal to fail</text>
+          <text x="482" y="252" class="dlabel k" fill="#5be58c">no mating parts</text>
+        </g>
+        <g stroke="rgba(255,255,255,.2)" stroke-width="1">
+          <line x1="437" y1="88" x2="478" y2="88"/>
+          <line x1="447" y1="192" x2="478" y2="192"/>
+        </g>
+      </svg>
+      <figcaption>
+        <b>Mode 1, the default.</b> Resonant inductive transfer at 85&nbsp;kHz &mdash; the same band
+        road-vehicle wireless charging settled on, so the semiconductors and the coil design practice
+        already exist. The primary is potted behind an alumina window and never opens, which removes
+        every seal, shutter and actuator that regolith likes to destroy. The pad stands 400&nbsp;mm off
+        the surface so that a rover's own wheels do not bury it. A 150&nbsp;mm gap and
+        &plusmn;60&nbsp;mm of lateral slop is a tolerance a teleoperated rover can hit across a
+        2.6&nbsp;second light-time delay without closing a loop through Earth.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 400" role="img" aria-labelledby="pr-t pr-d">
+        <title id="pr-t">LCSI Mode 2 conducted probe, in cross-section and end-on</title>
+        <desc id="pr-d">A charge post extends a probe on a bellows boot through a retractable dust shutter
+          into a funnel-shaped receptacle on a rover. The probe head carries an outer bond ring and two
+          inner contacts. Seen end-on the probe is coaxial: an outer bond ring, a positive ring, and a
+          central negative pin. Mating order is shutter, bond ring, contacts, then current.</desc>
+        <defs>
+          <marker id="cv-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#93a1ba"/>
+          </marker>
+        </defs>
+
+        <text class="dtitle" x="2" y="13">LCSI&#8209;2 &middot; conducted probe &middot; cross&#8209;section</text>
+
+        <!-- post -->
+        <rect x="26" y="100" width="150" height="110" rx="4" fill="#141a28" stroke="rgba(255,255,255,.12)"/>
+        <text class="dlabel k" x="101" y="232" text-anchor="middle">charge post</text>
+
+        <!-- shutter, retracted -->
+        <rect x="176" y="96" width="10" height="38" fill="#2a3246" stroke="rgba(255,255,255,.07)"/>
+        <rect x="176" y="176" width="10" height="38" fill="#2a3246" stroke="rgba(255,255,255,.07)"/>
+        <g stroke="#93a1ba" stroke-width="1.2" marker-end="url(#cv-ar2)">
+          <line x1="181" y1="92" x2="181" y2="80"/>
+          <line x1="181" y1="218" x2="181" y2="230"/>
+        </g>
+        <text class="dlabel" x="170" y="68" text-anchor="end">dust shutter, shut at rest</text>
+        <line x1="174" y1="72" x2="181" y2="88" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+
+        <!-- bellows -->
+        <path d="M186 138 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 l12 -8 l12 8 L300 138 L300 172 L282 172
+                 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 Z"
+              fill="#1b2232" stroke="rgba(255,255,255,.12)"/>
+        <text class="dlabel" x="243" y="202" text-anchor="middle">bellows boot</text>
+        <line x1="243" y1="198" x2="243" y2="178" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+
+        <!-- probe -->
+        <rect x="300" y="144" width="90" height="22" rx="2" fill="#2a3246" stroke="rgba(255,255,255,.12)"/>
+        <rect x="390" y="134" width="26" height="42" rx="2" fill="#c2a98d" opacity=".8" stroke="rgba(255,255,255,.12)"/>
+        <rect x="416" y="140" width="30" height="8" rx="2" fill="#5be58c"/>
+        <rect x="416" y="162" width="30" height="8" rx="2" fill="#4cc5fb"/>
+        <text class="dlabel k" x="403" y="120" text-anchor="middle">bond ring</text>
+        <line x1="403" y1="124" x2="403" y2="132" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+
+        <!-- insertion -->
+        <line x1="456" y1="155" x2="490" y2="155" stroke="#93a1ba" stroke-width="1.2"
+              stroke-dasharray="4 3" marker-end="url(#cv-ar2)"/>
+
+        <!-- rover receptacle -->
+        <path d="M500 96 L556 140" stroke="#2a3246" stroke-width="8" stroke-linecap="round"/>
+        <path d="M500 214 L556 170" stroke="#2a3246" stroke-width="8" stroke-linecap="round"/>
+        <rect x="556" y="112" width="96" height="86" rx="4" fill="#141a28" stroke="rgba(255,255,255,.12)"/>
+        <rect x="556" y="140" width="22" height="30" fill="#0a0e18"/>
+        <text class="dlabel" x="506" y="84">capture funnel, &plusmn;25 mm</text>
+        <text class="dlabel k" x="604" y="232" text-anchor="middle">rover receptacle</text>
+
+        <line x1="20" y1="256" x2="660" y2="256" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+
+        <!-- end-on view -->
+        <g>
+          <circle cx="96" cy="330" r="46" fill="none" stroke="#c2a98d" stroke-width="8" opacity=".85"/>
+          <circle cx="96" cy="330" r="36" fill="#141a28" stroke="rgba(255,255,255,.07)"/>
+          <circle cx="96" cy="330" r="26" fill="none" stroke="#5be58c" stroke-width="7"/>
+          <circle cx="96" cy="330" r="18" fill="#141a28"/>
+          <circle cx="96" cy="330" r="10" fill="#4cc5fb"/>
+          <text class="dlabel" x="96" y="394" text-anchor="middle">probe, end on</text>
+        </g>
+        <g class="dlabel">
+          <text x="166" y="296">bond ring</text>
+          <text x="166" y="330" fill="#5be58c">+ 120 V DC</text>
+          <text x="166" y="362" fill="#4cc5fb">&minus; return</text>
+        </g>
+        <g stroke="rgba(255,255,255,.2)" stroke-width="1">
+          <line x1="160" y1="292" x2="128" y2="302"/>
+          <line x1="160" y1="326" x2="124" y2="326"/>
+          <line x1="160" y1="358" x2="106" y2="340"/>
+        </g>
+
+        <!-- the ordering rule -->
+        <g>
+          <text class="dtitle" x="330" y="292" style="font-size:11px">make order</text>
+          <text class="dlabel k" x="330" y="312">shutter &rarr; bond ring &rarr; contacts &rarr; ramp up</text>
+          <text class="dtitle" x="330" y="344" style="font-size:11px">break order</text>
+          <text class="dlabel k" x="330" y="364">ramp to zero &rarr; contacts &rarr; bond ring &rarr; shutter</text>
+        </g>
+      </svg>
+      <figcaption>
+        <b>Mode 2, for turnarounds.</b> The probe is coaxial on purpose: the outer <b>bond ring</b> is
+        longer than the contacts, so it always makes first and breaks last, and the two vehicles are at
+        the same potential before any conductor that carries current ever touches. Nothing opens or
+        closes under load &mdash; in vacuum there is no air to quench an arc, and bare metal contacts
+        parted under current will pit and eventually cold-weld. The bellows boot keeps the throat clean
+        while the probe travels, and the shutter is shut whenever the post is idle, which is almost
+        always. Contacts are gold over nickel on both sides, deliberately not an
+        identical-metal pair.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ============================ THE HANDSHAKE ============================ -->
+  <section id="session">
+    <p class="sec-n"><i>04</i> The handshake</p>
+    <h2>What a charge session actually looks like</h2>
+    <p class="sec-lede">
+      This is the part of LCSI that matters most and photographs worst. A connector geometry can be
+      copied off a drawing. A sequence that two independently built machines can both execute
+      correctly, first time, with nobody standing next to them, has to be written down in
+      excruciating detail.
+    </p>
+    <p class="body" style="margin-top:.9rem">
+      Messages ride the coil itself in Mode 1, as load modulation, so there is no second antenna to
+      align; Mode 2 and Mode 3 use a pair on the bond ring. Both are backed up by a short-range
+      2.4&nbsp;GHz link, and the wake beacon is a separate 433&nbsp;MHz channel that costs the rover
+      microwatts to listen to. Frames are fixed-length so that a marginal link still delivers a
+      complete, parseable message or nothing at all.
+    </p>
+
+    <ol class="ladder">
+      <li>
+        <p class="who">post <em>&rarr;</em> rover</p>
+        <p class="msg">WAKE</p>
+        <p>A 20&nbsp;mW beacon, broadcast every 60&nbsp;seconds. A rover that is flat and frozen
+          cannot ask for help, so the post asks first. The beacon trips a latching receiver on the
+          rover's always-on rail; listening for it costs microwatts, which is a budget even a dead
+          vehicle has.</p>
+      </li>
+      <li>
+        <p class="who">rover <em>&rarr;</em> post</p>
+        <p class="msg">HELLO &middot; CAPABILITIES</p>
+        <p>Vehicle identity, LCSI revision, modes supported, pack voltage, state of charge, the
+          temperature of the <em>coldest</em> cell, and any standing faults. The coldest cell, not the
+          average &mdash; averages are how you destroy a battery pack politely.</p>
+      </li>
+      <li>
+        <p class="who">post <em>&harr;</em> rover</p>
+        <p class="msg">ALIGN</p>
+        <p>The post reads the rover's pose from a fiducial board and a retroreflector triad and
+          reports it; the rover closes the loop with its own drive. Nothing in this loop goes through
+          Earth &mdash; a 2.6&nbsp;second round-trip light delay is far longer than the control
+          bandwidth allows, so alignment has to be local and autonomous or it does not work at all.</p>
+      </li>
+      <li class="gate">
+        <p class="who">gate &middot; abort on failure</p>
+        <p class="msg">BOND</p>
+        <p>Chassis potentials are measured and equalised through a bleed resistor before anything
+          else happens. A rover that has been driving across dry regolith can be sitting at a
+          substantial potential relative to a grounded-nowhere post. Abort above a 400&nbsp;V
+          differential and retry after a settle.</p>
+      </li>
+      <li class="gate">
+        <p class="who">gate &middot; abort on failure</p>
+        <p class="msg">ISOLATION CHECK</p>
+        <p>Both rails measured to chassis, continuously, for the whole session. Require more than
+          1&nbsp;M&Omega; before transfer and trip on loss. On a floating bus a single-point fault is
+          survivable; two are not, and one of the two could be a crew member's suit.</p>
+      </li>
+      <li>
+        <p class="who">post &rarr; rover &middot; thermal rail only</p>
+        <p class="msg">PRECONDITION</p>
+        <p>Heat, no charge current. Bring the coldest cell to 0&nbsp;&deg;C or above. Out of a deep
+          polar cold soak this can take ninety minutes at 500&nbsp;W, and there is no way to hurry it
+          that does not cost the pack capacity it will never get back. This step is the reason the
+          thermal rail is in the standard rather than in an appendix.</p>
+      </li>
+      <li>
+        <p class="who">post &harr; rover</p>
+        <p class="msg">CONTRACT</p>
+        <p>Negotiate the voltage setpoint, the current ceiling, an energy cap, a wall-clock duration,
+          and the accounting token &mdash; which operator's ledger this session is debited against.
+          Either side may decline and counter-propose something smaller. A post with a half-empty
+          buffer and a queue behind it will.</p>
+      </li>
+      <li>
+        <p class="who">post &rarr; rover</p>
+        <p class="msg">TRANSFER</p>
+        <p>Ramped at 20&nbsp;A per second, telemetry every 2&nbsp;seconds. The ceiling is
+          renegotiable mid-session and either side can pause to zero without tearing down the
+          contract &mdash; which is exactly what a battery management system does when a cell starts
+          running warm.</p>
+      </li>
+      <li>
+        <p class="who">post &harr; rover</p>
+        <p class="msg">CLOSE</p>
+        <p>Ramp to zero, verify no-load, open in break order, shutter shut. Both sides write a signed
+          session record: energy delivered, thermal energy delivered, peak and mean current, every
+          fault raised. That record is the billing artefact and, the one time it goes wrong, the
+          forensic one.</p>
+      </li>
+    </ol>
+
+    <div class="note">
+      <b>The accounting token is the quietly political part.</b> Energy delivered on the lunar
+      surface will cross organisational boundaries constantly &mdash; a commercial post charging an
+      agency rover, an agency depot topping up a contractor's hauler. LCSI does not try to settle
+      that; it just makes sure every session produces one signed, mutually held record of what moved,
+      so that whatever settlement regime eventually exists has something unambiguous to settle
+      against. Standardising the receipt is easier than standardising the economy, and it has to
+      happen first.
+    </div>
+  </section>
+
+  <!-- ============================ THE NETWORK ============================ -->
+  <section id="network">
+    <p class="sec-n"><i>05</i> The network</p>
+    <h2>Posts go where the sunlight is, rovers go where the work is</h2>
+    <p class="sec-lede">
+      The two are not the same place, and that is the whole siting problem. The science and the ice
+      are on shadowed crater floors at around 40&nbsp;K. The power is on the crests above them, where
+      a vertical array sees the Sun for 80&ndash;90% of the year. A charge post belongs on the crest.
+      A rover's job is down in the dark.
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 680 570" role="img" aria-labelledby="map-t map-d">
+        <title id="map-t">Schematic chart of a CraterVolt post network near the lunar south pole</title>
+        <desc id="map-d">A regional chart about 300 kilometres across. Dark cyan-rimmed disks are
+          permanently shadowed crater floors. Amber lines trace the illuminated ridge crests, which are
+          also the rover routes. Eight charge posts sit on those crests, with hop distances of 43 to 68
+          kilometres, all inside the 75 kilometre spacing rule, except one 86 kilometre gap down the
+          western side that is filled by a relocatable post dropped between two crests. A depot at a
+          landing site feeds two posts over Mode 3 trunk lines, and an LTEC heat engine on a crater floor
+          feeds the post on its rim.</desc>
+        <defs>
+          <marker id="cv-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#93a1ba"/>
+          </marker>
+        </defs>
+
+        <text class="dtitle" x="2" y="13">south polar region &middot; schematic</text>
+
+        <!-- shadowed crater floors -->
+        <g fill="#0c1826" stroke="#4cc5fb" stroke-opacity=".55" stroke-width="1.5">
+          <circle cx="232" cy="196" r="40"/>
+          <circle cx="452" cy="330" r="32"/>
+          <circle cx="176" cy="392" r="26"/>
+          <circle cx="544" cy="172" r="20"/>
+          <circle cx="318" cy="316" r="14"/>
+        </g>
+        <text class="dlabel" x="232" y="201" text-anchor="middle" fill="#4cc5fb">~40 K</text>
+
+        <!-- illuminated ridge crests. These ARE the routes between posts: there is
+             no second network of roads to draw, which is the point. -->
+        <g fill="none" stroke="#ffb039" stroke-width="3.5" stroke-linecap="round" opacity=".8">
+          <path d="M188 158 Q252 112 318 150"/>
+          <path d="M318 150 Q376 176 414 236"/>
+          <path d="M414 236 Q474 196 530 158"/>
+          <path d="M414 236 Q436 272 429 307"/>
+          <path d="M188 158 Q148 238 182 318"/>
+          <path d="M182 318 Q150 370 176 418"/>
+          <path d="M318 150 Q332 226 318 302"/>
+        </g>
+
+        <!-- hop distances -->
+        <g class="dnum">
+          <text x="264" y="118" text-anchor="middle">43 km</text>
+          <text x="384" y="180">58 km</text>
+          <text x="478" y="178">53 km</text>
+          <text x="340" y="230">68 km</text>
+          <text x="140" y="368" text-anchor="end">45 km</text>
+        </g>
+
+        <!-- the one hop over the rule, and the relocatable post that fills it -->
+        <line x1="224" y1="131" x2="182" y2="318" stroke="#ffb039" stroke-width="1.6"
+              stroke-dasharray="5 4" opacity=".9"/>
+        <polygon points="193,264 200,276 186,276" fill="#ffb039"/>
+        <text class="dlabel" x="206" y="277" fill="#ffb039">86 km gap</text>
+
+        <!-- Mode 3 trunk from the depot: a cable, not a route -->
+        <g stroke="#5be58c" stroke-width="3" opacity=".9">
+          <line x1="268" y1="452" x2="318" y2="302"/>
+          <line x1="268" y1="452" x2="176" y2="418"/>
+        </g>
+        <rect x="260" y="444" width="16" height="16" rx="2" fill="#0a0e18" stroke="#5be58c" stroke-width="2"/>
+        <text class="dlabel k" x="268" y="478" text-anchor="middle">landing site depot</text>
+
+        <!-- LTEC tie-in: cold end on the crater floor, hot end up on the rim -->
+        <line x1="452" y1="330" x2="431" y2="310" stroke="#4cc5fb" stroke-width="1.4"
+              stroke-dasharray="3 3" opacity=".9"/>
+        <polygon points="452,322 459,326 459,334 452,338 445,334 445,326" fill="#4cc5fb"/>
+        <text class="dlabel" x="452" y="378" text-anchor="middle" fill="#4cc5fb">LTEC</text>
+
+        <!-- posts -->
+        <g fill="#5be58c">
+          <polygon points="224,124 231,136 217,136"/>
+          <polygon points="318,143 325,155 311,155"/>
+          <polygon points="414,229 421,241 407,241"/>
+          <polygon points="429,300 436,312 422,312"/>
+          <polygon points="182,311 189,323 175,323"/>
+          <polygon points="530,151 537,163 523,163"/>
+          <polygon points="318,295 325,307 311,307"/>
+          <polygon points="176,411 183,423 169,423"/>
+        </g>
+
+        <!-- the pole -->
+        <g stroke="#93a1ba" stroke-width="1.2">
+          <line x1="354" y1="262" x2="366" y2="262"/>
+          <line x1="360" y1="256" x2="360" y2="268"/>
+        </g>
+        <text class="dnum" x="370" y="266">90&deg; S</text>
+
+        <!-- sun -->
+        <line x1="650" y1="64" x2="584" y2="112" stroke="#ffb039" stroke-width="1.4"
+              marker-end="url(#cv-ar3)" opacity=".85"/>
+        <text class="dlabel" x="648" y="50" text-anchor="end" fill="#ffb039">sunlight &middot; 1.5&deg; above the horizon</text>
+
+        <!-- scale -->
+        <g stroke="#93a1ba" stroke-width="1.2">
+          <line x1="500" y1="470" x2="611" y2="470"/>
+          <line x1="500" y1="465" x2="500" y2="475"/>
+          <line x1="611" y1="465" x2="611" y2="475"/>
+        </g>
+        <text class="dnum" x="555" y="462" text-anchor="middle">50 km</text>
+
+        <!-- legend -->
+        <g class="dlabel">
+          <polygon points="40,498 47,510 33,510" fill="#5be58c"/>
+          <text x="54" y="508">charge post</text>
+          <polygon points="168,498 175,510 161,510" fill="#ffb039"/>
+          <text x="182" y="508">relocatable post</text>
+          <rect x="304" y="498" width="12" height="12" rx="2" fill="#0a0e18" stroke="#5be58c" stroke-width="2"/>
+          <text x="324" y="508">depot, Mode 3</text>
+
+          <line x1="33" y1="526" x2="47" y2="526" stroke="#ffb039" stroke-width="3.5"/>
+          <text x="54" y="530">crest &mdash; the route</text>
+          <line x1="175" y1="526" x2="189" y2="526" stroke="#ffb039" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="196" y="530">hop over 75 km</text>
+          <line x1="304" y1="526" x2="318" y2="526" stroke="#5be58c" stroke-width="3"/>
+          <text x="324" y="530">Mode 3 trunk</text>
+
+          <circle cx="40" cy="548" r="6" fill="#0c1826" stroke="#4cc5fb" stroke-opacity=".55" stroke-width="1.5"/>
+          <text x="54" y="552">shadowed crater floor</text>
+          <polygon points="196,540 203,544 203,552 196,556 189,552 189,544" fill="#4cc5fb"/>
+          <text x="210" y="552">LTEC heat engine</text>
+        </g>
+      </svg>
+      <figcaption>
+        <b>Schematic, not a survey.</b> About 300&nbsp;km across. The dark cyan-rimmed disks are
+        permanently shadowed crater floors. The amber lines are the illuminated crests, and they are
+        the routes as well as the power &mdash; there is no second network of roads to draw, because the
+        sunlit high ground is also the only ground worth driving. Posts sit on it; everything they serve
+        is below them in the dark. Seven hops fall inside the 75&nbsp;km spacing rule. The eighth, down
+        the western side, is 86&nbsp;km, and rather than build a ninth crest post on bad ground a rover
+        drops a <b>relocatable post</b> halfway along it: a battery, a Mode&nbsp;1 pad and a small array
+        on a pallet, delivered by the vehicles that need it. The cyan hexagon is an
+        <a href="/ltec">LTEC</a> unit &mdash; a heat engine running between the 40&nbsp;K floor and the
+        sunlit rim &mdash; feeding the post on that crater's edge, which is how a post keeps working
+        through an eclipse without hauling up a bigger battery.
+      </figcaption>
+    </figure>
+
+    <div class="cards two">
+      <article class="card">
+        <p class="n">The rule</p>
+        <h3>Never one post from safe</h3>
+        <p>
+          A network where every rover can reach exactly one charger is a network of single points of
+          failure. CraterVolt sites posts so that the <em>worst</em> point inside any triangle of
+          posts is within safe range of all three of them. Put posts on a triangular lattice of
+          spacing <code>S</code> and the deepest point &mdash; the circumcentre &mdash; sits
+          <code>S/&radic;3</code> from all three at once. Redundancy stops being a thing you audit
+          and becomes a consequence of the geometry.
+        </p>
+      </article>
+      <article class="card" style="--accent:var(--sun)">
+        <p class="n">The reality</p>
+        <h3>Terrain does not care about lattices</h3>
+        <p>
+          You cannot site a post on a 25&deg; slope in permanent shadow, so the real network follows
+          the illuminated crests and the spacing is set by where the ridges happen to run. The lattice
+          is the yardstick, not the plan: it tells you how big a gap you are allowed to leave, and
+          every gap that fails the test gets a relocatable post rather than an excuse.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ SPACING CALCULATOR ============================ -->
+  <section id="reach">
+    <p class="sec-n"><i>06</i> Spacing calculator</p>
+    <h2>How far apart can two posts be?</h2>
+    <p class="sec-lede">
+      Far enough apart and you need fewer posts, which is the whole cost of the network. Too far
+      apart and there is a pocket in the middle of every triangle that a rover cannot drive out of.
+      This is the trade, with the numbers exposed.
+    </p>
+
+    <figure style="max-width:340px">
+      <svg viewBox="0 0 300 280" role="img" aria-labelledby="lat-t lat-d">
+        <title id="lat-t">The worst point inside a triangle of charge posts</title>
+        <desc id="lat-d">Three charge posts at the corners of an equilateral triangle of side S. The deepest
+          point inside it is the circumcentre, which lies S divided by the square root of three from all
+          three posts at once.</desc>
+        <text class="dtitle" x="2" y="13">the worst point</text>
+        <path d="M60 200 L240 200 L150 44 Z" fill="none" stroke="rgba(255,255,255,.14)"
+              stroke-width="1.2" stroke-dasharray="4 4"/>
+        <g stroke="#5be58c" stroke-width="1.4" opacity=".8">
+          <line x1="150" y1="148" x2="60" y2="200"/>
+          <line x1="150" y1="148" x2="240" y2="200"/>
+          <line x1="150" y1="148" x2="150" y2="44"/>
+        </g>
+        <g fill="#5be58c">
+          <polygon points="60,193 67,205 53,205"/>
+          <polygon points="240,193 247,205 233,205"/>
+          <polygon points="150,37 157,49 143,49"/>
+        </g>
+        <circle cx="150" cy="148" r="4.5" fill="#ff6b5a"/>
+        <text class="dlabel" x="150" y="134" text-anchor="middle" fill="#ff6b5a">worst case</text>
+        <text class="dlabel k" x="100" y="162" text-anchor="middle" fill="#5be58c">S/&radic;3</text>
+        <g stroke="#93a1ba" stroke-width="1.1">
+          <line x1="60" y1="232" x2="240" y2="232" marker-start="url(#cv-ar3)" marker-end="url(#cv-ar3)"/>
+          <line x1="60" y1="227" x2="60" y2="237"/>
+          <line x1="240" y1="227" x2="240" y2="237"/>
+        </g>
+        <text class="dlabel k" x="150" y="252" text-anchor="middle">S</text>
+      </svg>
+      <figcaption>
+        Three posts, spacing <b>S</b>. The deepest point inside the triangle is its circumcentre, and
+        it sits <b>S/&radic;3</b> &mdash; about 0.577&nbsp;S &mdash; from all three. That is the number
+        a rover's safe range has to beat.
+      </figcaption>
+    </figure>
+
+    <div class="calc">
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <label for="cv-b">Usable battery <output id="cv-bo">20 kWh</output></label>
+            <input type="range" id="cv-b" min="4" max="60" step="1" value="20">
+          </div>
+          <div class="field">
+            <label for="cv-e">Traction energy <output id="cv-eo">175 Wh/km</output></label>
+            <input type="range" id="cv-e" min="80" max="400" step="5" value="175">
+          </div>
+          <div class="field">
+            <label for="cv-h">Housekeeping load <output id="cv-ho">250 W</output></label>
+            <input type="range" id="cv-h" min="50" max="800" step="10" value="250">
+          </div>
+          <div class="field">
+            <label for="cv-v">Traverse speed <output id="cv-vo">8 km/h</output></label>
+            <input type="range" id="cv-v" min="2" max="20" step="0.5" value="8">
+          </div>
+          <div class="field">
+            <label for="cv-d">Reserve held back <output id="cv-do">40%</output></label>
+            <input type="range" id="cv-d" min="20" max="60" step="5" value="40">
+          </div>
+          <div class="field">
+            <label for="cv-s">Post spacing S <output id="cv-so">75 km</output></label>
+            <input type="range" id="cv-s" min="20" max="200" step="5" value="75">
+          </div>
+        </div>
+
+        <div>
+          <div class="readout" aria-live="polite">
+            <div class="rrow"><span>Energy per kilometre</span><b id="cv-r1">&mdash;</b></div>
+            <div class="rrow"><span>Range on a full charge</span><b id="cv-r2">&mdash;</b></div>
+            <div class="rrow"><span>Safe range after reserve</span><b id="cv-r3">&mdash;</b></div>
+            <div class="rrow"><span>Worst point to nearest posts</span><b id="cv-r4">&mdash;</b></div>
+            <div class="rrow"><span>Margin</span><b id="cv-r5">&mdash;</b></div>
+            <div class="verdict ok" id="cv-v2"><b id="cv-vt">&mdash;</b><span id="cv-vb"></span></div>
+          </div>
+          <p class="calc-note">
+            Energy per kilometre is traction plus the housekeeping load spread over the distance
+            covered, so a slow rover pays more per kilometre for staying alive:
+            <code>Wh/km = traction + P&#8202;/&#8202;v</code>. The reserve is what you refuse to spend
+            &mdash; for slope, for detours, for a pack that is not as young as it was. The worst point
+            is <code>S/&radic;3</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Try the defaults first.</b> A 20&nbsp;kWh vehicle drawing 175&nbsp;Wh/km with 250&nbsp;W of
+      housekeeping at 8&nbsp;km/h gets about 97&nbsp;km on a charge. Hold 40% back and 58&nbsp;km is
+      what you can actually commit to, which supports posts 75&nbsp;km apart with a third of that
+      range still spare. Now drag the traverse speed down to
+      3&nbsp;km/h, a realistic figure for a loaded hauler on a slope: the housekeeping load stops
+      amortising, range falls to 77&nbsp;km, and a 34% margin becomes 7%. Take it to 2&nbsp;km/h and
+      the middle of every triangle drops out of reach altogether. <em>Range is not a property of the
+      battery. It is a property of the mission profile.</em>
+    </div>
+  </section>
+
+  <!-- ============================ POWER ============================ -->
+  <section id="power">
+    <p class="sec-n"><i>07</i> Where the power comes from</p>
+    <h2>A post is mostly an array, a battery and a very good thermostat</h2>
+    <p class="sec-lede">
+      At the lunar poles the Sun sits on the horizon and circles, never climbing more than a couple
+      of degrees. Everything about polar solar follows from that one fact, and most of it is good
+      news.
+    </p>
+
+    <div class="cards three">
+      <article class="card">
+        <p class="n">Geometry</p>
+        <h3>The array stands up</h3>
+        <p>
+          With the Sun at 1.5&deg; of elevation, a <em>vertical</em> panel is at near-normal
+          incidence &mdash; the opposite of Earth, where flat is best. Vertical panels also shed dust
+          instead of collecting it, and they need only azimuth tracking: one axis, one bearing, one
+          motor. It is the simplest tracker that exists, and the pole hands it to you for free.
+        </p>
+        <div class="chips"><span class="chip">4.2 m&sup2;</span><span class="chip">1.3 kW nominal</span><span class="chip">one-axis</span></div>
+      </article>
+      <article class="card" style="--accent:var(--cold)">
+        <p class="n">Buffer</p>
+        <h3>The battery is for the dark, not the day</h3>
+        <p>
+          Over an Earth day a crest post at 85% illumination gathers around 26&nbsp;kWh &mdash; about
+          one and a half rover packs. A 30&nbsp;kWh heated buffer carries it through the short
+          eclipses and lets a rover arrive at an awkward hour and still leave full.
+        </p>
+        <div class="chips"><span class="chip">30 kWh</span><span class="chip">heated</span><span class="chip">~26 kWh/day in</span></div>
+      </article>
+      <article class="card" style="--accent:var(--sun)">
+        <p class="n">Eclipse</p>
+        <h3>Even the best crest goes dark</h3>
+        <p>
+          Not for two weeks like the equator, but for stretches measured in days. A buffer alone will
+          keep the post alive and deliver two charges; it will not run a busy site. So a post gets a
+          second source: a Mode&nbsp;3 trunk feed from a depot, or an <a href="/ltec">LTEC</a> unit
+          using the 40&nbsp;K crater floor below as its cold sink, which does not care whether the Sun
+          is up.
+        </p>
+        <div class="chips"><span class="chip">trunk feed</span><span class="chip">LTEC tie-in</span></div>
+      </article>
+    </div>
+
+    <div class="tscroll">
+      <table>
+        <caption>CraterVolt Post Mk1 &mdash; proposed configuration.</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Figure</th><th scope="col">Why that figure</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Array</th><td><b>4.2 m&sup2;</b>, vertical, azimuth-tracked</td>
+            <td>Near-normal incidence at polar sun angles; sheds dust; a single tracking axis</td></tr>
+          <tr><th scope="row">Nominal output</th><td><b>1.3 kW</b></td>
+            <td>30% cell efficiency after temperature, dust, wiring and conversion losses</td></tr>
+          <tr><th scope="row">Buffer</th><td><b>30 kWh</b>, heated</td>
+            <td>Two rover charges in hand, plus the post's own survival through an eclipse</td></tr>
+          <tr><th scope="row">Ports</th><td>1 &times; Mode 2, 2 &times; Mode 1</td>
+            <td>One fast bay for crew turnarounds, two parking pads that need no moving parts</td></tr>
+          <tr><th scope="row">Thermal rail</th><td>500 W per port, always available</td>
+            <td>Preconditioning is on the critical path for every cold arrival</td></tr>
+          <tr><th scope="row">Mass</th><td><b>310 kg</b></td>
+            <td>Within a single CLPS-class payload slot; two posts per delivery</td></tr>
+          <tr><th scope="row">Stowed volume</th><td>1.2 m cube</td>
+            <td>Array and pads fold against the buffer; the pedestal is the shipping frame</td></tr>
+          <tr><th scope="row">Deployment</th><td>40 min, teleoperated</td>
+            <td>No EVA required to commission one, which is the only cost that really matters</td></tr>
+          <tr><th scope="row">Relocatable variant</th><td><b>65 kg</b>, 8 kWh, Mode 1 only</td>
+            <td>Carried and dropped by the rovers themselves to close a gap in the lattice</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================ BUSINESS ============================ -->
+  <section id="business">
+    <p class="sec-n"><i>08</i> How it pays for itself</p>
+    <h2>Give away the standard, sell the conformance and the kilowatt-hours</h2>
+    <p class="sec-lede">
+      A charging standard that only one fleet uses is worth nothing, so LCSI is royalty-free and
+      always will be. The value is not in the document. It is in being the organisation that can tell
+      a vehicle programme, before it launches, whether its charge port will actually work &mdash; and
+      in owning the posts once there is something to charge.
+    </p>
+
+    <div class="tscroll">
+      <table>
+        <caption>Why the existing standards do not transfer.</caption>
+        <thead><tr><th scope="col">Prior art</th><th scope="col">What it gets right</th><th scope="col">Where it breaks on the Moon</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CCS, NACS, CHAdeMO</th>
+            <td>Mature, high power, proven at scale</td>
+            <td>Exposed contacts, air-dependent arc behaviour, a protective earth that does not exist, and no thermal service</td></tr>
+          <tr><th scope="row">SAE J2954 wireless</th>
+            <td>The right coupling and the right frequency band; CraterVolt borrows both</td>
+            <td>Written for a sealed garage floor, not vacuum, 300 K of thermal swing and abrasive charged dust</td></tr>
+          <tr><th scope="row">ISO 15118 Plug &amp; Charge</th>
+            <td>Exactly the right idea about identity and automatic authorisation</td>
+            <td>Assumes a billing relationship and a network connection, neither of which survives a 2.6 s delay and four space agencies</td></tr>
+          <tr><th scope="row">Lunar comms interoperability work</th>
+            <td>Proves agencies will adopt a common surface interface when one is written down</td>
+            <td>It standardises bits. Nobody has done the same job for amps</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards two" style="margin-top:2rem">
+      <article class="card">
+        <p class="n">Revenue, today</p>
+        <h3>Conformance testing</h3>
+        <p>
+          The customers exist <em>now</em>: vehicle programmes are drawing charge ports this year.
+          CraterVolt sells access to the test range &mdash; a thermal-vacuum chamber with a regolith
+          simulant dust box and a reference post &mdash; plus the <b>LCSI Certified</b> mark that comes
+          out of passing. This is the Wi-Fi Alliance model, and it is the wedge: the first paying
+          product is also the mechanism by which the standard gets adopted.
+        </p>
+        <div class="chips"><span class="chip">per-campaign fee</span><span class="chip">certification mark</span><span class="chip">customers today</span></div>
+      </article>
+      <article class="card" style="--accent:var(--cold)">
+        <p class="n">Revenue, later</p>
+        <h3>Posts and kilowatt-hours</h3>
+        <p>
+          Posts sold to agencies and primes as payload hardware, then the network operated for a fee
+          per kilowatt-hour and per kilowatt-hour-thermal delivered, settled against the signed session
+          records the protocol already produces. Operating a network is a better business than selling
+          boxes, but it only becomes possible after there is traffic.
+        </p>
+        <div class="chips"><span class="chip">hardware</span><span class="chip">energy services</span><span class="chip">thermal services</span></div>
+      </article>
+    </div>
+
+    <div class="note">
+      <b>Why not keep the standard proprietary and charge for it?</b> Because the thing being sold is
+      interoperability, and interoperability you have to pay for is just a product with extra steps.
+      A closed lunar charging standard would be adopted by one fleet, the second fleet would write its
+      own, and the Moon would inherit Earth's connector wars at a hundred thousand dollars a kilogram.
+      Open the spec, make the conformance programme the thing that is hard to replicate, and every
+      vehicle that certifies makes the network more valuable than the day before.
+    </div>
+  </section>
+
+  <!-- ============================ ROADMAP ============================ -->
+  <section id="roadmap">
+    <p class="sec-n"><i>09</i> Roadmap</p>
+    <h2>What we have built, and what has to happen next</h2>
+    <p class="sec-lede">
+      Honestly stated: this is a specification and a bench rig. It is technology readiness level 2
+      going on 3. Everything below the first row is work, not achievement.
+    </p>
+
+    <ol class="road">
+      <li class="now">
+        <span class="trl">TRL 2&ndash;3</span>
+        <div>
+          <h3>Now &mdash; the spec and a coil pair on a bench</h3>
+          <p>LCSI draft v0.9 written down in full: geometry, voltage band, bonding sequence, message
+            set, thermal service. A 120&nbsp;V coil pair transferring power across a 100&nbsp;mm air
+            gap at Earth ambient, with the complete nine-step handshake running in software between
+            two microcontrollers.</p>
+        </div>
+      </li>
+      <li>
+        <span class="trl">TRL 3</span>
+        <div>
+          <h3>The dust box and the cold soak</h3>
+          <p>Lunar regolith simulant in the gap, and the thermal rail cold-soaked with liquid
+            nitrogen. The question to answer: does Mode&nbsp;1 hold its efficiency with charged
+            simulant drifting between the coils, and does a bond ring survive a thousand mating cycles
+            in the stuff? Nobody can answer either from a drawing.</p>
+        </div>
+      </li>
+      <li>
+        <span class="trl">TRL 4</span>
+        <div>
+          <h3>Thermal vacuum</h3>
+          <p>The full handshake end to end at 10<sup>&minus;6</sup>&nbsp;torr across
+            &minus;180&nbsp;&deg;C to +120&nbsp;&deg;C. This is where the Mode&nbsp;2 head either
+            survives arc and cold-weld testing or gets redesigned, and where the preconditioning
+            timeline stops being an estimate.</p>
+        </div>
+      </li>
+      <li>
+        <span class="trl">TRL 5</span>
+        <div>
+          <h3>Analogue field trial</h3>
+          <p>A rover chassis, a real post, a dusty volcanic site, and an injected 2.6&nbsp;second
+            command delay so the alignment loop has to work the way it will have to work. Two
+            independently built vehicles mating to the same post on the same day is the only test that
+            proves a standard is a standard.</p>
+        </div>
+      </li>
+      <li>
+        <span class="trl">TRL 6+</span>
+        <div>
+          <h3>A ride-share demonstration</h3>
+          <p>One post, one relocatable pad, one rover, one real session on the lunar surface as a
+            secondary payload. The deliverable is not a photograph. It is a signed session record from
+            the Moon.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============================ OPEN QUESTIONS ============================ -->
+  <section id="open">
+    <p class="sec-n"><i>10</i> Open questions</p>
+    <h2>Where we would most like to be argued with</h2>
+    <p class="sec-lede">
+      These are unresolved, and pretending otherwise would be the fastest way to get the design wrong.
+    </p>
+    <ul class="qs">
+      <li><b>Is 3.3 kW the right Mode 1 ceiling?</b> It makes an overnight charge comfortably.
+        Going to 7&nbsp;kW halves the wait but roughly doubles coil mass and sharply worsens the waste
+        heat problem on a post whose only way to shed heat is a radiator.</li>
+      <li><b>Should the thermal rail be electrical or a fluid coupling?</b> We chose electrical because
+        it is simpler and shares the bond path. A pumped loop moves heat far more cheaply per kilogram
+        of hardware, and a Mode&nbsp;3 depot could reasonably offer both.</li>
+      <li><b>Is 120 V right?</b> It sits where lunar surface power standards appear to be heading, which
+        is the argument for it. A 400&nbsp;V class would cut conductor mass on a 12&nbsp;kW link
+        considerably. We would rather be compatible than optimal, but that is a judgement, not a
+        finding.</li>
+      <li><b>Who holds the registry of accounting tokens?</b> A governance question, not an engineering
+        one. LCSI can specify the shape of the record without answering who keeps the ledger &mdash;
+        but someone has to.</li>
+      <li><b>How do you certify an interface that gets exactly one integration test?</b> Nothing comes
+        back. The conformance programme has to be trusted more than the flight hardware is, which is a
+        higher bar than any terrestrial certification body has ever had to meet.</li>
+      <li><b>Does the relocatable post survive being driven over a rock by a teleoperated rover?</b>
+        Our gap-filling strategy quietly assumes a 65&nbsp;kg pallet can be placed on unsurveyed ground
+        and still work. That assumption has not been tested.</li>
+    </ul>
+  </section>
+
+  <!-- ============================ TEAM ============================ -->
+  <section id="team">
+    <p class="sec-n"><i>11</i> Team</p>
+    <h2>Who is building it</h2>
+    <p class="sec-lede">
+      CraterVolt is a student entry to the Conrad Challenge in the Aerospace &amp; Aviation category.
+    </p>
+    <div class="team">
+      <article class="member"><p class="nm">Bernie Dyke</p></article>
+      <article class="member"><p class="nm">Emma Giasoumi</p></article>
+      <article class="member"><p class="nm">Wilson Steinbach</p></article>
+      <article class="member"><p class="nm">Angus Mann</p></article>
+      <article class="member"><p class="nm">Kyra Loft-Morrow</p></article>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <b style="color:var(--ink-2)">CraterVolt</b> &mdash; LCSI, the Lunar Standard Charging Interface,
+      and a network of charge posts for the lunar south pole. A student project entered in the
+      Conrad Challenge, Aerospace &amp; Aviation.
+    </p>
+    <p>
+      Every figure on this page is this project's own proposal unless stated otherwise. LCSI is a draft
+      written by this team and is not an adopted standard. CraterVolt is not affiliated with NASA or
+      with any of the vehicle programmes named; the Lunar Terrain Vehicle selections described are
+      NASA's April&nbsp;2024 announcement of three teams to mature designs, with one to be chosen for a
+      demonstration mission. All drawings are schematic cross-sections and charts, not engineering
+      drawings or survey data.
+    </p>
+    <p>
+      <span class="url">texflow.work/CraterVolt</span> &middot;
+      <a href="/">TexFlow</a> &middot;
+      <a href="/ltec">LTEC</a> &middot;
+      <a href="/psrmap/">PSR map</a> &middot;
+      <a href="/lab">The Lab</a>
+    </p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---- the spacing calculator ----
+  // Range is a property of the mission profile, not of the battery: the
+  // housekeeping load is a cost per *hour*, so it only amortises if you are
+  // actually moving. That single term is what makes slow rovers expensive.
+  var keys = ['b', 'e', 'h', 'v', 'd', 's'];
+  var el = {};
+  var missing = false;
+  keys.forEach(function (k) {
+    el[k] = document.getElementById('cv-' + k);
+    el[k + 'o'] = document.getElementById('cv-' + k + 'o');
+    if (!el[k]) missing = true;
+  });
+  var out = {};
+  [1, 2, 3, 4, 5].forEach(function (n) { out[n] = document.getElementById('cv-r' + n); });
+  var vBox = document.getElementById('cv-v2');
+  var vTitle = document.getElementById('cv-vt');
+  var vBody = document.getElementById('cv-vb');
+  if (missing || !vBox) return;
+
+  var ROOT3 = Math.sqrt(3);
+
+  function recalc() {
+    var b = +el.b.value;   // usable battery, kWh
+    var e = +el.e.value;   // traction, Wh/km
+    var h = +el.h.value;   // housekeeping, W
+    var v = +el.v.value;   // traverse speed, km/h
+    var d = +el.d.value;   // reserve, %
+    var s = +el.s.value;   // post spacing, km
+
+    el.bo.textContent = b + ' kWh';
+    el.eo.textContent = e + ' Wh/km';
+    el.ho.textContent = h + ' W';
+    el.vo.textContent = v + ' km/h';
+    el['do'].textContent = d + '%';
+    el.so.textContent = s + ' km';
+
+    var perKm = e + h / v;
+    var full = (b * 1000) / perKm;
+    var safe = full * (1 - d / 100);
+    var worst = s / ROOT3;
+    var margin = ((safe - worst) / worst) * 100;
+
+    out[1].textContent = Math.round(perKm) + ' Wh/km';
+    out[2].textContent = Math.round(full) + ' km';
+    out[3].textContent = Math.round(safe) + ' km';
+    out[4].textContent = Math.round(worst) + ' km';
+    out[5].textContent = (margin >= 0 ? '+' : '−') + Math.round(Math.abs(margin)) + '%';
+
+    var cls, title, body;
+    if (margin >= 25) {
+      cls = 'ok';
+      title = 'Three-post redundancy';
+      body = 'The worst point inside every triangle is within safe range of all three posts, with '
+           + Math.round(margin) + '% to spare. This is a spacing worth building.';
+    } else if (margin >= 0) {
+      cls = 'thin';
+      title = 'Three posts, thin margin';
+      body = 'It closes, but only by ' + Math.round(margin) + '%. One tired cell or one unplanned '
+           + 'detour and it does not. Tighten the spacing or raise the reserve you hold back.';
+    } else if (s / 2 <= safe) {
+      cls = 'bad';
+      title = 'Corridors only';
+      body = 'A rover can follow the edges between posts, but it cannot cut across the middle of a '
+           + 'triangle — that pocket is ' + Math.round(worst - safe) + ' km beyond safe range. '
+           + 'This is precisely the hole a relocatable post exists to fill.';
+    } else {
+      cls = 'bad';
+      title = 'Dead zones between posts';
+      body = 'Even the midpoint of a hop is out of reach, so a rover leaving one post is not '
+           + 'guaranteed to arrive at the next. At this spacing it is not a network, it is a set '
+           + 'of islands.';
+    }
+    vBox.className = 'verdict ' + cls;
+    vTitle.textContent = title;
+    vBody.textContent = body;
+  }
+
+  keys.forEach(function (k) {
+    el[k].addEventListener('input', recalc);
+  });
+  recalc();
+
+  // One page, local fonts, no framework. After a single load, the hall's wifi
+  // stops mattering. Failure here is silent and costs nothing.
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
