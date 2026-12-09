@@ -213,4 +213,9 @@
     <priority>0.8</priority>
   </url>
   <!-- /FLOWS:SITEMAP -->
+  <url>
+    <loc>https://texflow.work/english/bildungsroman/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

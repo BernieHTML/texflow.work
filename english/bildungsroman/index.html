@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bildungsroman &middot; Good Will Hunting &amp; Great Expectations &middot; TexFlow</title>
+<meta name="description" content="A comparative study of the bildungsroman: Gus Van Sant's Good Will Hunting (1997) read alongside Charles Dickens's Great Expectations (1861). Structure, mentors, class, and what each text decides growth costs.">
+<meta name="author" content="B. Dyke">
+<meta name="theme-color" content="#0b0a09">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://texflow.work/english/bildungsroman/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TexFlow">
+<meta property="og:title" content="Bildungsroman — Good Will Hunting &amp; Great Expectations">
+<meta property="og:description" content="Two coming-of-age narratives, 136 years apart, compared on structure, mentorship, class and the price of becoming someone.">
+<meta property="og:url" content="https://texflow.work/english/bildungsroman/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0a09'/%3E%3Cpath d='M22 24h24a10 10 0 0 1 10 10v44a8 8 0 0 0-8-8H22z' fill='%23d8a657'/%3E%3Cpath d='M78 24H54a10 10 0 0 0-10 10v44a8 8 0 0 1 8-8h26z' fill='%238ba8c4'/%3E%3C/svg%3E">
+<style>
+/* Fonts are served from this directory, like the other long-form pages on the
+   site. A page that is going to be read in a classroom should not wait on a
+   CDN to become legible. */
+@font-face{font-family:'Inter var';src:url('inter-var.woff2') format('woff2');
+  font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Space Grotesk var';src:url('space-grotesk-var.woff2') format('woff2');
+  font-weight:300 700;font-style:normal;font-display:swap}
+
+:root{
+  /* One colour per text, used consistently everywhere: the film is warm
+     Boston brick, the novel is cold Kentish marsh. Shared ground is parchment. */
+  --film:#d8a657; --film-deep:#9c6f1f;
+  --novel:#8ba8c4; --novel-deep:#4d7692;
+  --shared:#cbbfa8;
+  --ink:#f6f3ee; --ink-2:#cdc5b8; --ink-3:#9a9287;
+  --base:#0b0a09;
+  --glass:rgba(18,16,14,.76); --glass-2:rgba(26,23,20,.6);
+  --line:rgba(255,255,255,.12); --line-soft:rgba(255,255,255,.07);
+  --sans:'Inter var','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Space Grotesk var','Space Grotesk','Inter var',system-ui,sans-serif;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --r:16px; --r-sm:11px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--base);color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  min-height:100%;position:relative;overflow-x:hidden}
+
+/* Warm light top right, cold light bottom left — the two texts bleeding in
+   from opposite corners. */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(980px 620px at 86% -12%, rgba(216,166,87,.13), transparent 68%),
+    radial-gradient(900px 680px at 4% 104%, rgba(139,168,196,.13), transparent 66%),
+    radial-gradient(700px 520px at 48% 46%, rgba(203,191,168,.05), transparent 70%),
+    var(--base)}
+
+.wrap{max-width:1000px;margin:0 auto;padding:1rem 1rem 3rem;
+  padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+
+a{color:var(--film)}
+::selection{background:rgba(216,166,87,.28)}
+:focus-visible{outline:2px solid var(--film);outline-offset:3px;border-radius:4px}
+
+/* ---- top bar ---- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem 0 1.4rem}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand b{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.01em}
+.brand span{color:var(--ink-3);font-size:.88rem}
+.up{font-size:.82rem;color:var(--ink-3);text-decoration:none;border:1px solid var(--line);
+  border-radius:999px;padding:.42rem .82rem;white-space:nowrap;transition:.18s}
+.up:hover,.up:focus-visible{color:var(--ink);border-color:var(--film)}
+
+/* ---- hero ---- */
+.eyebrow{font-family:var(--display);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--film)}
+h1{font-family:var(--display);font-size:clamp(2rem,8.4vw,3.4rem);font-weight:600;
+  line-height:1.03;letter-spacing:-.018em;margin:.5rem 0 .25rem}
+.sub{font-family:var(--display);font-size:clamp(1rem,4vw,1.3rem);font-weight:400;
+  color:var(--ink-2);letter-spacing:-.01em;margin-bottom:.8rem}
+.sub em{font-style:normal;color:var(--film)}
+.sub i{font-style:normal;color:var(--novel)}
+.lede{color:var(--ink-2);font-size:clamp(.97rem,3.6vw,1.12rem);line-height:1.6;max-width:64ch}
+.lede b{color:var(--ink);font-weight:600}
+
+/* The two texts, named once, up front. */
+.texts{display:grid;gap:.85rem;margin:1.5rem 0 1.4rem}
+@media(min-width:720px){.texts{grid-template-columns:1fr 1fr}}
+.text-card{position:relative;background:var(--glass);border:1px solid var(--line);
+  border-radius:var(--r);padding:1rem 1.1rem;--accent:var(--film)}
+.text-card.novel{--accent:var(--novel)}
+.text-card::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--accent)}
+.text-card .kind{font-family:var(--display);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent)}
+.text-card h2{font-family:var(--serif);font-size:clamp(1.15rem,4.4vw,1.4rem);font-weight:600;
+  font-style:italic;line-height:1.2;margin:.35rem 0 .3rem;letter-spacing:0}
+.text-card .meta{font-size:.82rem;color:var(--ink-3);line-height:1.5}
+
+.jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 2.6rem}
+.jump a{font-size:.78rem;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);
+  border-radius:999px;padding:.4rem .78rem;transition:.18s;background:var(--glass-2)}
+.jump a:hover,.jump a:focus-visible{color:var(--ink);border-color:var(--film)}
+
+/* ---- sections ---- */
+section{margin:0 0 3.2rem;scroll-margin-top:1rem}
+.sec-n{font-family:var(--display);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:.4rem}
+.sec-n i{font-style:normal;color:var(--film);margin-right:.5rem}
+h2{font-family:var(--display);font-size:clamp(1.4rem,5.6vw,2rem);font-weight:600;
+  line-height:1.12;letter-spacing:-.014em;margin-bottom:.6rem}
+h3{font-family:var(--display);font-size:clamp(1.05rem,4.2vw,1.22rem);font-weight:600;
+  line-height:1.2;margin:0 0 .4rem}
+.sec-lede{color:var(--ink-2);font-size:clamp(.94rem,3.4vw,1.04rem);line-height:1.62;max-width:66ch}
+section p+p{margin-top:.8rem}
+.body{color:var(--ink-2);font-size:.95rem;line-height:1.64;max-width:66ch}
+.body b,.sec-lede b{color:var(--ink);font-weight:600}
+.q{font-family:var(--serif);font-size:1rem;line-height:1.6;color:var(--ink-2);font-style:italic;
+  max-width:60ch;border-left:2px solid var(--line);padding-left:.9rem;margin:1rem 0}
+
+/* ---- the comparison pair: one row per point of comparison ---- */
+.pair{display:grid;gap:.85rem;margin-top:1.2rem}
+@media(min-width:760px){.pair{grid-template-columns:1fr 1fr}}
+.side{position:relative;background:var(--glass);border:1px solid var(--line);
+  border-radius:var(--r);padding:1rem 1.1rem 1.1rem;--accent:var(--film)}
+.side.novel{--accent:var(--novel)}
+.side::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  border-radius:0 3px 3px 0;background:var(--accent)}
+.side .who{font-family:var(--display);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.45rem}
+.side p{color:var(--ink-2);font-size:.93rem;line-height:1.6}
+
+/* A full-width row for the synthesis that follows a pair. */
+.synthesis{background:var(--glass-2);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:1rem 1.1rem;margin-top:.85rem;border-left:3px solid var(--shared)}
+.synthesis .who{font-family:var(--display);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--shared);margin-bottom:.45rem}
+.synthesis p{color:var(--ink-2);font-size:.93rem;line-height:1.62;max-width:72ch}
+
+/* ---- placeholder slots: this page is a scaffold, and says so ---- */
+.todo{color:var(--ink-3);font-size:.9rem;line-height:1.6;font-style:italic}
+.todo::before{content:'Draft ';font-family:var(--display);font-style:normal;font-size:.62rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+  border:1px solid var(--line);border-radius:999px;padding:.12rem .45rem;margin-right:.5rem;
+  vertical-align:.1em}
+.empty{border:1px dashed var(--line);border-radius:var(--r-sm);padding:.9rem 1rem;
+  color:var(--ink-3);font-size:.88rem;line-height:1.55;font-style:italic;background:transparent}
+
+/* ---- the comparison table ---- */
+.table-scroll{margin:1.2rem -1rem 0;padding:0 1rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.88rem}
+caption{text-align:left;color:var(--ink-3);font-size:.82rem;padding-bottom:.6rem}
+th,td{text-align:left;vertical-align:top;padding:.62rem .7rem;border-bottom:1px solid var(--line-soft)}
+thead th{font-family:var(--display);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);border-bottom:1px solid var(--line)}
+thead th.f{color:var(--film)} thead th.n{color:var(--novel)}
+tbody th{font-weight:600;color:var(--ink);font-size:.88rem;width:22%}
+td{color:var(--ink-2)}
+td:empty::after{content:'—';color:var(--ink-3)}
+
+/* ---- footer ---- */
+footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line);
+  color:var(--ink-3);font-size:.82rem;line-height:1.6}
+footer p+p{margin-top:.7rem}
+footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover,footer a:focus-visible{color:var(--ink);border-color:var(--film)}
+footer .url{font-family:var(--mono);font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="/"><img src="/texflowlogo.png" alt="TexFlow"><b>TexFlow</b><span>/ English</span></a>
+    <a class="up" href="/">&larr; TexFlow</a>
+  </div>
+
+  <header>
+    <p class="eyebrow">Comparative study &middot; The bildungsroman</p>
+    <h1>Two ways to grow up</h1>
+    <p class="sub"><em>Good Will Hunting</em> and <i>Great Expectations</i> as bildungsroman.</p>
+    <p class="lede">
+      A film from 1997 and a novel from 1861, both built on the same frame: a clever young man of no
+      standing, a sudden chance at a larger life, a mentor who is not quite what he first appears, and
+      a long argument with the place he came from. This page sets the two side by side and asks where
+      the genre holds and where each text breaks it.
+    </p>
+
+    <div class="texts">
+      <article class="text-card">
+        <p class="kind">Film &middot; 1997</p>
+        <h2>Good Will Hunting</h2>
+        <p class="meta">
+          Dir. Gus Van Sant. Screenplay by Matt Damon and Ben Affleck.
+          South Boston and MIT. Will Hunting, 20, janitor and autodidact.
+        </p>
+      </article>
+      <article class="text-card novel">
+        <p class="kind">Novel &middot; 1861</p>
+        <h2>Great Expectations</h2>
+        <p class="meta">
+          Charles Dickens. Serialised 1860&ndash;61 in <i>All the Year Round</i>.
+          The Kentish marshes and London. Pip, narrating his own childhood upward.
+        </p>
+      </article>
+    </div>
+
+    <nav class="jump" aria-label="On this page">
+      <a href="#genre">The genre</a>
+      <a href="#origins">Origins</a>
+      <a href="#call">The summons</a>
+      <a href="#mentors">Mentors</a>
+      <a href="#class">Class and shame</a>
+      <a href="#love">Love as a measure</a>
+      <a href="#form">Form and narration</a>
+      <a href="#endings">Endings</a>
+      <a href="#table">At a glance</a>
+      <a href="#questions">Essay questions</a>
+      <a href="#sources">Texts and sources</a>
+    </nav>
+  </header>
+
+  <main>
+
+  <!-- ============================ THE GENRE ============================ -->
+  <section id="genre">
+    <p class="sec-n"><i>01</i> The genre</p>
+    <h2>What a bildungsroman is asked to do</h2>
+    <p class="sec-lede">
+      Before comparing the two texts, fix the criteria: what features a narrative needs before the
+      label earns its keep, and which of them are negotiable.
+    </p>
+    <p class="todo">
+      Definition of the form, its German origins, and the three or four structural tests this page
+      will apply to both texts. State plainly which tests each text passes.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">Good Will Hunting</p>
+        <p class="todo">Which criteria the film satisfies, and on what evidence.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">Great Expectations</p>
+        <p class="todo">Which criteria the novel satisfies, and on what evidence.</p>
+      </article>
+    </div>
+    <div class="synthesis">
+      <p class="who">Where that leaves the comparison</p>
+      <p class="todo">One claim this page will defend across the sections that follow.</p>
+    </div>
+  </section>
+
+  <!-- ============================ ORIGINS ============================ -->
+  <section id="origins">
+    <p class="sec-n"><i>02</i> Origins</p>
+    <h2>Where each protagonist starts</h2>
+    <p class="sec-lede">
+      Both texts open on a boy with no capital of any kind except intelligence, and both make that
+      opening setting do a great deal of the later work.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">Will &middot; South Boston</p>
+        <p class="todo">Orphanhood, foster care, the bar, the crew, the labouring jobs.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">Pip &middot; the marshes</p>
+        <p class="todo">The forge, Mrs Joe, the churchyard, the convict in the mist.</p>
+      </article>
+    </div>
+    <div class="synthesis">
+      <p class="who">What the two openings share</p>
+      <p class="todo">The structural function of an orphan with a borrowed family.</p>
+    </div>
+  </section>
+
+  <!-- ============================ THE SUMMONS ============================ -->
+  <section id="call">
+    <p class="sec-n"><i>03</i> The summons</p>
+    <h2>The chance that arrives unasked</h2>
+    <p class="sec-lede">
+      Each protagonist is lifted out of his origins by an offer he did not seek, from a source he
+      misreads.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">The blackboard, and Lambeau's bargain</p>
+        <p class="todo">The solved proof, the court deal, therapy as the price of freedom.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">The anonymous fortune</p>
+        <p class="todo">Jaggers's visit, the assumed benefactor, London as the destination.</p>
+      </article>
+    </div>
+    <div class="synthesis">
+      <p class="who">Misreading the source</p>
+      <p class="todo">Both plots turn on the protagonist being wrong about who is helping him, and why.</p>
+    </div>
+  </section>
+
+  <!-- ============================ MENTORS ============================ -->
+  <section id="mentors">
+    <p class="sec-n"><i>04</i> Mentors</p>
+    <h2>Who does the teaching, and what it costs them</h2>
+    <p class="sec-lede">
+      The bildungsroman needs a figure who stands between the protagonist and the world. Both texts
+      supply several, and set them against each other.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">Sean, Lambeau, Chuckie</p>
+        <p class="todo">Three competing models of what Will owes his own talent.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">Joe, Magwitch, Jaggers, Miss Havisham</p>
+        <p class="todo">The father Pip disowns against the father he never suspected.</p>
+      </article>
+    </div>
+    <div class="synthesis">
+      <p class="who">The mentor who is also the wound</p>
+      <p class="todo">Both texts make the decisive teacher a man the hero is ashamed of.</p>
+    </div>
+  </section>
+
+  <!-- ============================ CLASS AND SHAME ============================ -->
+  <section id="class">
+    <p class="sec-n"><i>05</i> Class and shame</p>
+    <h2>Moving up, and what it does to loyalty</h2>
+    <p class="sec-lede">
+      Both texts are about social mobility before they are about anything else, and both treat shame
+      as its characteristic symptom.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">Good Will Hunting</p>
+        <p class="todo">The Harvard bar scene, the job interviews, loyalty to the crew.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">Great Expectations</p>
+        <p class="todo">Pip's embarrassment at Joe's visit, the gentleman's debts, Biddy.</p>
+      </article>
+    </div>
+    <div class="synthesis">
+      <p class="who">Two verdicts on class</p>
+      <p class="todo">Where the film and the novel disagree about whether the climb is worth it.</p>
+    </div>
+  </section>
+
+  <!-- ============================ LOVE ============================ -->
+  <section id="love">
+    <p class="sec-n"><i>06</i> Love as a measure</p>
+    <h2>Skylar and Estella</h2>
+    <p class="sec-lede">
+      In both texts the romance is a gauge of the protagonist's development rather than a plot in its
+      own right &mdash; and the two gauges read in opposite directions.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">Skylar</p>
+        <p class="todo">The lie about his family, the fight, and what the last scene decides.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">Estella</p>
+        <p class="todo">Trained to wound, chosen anyway; the two endings Dickens wrote.</p>
+      </article>
+    </div>
+    <div class="synthesis">
+      <p class="who">What each romance measures</p>
+      <p class="todo">Attachment as proof of growth in one text, and of delusion in the other.</p>
+    </div>
+  </section>
+
+  <!-- ============================ FORM ============================ -->
+  <section id="form">
+    <p class="sec-n"><i>07</i> Form and narration</p>
+    <h2>A film and a first-person novel are not the same instrument</h2>
+    <p class="sec-lede">
+      The most important differences between these two works are not thematic. One has a narrator
+      who knows the ending; the other has two hours and a camera.
+    </p>
+    <p class="todo">
+      Retrospective first person and its irony, serial publication and its rhythms, against
+      screenplay economy, the therapy scene as the film's substitute for interiority, and what the
+      camera can show that Pip's narration must tell.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">Screen</p>
+        <p class="todo">Scene structure, repetition of the office setting, the montage problem.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">Page</p>
+        <p class="todo">The older Pip judging the younger; chapter and instalment endings.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ ENDINGS ============================ -->
+  <section id="endings">
+    <p class="sec-n"><i>08</i> Endings</p>
+    <h2>Departure, and whether it counts as maturity</h2>
+    <p class="sec-lede">
+      Both texts end with the protagonist leaving &mdash; and the genre's whole question is whether
+      leaving is an arrival.
+    </p>
+    <div class="pair">
+      <article class="side">
+        <p class="who">&ldquo;I had to go see about a girl.&rdquo;</p>
+        <p class="todo">The car heading west; what the film grants and what it withholds.</p>
+      </article>
+      <article class="side novel">
+        <p class="who">The ruined garden</p>
+        <p class="todo">Eleven years abroad, the original ending, and the revised one.</p>
+      </article>
+    </div>
+    <div class="synthesis">
+      <p class="who">The genre's closing test</p>
+      <p class="todo">Whether either protagonist has in fact been formed, or only relocated.</p>
+    </div>
+  </section>
+
+  <!-- ============================ AT A GLANCE ============================ -->
+  <section id="table">
+    <p class="sec-n"><i>09</i> At a glance</p>
+    <h2>The comparison in one table</h2>
+    <p class="sec-lede">
+      A revision aid, filled in once the sections above are written. Every row should be defensible
+      from the text.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>Rows to be completed; each cell wants a specific scene or chapter behind it.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Element</th>
+            <th scope="col" class="f">Good Will Hunting</th>
+            <th scope="col" class="n">Great Expectations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Protagonist</th><td></td><td></td></tr>
+          <tr><th scope="row">Starting station</th><td></td><td></td></tr>
+          <tr><th scope="row">Inciting chance</th><td></td><td></td></tr>
+          <tr><th scope="row">True benefactor</th><td></td><td></td></tr>
+          <tr><th scope="row">Primary mentor</th><td></td><td></td></tr>
+          <tr><th scope="row">Rejected home</th><td></td><td></td></tr>
+          <tr><th scope="row">Love interest</th><td></td><td></td></tr>
+          <tr><th scope="row">Central self-deception</th><td></td><td></td></tr>
+          <tr><th scope="row">Crisis</th><td></td><td></td></tr>
+          <tr><th scope="row">Recognition</th><td></td><td></td></tr>
+          <tr><th scope="row">Final position</th><td></td><td></td></tr>
+          <tr><th scope="row">Verdict on mobility</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================ QUESTIONS ============================ -->
+  <section id="questions">
+    <p class="sec-n"><i>10</i> Essay questions</p>
+    <h2>Questions this page should be able to answer</h2>
+    <p class="sec-lede">
+      Written first, deliberately, so the sections above have something to argue towards.
+    </p>
+    <div class="empty">
+      Three or four comparative questions, each answerable in 1,200 words using only these two
+      texts &mdash; plus a one-line sketch of the line of argument each would take.
+    </div>
+  </section>
+
+  <!-- ============================ SOURCES ============================ -->
+  <section id="sources">
+    <p class="sec-n"><i>11</i> Texts and sources</p>
+    <h2>Editions used</h2>
+    <p class="sec-lede">
+      Quotations on this page should cite a chapter for the novel and a scene for the film, from the
+      editions named here.
+    </p>
+    <div class="empty">
+      Novel edition and chapter-numbering, film release cut and runtime, and any criticism cited.
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <b style="color:var(--ink-2)">Two ways to grow up</b> &mdash; a comparative study of
+      <i>Good Will Hunting</i> (1997) and <i>Great Expectations</i> (1861) as bildungsroman.
+      Coursework in progress.
+    </p>
+    <p>
+      This page is a scaffold: the structure and the argument's skeleton are in place, and the
+      sections marked <i>Draft</i> are not yet written. Nothing here should be quoted as finished
+      analysis. Both works are referred to for study and criticism; no part of either text is
+      reproduced on this page.
+    </p>
+    <p>
+      <span class="url">texflow.work/english/bildungsroman</span> &middot;
+      <a href="/">TexFlow</a> &middot;
+      <a href="/lab">The Lab</a>
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
