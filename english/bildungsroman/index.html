@@ -192,6 +192,20 @@ footer a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--r
 footer a:hover,footer a:focus-visible{color:var(--ink);border-color:var(--ink-3)}
 footer .url{font-family:var(--mono);font-size:.8rem}
 
+/* ------------------------------------------------------------------
+   Embedded mode. When this page is framed — on a Google Site, say —
+   the site chrome belongs to the host page, not to this one, so the
+   masthead goes and the margins tighten. The embedding page supplies
+   the scrollbar's worth of height; everything here just reflows.
+   ------------------------------------------------------------------ */
+.embedded .topbar{display:none}
+.embedded .wrap{padding-top:1.75rem;max-width:44rem}
+.embedded header{margin-bottom:2.2rem}
+.embedded footer .site-links{display:none}
+@media (max-width:30rem){
+  .embedded .wrap{padding-left:1rem;padding-right:1rem}
+}
+
 /* ---- print: this is a study page, so it should print like one ---- */
 @media print{
   body{background:#fff;font-size:11pt}
@@ -202,6 +216,19 @@ footer .url{font-family:var(--mono);font-size:.8rem}
   a{color:inherit;text-decoration:none}
 }
 </style>
+<script>
+/* Decide before first paint whether this page is being framed, so an embed
+   never flashes its masthead. ?embed=1 forces the same mode for testing.
+   A cross-origin parent makes window.top throw rather than compare, and
+   that throw is itself the answer: we are inside someone else's page. */
+(function (d) {
+  var framed;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed || /[?&]embed=1\b/.test(location.search)) {
+    d.documentElement.className += ' embedded';
+  }
+})(document);
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -625,7 +652,7 @@ footer .url{font-family:var(--mono);font-size:.8rem}
       analysis. Both works are discussed for study and criticism; no lyrics or dialogue are
       reproduced on this page.
     </p>
-    <p>
+    <p class="site-links">
       <span class="url">texflow.work/english/bildungsroman</span> &middot;
       <a href="/">TexFlow</a> &middot;
       <a href="/lab">The Lab</a>
@@ -633,5 +660,22 @@ footer .url{font-family:var(--mono);font-size:.8rem}
   </footer>
 
 </div>
+
+<script>
+/* Inside a frame, a link to the rest of the site would load it into that
+   frame — a whole website in a box on someone's page. Send those to a new
+   tab instead. In-page anchors are left alone: they are what the contents
+   list is for. */
+(function () {
+  if (!/\bembedded\b/.test(document.documentElement.className)) return;
+  var links = document.querySelectorAll('a[href]');
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute('href');
+    if (href.charAt(0) === '#') continue;
+    links[i].target = '_blank';
+    links[i].rel = 'noopener';
+  }
+})();
+</script>
 </body>
 </html>
