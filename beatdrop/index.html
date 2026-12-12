@@ -172,6 +172,67 @@ h2{font-family:var(--display);font-weight:400;text-transform:uppercase;
 .foot a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--panel-3)}
 .foot a:hover{color:var(--ice)}
 
+/* ---- the console ---- */
+.ident{display:flex;align-items:center;gap:.7rem}
+.ident .who{flex:1;min-width:0}
+.ident .who b{display:block;font-family:var(--mono);font-size:1rem;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ident .who em{font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3)}
+.mini{display:flex;gap:3px;margin:.3rem 0 0}
+.mini i{width:11px;height:11px;background:#180f22;box-shadow:inset 0 0 0 1px #0d0714}
+.mini i.on{background:var(--amber);box-shadow:inset 0 0 0 1px #0d0714,0 0 7px rgba(255,180,0,.6)}
+.mini i.live{background:var(--hot);box-shadow:inset 0 0 0 1px #0d0714,0 0 9px var(--hot)}
+.tiny{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);background:none;border:1px solid var(--panel-3);padding:.34rem .55rem;
+  cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap}
+.tiny:hover{color:var(--ink);border-color:var(--ice)}
+
+/* level meter */
+.meter{display:flex;gap:2px;height:14px;margin:.5rem 0 0}
+.meter i{flex:1;background:#160e1f;box-shadow:inset 0 0 0 1px #0d0714}
+.meter i.on{background:var(--lime)}
+.meter i.on.mid{background:var(--amber)}
+.meter i.on.hi{background:var(--hot)}
+
+/* progress */
+.bar{height:16px;background:#0e0817;border:2px solid #0d0714;box-shadow:var(--bevel);
+  margin:.55rem 0 0;position:relative;overflow:hidden}
+.bar>i{position:absolute;inset:0 100% 0 0;background:repeating-linear-gradient(90deg,var(--hot) 0 9px,#c4005d 9px 14px);transition:right .12s linear}
+.tape{font-family:var(--mono);font-size:1.5rem;letter-spacing:.1em;color:var(--acid);
+  text-shadow:0 0 8px rgba(215,255,50,.4)}
+
+/* send */
+.send{display:grid;gap:.5rem}
+.drop{border:2px dashed var(--panel-3);padding:.9rem;text-align:center;cursor:pointer;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.drop.hot{border-color:var(--acid);color:var(--acid)}
+textarea{width:100%;font-family:var(--mono);font-size:.84rem;color:var(--ink);background:#0e0817;
+  border:2px solid #0d0714;box-shadow:var(--bevel);padding:.6rem;resize:vertical;min-height:4.6rem;
+  -webkit-appearance:none;appearance:none}
+textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
+
+/* inbox */
+.inbox{display:grid;gap:.5rem}
+.item{border:2px solid #0d0714;box-shadow:var(--bevel);background:#140d1e;padding:.6rem .7rem;
+  display:flex;gap:.6rem;align-items:center}
+.item img{width:46px;height:46px;object-fit:cover;flex:none;border:1px solid var(--panel-3)}
+.item .meta{flex:1;min-width:0}
+.item .meta b{display:block;font-family:var(--mono);font-size:.76rem;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .meta em{font-style:normal;font-family:var(--mono);font-size:.6rem;color:var(--ink-3);letter-spacing:.1em}
+.item pre{flex:1;min-width:0;font-family:var(--mono);font-size:.72rem;color:var(--ink-2);
+  white-space:pre-wrap;word-break:break-word;max-height:9rem;overflow:auto;margin:0}
+.item a.get{flex:none;font-family:var(--display);text-transform:uppercase;font-size:.95rem;
+  color:#180a12;background:linear-gradient(180deg,#eeff9b,var(--acid) 48%,#8fae00);
+  border:2px solid #0d0714;box-shadow:var(--bevel);padding:.3rem .55rem .24rem;text-decoration:none}
+
+.sig{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 0}
+.sig label{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.sig input{flex:1;min-width:0;font-family:var(--mono);font-size:.72rem;color:var(--ink);background:#0e0817;
+  border:2px solid #0d0714;box-shadow:var(--bevel);padding:.4rem .5rem;-webkit-appearance:none;appearance:none}
+.sig input:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--ice)}
+
 @media (min-width:470px){
   .btn{font-size:1.6rem}
   .wrap{padding-top:calc(1.4rem + env(safe-area-inset-top))}
@@ -227,6 +288,70 @@ h2{font-family:var(--display);font-weight:400;text-transform:uppercase;
 
     <div class="checker"></div>
     <button class="btn acid" id="keep">keep it</button>
+  </section>
+
+  <!-- ====================== the console ====================== -->
+  <section id="scr-console" class="hidden">
+
+    <div class="rack">
+      <div class="ident">
+        <div class="who">
+          <b id="me-name">@</b>
+          <em id="me-band"></em>
+          <div class="mini" id="me-beat"></div>
+        </div>
+        <button class="tiny" id="edit">edit</button>
+      </div>
+    </div>
+
+    <div class="lcd" id="lcd">off the air</div>
+    <div class="meter hidden" id="meter"></div>
+
+    <div class="row" id="transport" style="margin-top:.8rem">
+      <button class="btn" id="drop">drop the beat</button>
+      <button class="btn ice" id="listen">listen</button>
+    </div>
+    <button class="btn ghost sm hidden" id="cancel" style="margin-top:.5rem">stop</button>
+
+    <!-- open line -->
+    <div id="line" class="hidden">
+      <div class="checker"></div>
+      <p class="lbl"><i>&bull;</i> <span id="line-label">line open</span></p>
+
+      <div class="rack lit">
+        <div class="send">
+          <label class="drop" id="dz">
+            drop files here, or tap
+            <input id="pick" type="file" multiple hidden>
+          </label>
+          <div class="row">
+            <label class="btn acid sm" for="pick-img" style="cursor:pointer">photos</label>
+            <input id="pick-img" type="file" accept="image/*" multiple hidden>
+            <button class="btn ghost sm" id="send-text">send text</button>
+          </div>
+          <textarea id="ta" placeholder="text, a link, a block of code" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="rack hidden" id="prog-rack">
+        <div class="ident">
+          <div class="who"><em id="prog-what">sending</em><b id="prog-name"></b></div>
+          <span class="tape" id="prog-pct">000</span>
+        </div>
+        <div class="bar"><i id="prog-bar"></i></div>
+      </div>
+
+      <p class="lbl hidden" id="inbox-lbl"><i>&bull;</i> landed</p>
+      <div class="inbox" id="inbox"></div>
+
+      <button class="btn ghost sm" id="hangup" style="margin-top:.8rem">hang up</button>
+    </div>
+
+    <div class="sig">
+      <label for="sig-in">signal</label>
+      <input id="sig-in" type="text" inputmode="url" autocapitalize="none" spellcheck="false"
+             autocomplete="off" placeholder="pairdrop.net">
+    </div>
   </section>
 
   <p class="foot">
@@ -659,42 +784,448 @@ function Decoder(band, onResult, onLevel){
   }
 }
 
-/* The microphone end of it. */
+/* The microphone end of it.
+ *
+ * The windows come off the audio thread, not off requestAnimationFrame.
+ * A phone that dims its screen, or a tab that slips into the background,
+ * gets its frame callbacks throttled to a couple a second — nowhere near
+ * the nine-odd looks per symbol this needs — and the listener would go
+ * deaf without ever saying so. The audio clock does not get throttled.
+ *
+ * The worklet is built from a blob so the page stays one file.
+ */
+const TAP_SRC = `
+class BeatTap extends AudioWorkletProcessor {
+  constructor(){ super(); this.buf = new Float32Array(${N_WIN}); this.n = 0; }
+  process(inputs){
+    const ch = inputs[0] && inputs[0][0];
+    if (ch){
+      for (let i = 0; i < ch.length; i++){
+        this.buf[this.n++] = ch[i];
+        if (this.n === ${N_WIN}){
+          this.port.postMessage({ t: currentTime, x: this.buf.slice(0) });
+          this.buf.copyWithin(0, ${N_WIN/2});
+          this.n = ${N_WIN/2};
+        }
+      }
+    }
+    return true;
+  }
+}
+registerProcessor('beat-tap', BeatTap);
+`;
+
 const Listener = {
-  stream:null, raf:0, dec:null, src:null, analyser:null, buf:null,
+  stream:null, dec:null, src:null, node:null, sink:null, proc:null,
 
   async start(band, onResult, onLevel){
     const ctx = Audio.wake();
     if (!ctx || !navigator.mediaDevices) throw new Error('no-audio');
-    // Every one of these would eat the top of the band alive.
+    // Each of these would eat the top of the band alive.
     this.stream = await navigator.mediaDevices.getUserMedia({ audio:{
       echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1
     }});
-    this.src = ctx.createMediaStreamSource(this.stream);
-    this.analyser = ctx.createAnalyser();
-    this.analyser.fftSize = N_WIN;
-    this.analyser.smoothingTimeConstant = 0;
-    this.src.connect(this.analyser);
-    this.buf = new Float32Array(N_WIN);
     this.dec = new Decoder(band, onResult, onLevel);
+    this.src = ctx.createMediaStreamSource(this.stream);
 
-    const loop = () => {
-      if (!this.dec) return;
-      this.analyser.getFloatTimeDomainData(this.buf);
-      this.dec.push(this.buf, ctx.sampleRate, ctx.currentTime);
-      this.raf = requestAnimationFrame(loop);
-    };
-    this.raf = requestAnimationFrame(loop);
+    // A silent tap into the destination, so the graph is actually pulled.
+    this.sink = ctx.createGain();
+    this.sink.gain.value = 0;
+    this.sink.connect(ctx.destination);
+
+    const feed = (x, t) => { if (this.dec) this.dec.push(x, ctx.sampleRate, t); };
+
+    if (ctx.audioWorklet){
+      try{
+        if (!Audio._tap){
+          const url = URL.createObjectURL(new Blob([TAP_SRC], { type:'text/javascript' }));
+          Audio._tap = ctx.audioWorklet.addModule(url).then(() => URL.revokeObjectURL(url));
+        }
+        await Audio._tap;
+        if (!this.dec) return;                       // stopped while we waited
+        this.node = new AudioWorkletNode(ctx, 'beat-tap');
+        this.node.port.onmessage = (e) => feed(e.data.x, e.data.t);
+        this.src.connect(this.node); this.node.connect(this.sink);
+        return;
+      }catch(e){ Audio._tap = null; }
+    }
+
+    // Older Safari. Deprecated, noisy about it, and still the only
+    // thing that works there.
+    const SP = ctx.createScriptProcessor || ctx.createJavaScriptNode;
+    if (!SP) throw new Error('no-tap');
+    this.proc = SP.call(ctx, N_WIN, 1, 1);
+    this.proc.onaudioprocess = (e) => feed(e.inputBuffer.getChannelData(0), ctx.currentTime);
+    this.src.connect(this.proc); this.proc.connect(this.sink);
   },
 
   stop(){
-    if (this.raf) cancelAnimationFrame(this.raf);
-    this.raf = 0; this.dec = null;
-    if (this.src){ try{ this.src.disconnect(); }catch(e){} this.src = null; }
+    this.dec = null;
+    [this.src, this.node, this.proc, this.sink].forEach((n) => { if (n){ try{ n.disconnect(); }catch(e){} } });
+    if (this.node) this.node.port.onmessage = null;
+    if (this.proc) this.proc.onaudioprocess = null;
+    this.src = this.node = this.proc = this.sink = null;
     if (this.stream){ this.stream.getTracks().forEach((t) => t.stop()); this.stream = null; }
   },
 
   get running(){ return !!this.dec; }
+};
+
+/* ---------------------------------------------------------------- *
+ * 3. The transfer: a PairDrop client
+ * ------------------------------------------------------------------
+ * None of PairDrop's code is copied in here. This speaks its wire
+ * protocol — the signalling messages, the room model, the WebRTC
+ * handshake and the chunked data channel — to a real PairDrop
+ * signalling server, checked against upstream v1.11.3.
+ *
+ * The only thing beatdrop changes is how the pairing key gets from one
+ * device to the other. PairDrop shows you six digits to type. beatdrop
+ * plays them.
+ * ---------------------------------------------------------------- */
+
+const DEFAULT_SIGNAL = 'pairdrop.net';
+const SIG_STORE = 'beatdrop.signal.v1';
+const SECRET_STORE = 'beatdrop.secret.v1';
+
+function signalHost(){
+  try{ return localStorage.getItem(SIG_STORE) || DEFAULT_SIGNAL; }catch(e){ return DEFAULT_SIGNAL; }
+}
+function signalUrl(){
+  const host = signalHost().replace(/^wss?:\/\//, '').replace(/\/+$/, '');
+  const scheme = location.protocol === 'https:' ? 'wss://' : 'ws://';
+  return scheme + host + '/server?webrtc_supported=true';
+}
+
+const Net = {
+  ws:null, peerId:null, peers:{}, roomSecret:null, pairKey:null,
+  rtcConfig:{ sdpSemantics:'unified-plan', iceServers:[{ urls:'stun:stun.l.google.com:19302' }] },
+  on:{},
+
+  fire(ev, data){ if (this.on[ev]) this.on[ev](data); },
+
+  connect(){
+    if (this.ws && this.ws.readyState === 1) return Promise.resolve();
+    if (this._opening) return this._opening;
+    this._opening = new Promise((ok, bad) => {
+      let ws;
+      try{ ws = new WebSocket(signalUrl()); }catch(e){ this._opening = null; return bad(e); }
+      ws.binaryType = 'arraybuffer';
+      const fail = () => { this._opening = null; bad(new Error('no-signal')); };
+      ws.onopen = () => {
+        this.ws = ws; this._opening = null;
+        // A room secret from an earlier pairing puts us straight back in
+        // the room with whoever we paired with last.
+        let keep = null;
+        try{ keep = sessionStorage.getItem(SECRET_STORE); }catch(e){}
+        if (keep){ this.roomSecret = keep; this.send({ type:'room-secrets', roomSecrets:[keep] }); }
+        this.fire('open');
+        ok();
+      };
+      ws.onerror = fail;
+      ws.onclose = () => {
+        this.ws = null;
+        Object.keys(this.peers).forEach((id) => this.drop(id));
+        this.fire('closed');
+      };
+      ws.onmessage = (e) => this._message(e.data);
+    });
+    return this._opening;
+  },
+
+  send(msg){ if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(msg)); },
+
+  close(){
+    this.pairKey = null;
+    if (this.ws){ this.send({ type:'disconnect' }); this.ws.close(); this.ws = null; }
+    Object.keys(this.peers).forEach((id) => this.drop(id));
+  },
+
+  drop(id){
+    const p = this.peers[id];
+    if (!p) return;
+    delete this.peers[id];
+    p.close();
+    this.fire('peer-left', id);
+  },
+
+  _message(raw){
+    let m; try{ m = JSON.parse(raw); }catch(e){ return; }
+    switch (m.type){
+      case 'ping':                   this.send({ type:'pong' }); break;
+      case 'ws-config':
+        if (m.wsConfig && m.wsConfig.rtcConfig) this.rtcConfig = m.wsConfig.rtcConfig;
+        break;
+      case 'display-name':           this.peerId = m.peerId; break;
+
+      case 'pair-device-initiated':
+        this.roomSecret = m.roomSecret; this.pairKey = m.pairKey;
+        try{ sessionStorage.setItem(SECRET_STORE, m.roomSecret); }catch(e){}
+        this.fire('pair-key', m.pairKey);
+        break;
+      case 'pair-device-joined':
+        this.roomSecret = m.roomSecret; this.pairKey = null;
+        try{ sessionStorage.setItem(SECRET_STORE, m.roomSecret); }catch(e){}
+        this.fire('paired', m.peerId);
+        break;
+      case 'pair-device-join-key-invalid': this.fire('key-bad'); break;
+      case 'join-key-rate-limit':          this.fire('key-throttled'); break;
+      case 'pair-device-canceled':         this.pairKey = null; break;
+
+      case 'peers':
+        // We are the newcomer, so we make the offers.
+        (m.peers || []).forEach((info) => this._peer(info, true, m.roomType, m.roomId));
+        break;
+      case 'peer-joined':
+        this._peer(m.peer, false, m.roomType, m.roomId);
+        break;
+      case 'peer-left':
+        this.drop(m.peerId);
+        break;
+      case 'signal': {
+        const from = m.sender && m.sender.id;
+        if (!from) break;
+        const p = this.peers[from] || this._peer({ id:from, rtcSupported:true }, false, m.roomType, m.roomId);
+        p.onSignal(m);
+        break;
+      }
+    }
+  },
+
+  _peer(info, caller, roomType, roomId){
+    if (!info || !info.id) return null;
+    if (this.peers[info.id]) return this.peers[info.id];
+    const p = new Peer(info, caller, roomType, roomId);
+    this.peers[info.id] = p;
+    return p;
+  }
+};
+
+/* ---- one remote device ------------------------------------------ */
+
+const CHUNK = 64000;       // upstream FileChunker._chunkSize
+const PARTITION = 1e6;     // upstream FileChunker._maxPartitionSize
+
+function Peer(info, caller, roomType, roomId){
+  const self = this;
+  this.id = info.id;
+  this.name = (info.name && info.name.displayName) || 'someone';
+  this.roomType = roomType; this.roomId = roomId;
+
+  this.channel = null;
+  this.queue = [];  this.requested = null;  this.chunker = null;  this.busy = false;
+  this.accepted = null;  this.digester = null;  this.received = [];
+  this.gotBytes = 0;  this.lastProgress = 0;
+
+  const conn = this.conn = new RTCPeerConnection(Net.rtcConfig);
+  const iceQueue = [];
+  let haveRemote = false;
+
+  conn.onicecandidate = (e) => { if (e.candidate) sig({ ice:e.candidate }); };
+  conn.onconnectionstatechange = () => {
+    if (conn.connectionState === 'failed' || conn.connectionState === 'disconnected') Net.drop(self.id);
+  };
+
+  function sig(msg){
+    msg.type = 'signal'; msg.to = self.id;
+    msg.roomType = self.roomType; msg.roomId = self.roomId;
+    Net.send(msg);
+  }
+
+  if (caller){
+    const ch = conn.createDataChannel('data-channel', { ordered:true });
+    ch.onopen = (e) => opened(e);
+    conn.createOffer()
+      .then((d) => conn.setLocalDescription(d).then(() => sig({ sdp:conn.localDescription })))
+      .catch(() => {});
+  } else {
+    conn.ondatachannel = (e) => { e.channel.onopen = () => opened(e); };
+  }
+
+  this.onSignal = function(m){
+    if (m.sdp){
+      conn.setRemoteDescription(m.sdp).then(() => {
+        haveRemote = true;
+        while (iceQueue.length) conn.addIceCandidate(new RTCIceCandidate(iceQueue.shift())).catch(() => {});
+        if (m.sdp.type === 'offer'){
+          return conn.createAnswer()
+            .then((d) => conn.setLocalDescription(d).then(() => sig({ sdp:conn.localDescription })));
+        }
+      }).catch(() => {});
+    } else if (m.ice){
+      // Upstream does not buffer these. Candidates do arrive early.
+      if (haveRemote) conn.addIceCandidate(new RTCIceCandidate(m.ice)).catch(() => {});
+      else iceQueue.push(m.ice);
+    }
+  };
+
+  function opened(e){
+    const ch = e.channel || e.target;
+    ch.binaryType = 'arraybuffer';
+    ch.onmessage = (ev) => self._onData(ev.data);
+    ch.onclose = () => Net.drop(self.id);
+    self.channel = ch;
+    if (profile && profile.name) self.json({ type:'display-name-changed', displayName:profile.name });
+    Net.fire('peer-ready', self);
+  }
+
+  this.close = function(){
+    try{ if (self.channel) self.channel.close(); }catch(err){}
+    try{ conn.close(); }catch(err){}
+  };
+}
+
+Peer.prototype.json = function(o){
+  if (this.channel && this.channel.readyState === 'open') this.channel.send(JSON.stringify(o));
+};
+
+/* ---- sending ----------------------------------------------------- */
+
+Peer.prototype.sendFiles = async function(files){
+  if (!files || !files.length) return;
+  const list = [...files];
+  const header = list.map((f) => ({ name:f.name, mime:f.type, size:f.size }));
+  const totalSize = header.reduce((a, h) => a + h.size, 0);
+  const imagesOnly = list.every((f) => /^image\//.test(f.type));
+  this.requested = list;
+  this.json({ type:'request', header, totalSize, imagesOnly, thumbnailDataUrl:'' });
+  Net.fire('sending', { peer:this, name:header.length === 1 ? header[0].name : header.length + ' files', total:totalSize });
+};
+
+Peer.prototype.sendText = function(text){
+  if (!text) return;
+  this.json({ type:'text', text: btoa(unescape(encodeURIComponent(text))) });
+};
+
+Peer.prototype._dequeue = function(){
+  this.busy = true;
+  this._sendFile(this.queue.shift());
+};
+
+Peer.prototype._sendFile = function(file){
+  const self = this;
+  this.json({ type:'header', size:file.size, name:file.name, mime:file.type });
+
+  let offset = 0, partition = 0;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const chunk = e.target.result;
+    offset += chunk.byteLength; partition += chunk.byteLength;
+    if (self.channel && self.channel.readyState === 'open') self.channel.send(chunk);
+    if (offset >= file.size) return;                      // last chunk: no partition marker
+    if (partition >= PARTITION){ self.json({ type:'partition', offset }); return; }
+    next();
+  };
+  function next(){
+    if (offset >= file.size) return;
+    reader.readAsArrayBuffer(file.slice(offset, offset + CHUNK));
+  }
+  this.chunker = { resume(){ partition = 0; next(); }, done(){ return offset >= file.size; } };
+  next();
+};
+
+/* ---- receiving --------------------------------------------------- */
+
+Peer.prototype._onData = function(data){
+  if (typeof data !== 'string') return this._onChunk(data);
+  let m; try{ m = JSON.parse(data); }catch(e){ return; }
+  switch (m.type){
+    case 'request':                    this._onRequest(m); break;
+    case 'files-transfer-response':    this._onResponse(m); break;
+    case 'header':                     this._onHeader(m); break;
+    case 'partition':                  this.json({ type:'partition-received', offset:m.offset }); break;
+    case 'partition-received':         if (this.chunker) this.chunker.resume(); break;
+    case 'progress':                   Net.fire('progress', { peer:this, out:true, progress:m.progress }); break;
+    case 'file-transfer-complete':     this._onFileDone(); break;
+    case 'message-transfer-complete':  break;
+    case 'text':                       this._onText(m); break;
+    case 'display-name-changed':       if (m.displayName){ this.name = m.displayName; Net.fire('peer-named', this); } break;
+  }
+};
+
+Peer.prototype._onRequest = function(m){
+  if (this.accepted){ this.json({ type:'files-transfer-response', accepted:false }); return; }
+  // Paired by beat, so the transfer is already consented to — the same
+  // call PairDrop makes for devices you have paired.
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  if (ios && m.totalSize >= 209715200){
+    this.json({ type:'files-transfer-response', accepted:false, reason:'ios-memory-limit' });
+    Net.fire('refused', { peer:this, reason:'ios-memory-limit' });
+    return;
+  }
+  this.accepted = { header:[...m.header], totalSize:m.totalSize, imagesOnly:m.imagesOnly };
+  this.gotBytes = 0; this.received = []; this.lastProgress = 0;
+  this.json({ type:'files-transfer-response', accepted:true });
+  Net.fire('incoming', { peer:this,
+    name: m.header.length === 1 ? m.header[0].name : m.header.length + ' files', total:m.totalSize });
+};
+
+Peer.prototype._onResponse = function(m){
+  if (!m.accepted){
+    const r = this.requested; this.requested = null;
+    Net.fire('refused', { peer:this, reason:m.reason, files:r });
+    return;
+  }
+  this.queue.push(...this.requested);
+  this.requested = null;
+  if (!this.busy) this._dequeue();
+};
+
+Peer.prototype._onHeader = function(h){
+  if (!this.accepted || !this.accepted.header.length) return;
+  const self = this;
+  const parts = []; let got = 0;
+  this.digester = {
+    push(chunk){
+      parts.push(chunk); got += chunk.byteLength;
+      const progress = (self.gotBytes + got) / self.accepted.totalSize;
+      if (progress - self.lastProgress >= 0.005 || progress >= 1){
+        self.lastProgress = progress;
+        self.json({ type:'progress', progress });
+      }
+      Net.fire('progress', { peer:self, out:false, progress });
+      if (got < h.size) return;
+      self.digester = null;
+      self._onFile(new File(parts, h.name, { type:h.mime || 'application/octet-stream' }));
+    }
+  };
+};
+
+Peer.prototype._onChunk = function(chunk){
+  if (!this.digester || !chunk.byteLength) return;
+  this.digester.push(chunk);
+};
+
+Peer.prototype._onFile = function(file){
+  const want = this.accepted.header.shift();
+  this.gotBytes += file.size;
+  this.json({ type:'file-transfer-complete' });
+  if (file.size !== want.size || file.name !== want.name){
+    this.accepted = null; this.received = [];
+    Net.fire('refused', { peer:this, reason:'mismatch' });
+    return;
+  }
+  this.received.push(file);
+  Net.fire('file-in', { peer:this, file });
+  if (!this.accepted.header.length){
+    const all = this.received;
+    this.received = []; this.accepted = null;
+    Net.fire('files-in', { peer:this, files:all });
+  }
+};
+
+Peer.prototype._onFileDone = function(){
+  this.chunker = null;
+  if (this.queue.length){ this._dequeue(); return; }
+  this.busy = false;
+  Net.fire('files-out', { peer:this });
+};
+
+Peer.prototype._onText = function(m){
+  let text = '';
+  try{ text = decodeURIComponent(escape(atob(m.text))); }catch(e){ return; }
+  this.json({ type:'message-transfer-complete' });
+  Net.fire('text-in', { peer:this, text });
 };
 
 /* ---------------------------------------------------------------- *
@@ -708,23 +1239,302 @@ function show(id){
   window.scrollTo(0, 0);
 }
 
+/* ---------------------------------------------------------------- *
+ * The console
+ * ---------------------------------------------------------------- */
+
+let mode = 'idle';          // idle | dropping | listening | open
+let partner = null;
+let dropRuns = 0;
+const MAX_RUNS = 12;        // ~32 seconds of trying, then give up quietly
+
+function lcd(text, cls){
+  const el = $('lcd');
+  el.className = 'lcd' + (cls ? ' ' + cls : '');
+  el.textContent = text;
+}
+
+function paintMe(){
+  $('me-name').textContent = '@' + profile.name;
+  $('me-band').textContent = bandById(profile.band).name;
+  const box = $('me-beat'); box.innerHTML = '';
+  for (let i = 0; i < STEPS; i++){
+    const led = document.createElement('i');
+    if (profile.beat[i]) led.className = 'on';
+    box.appendChild(led);
+  }
+}
+
+function markStep(i){
+  const leds = $('me-beat').children;
+  for (let k = 0; k < STEPS; k++){
+    leds[k].className = (profile.beat[k] ? 'on' : '') + (k === i ? ' live' : '');
+  }
+}
+
+function paintHeard(heard){
+  const box = $('me-beat');
+  for (let k = 0; k < STEPS; k++) box.children[k].className = heard[k] ? 'live' : '';
+}
+
+function setTransport(){
+  const idle = mode === 'idle';
+  $('transport').classList.toggle('hidden', !idle);
+  $('cancel').classList.toggle('hidden', idle || mode === 'open');
+  $('meter').classList.toggle('hidden', mode !== 'listening');
+  $('line').classList.toggle('hidden', mode !== 'open');
+}
+
+function stopEverything(){
+  Listener.stop();
+  dropRuns = 0;
+  if (Net.pairKey) Net.send({ type:'pair-device-cancel' });
+}
+
+/* ---- playing ----------------------------------------------------- */
+
+async function dropTheBeat(){
+  Audio.wake();
+  mode = 'dropping'; setTransport();
+  lcd('finding a line…', 'amber');
+  try{ await Net.connect(); }
+  catch(e){ mode = 'idle'; setTransport(); lcd('no answer from ' + signalHost(), 'hot'); return; }
+  lcd('asking for a key…', 'amber');
+  Net.send({ type:'pair-device-initiate' });
+}
+
+async function runDrops(pairKey){
+  const band = bandById(profile.band);
+  while (mode === 'dropping' && dropRuns < MAX_RUNS){
+    dropRuns++;
+    lcd('dropping — ' + dropRuns + ' of ' + MAX_RUNS + ', hold the phones close');
+    await Audio.playFrame(pairKey, profile.beat, band, (k) => markStep(k < STEPS ? k : -1));
+    markStep(-1);
+    if (mode !== 'dropping') return;
+    await new Promise((r) => setTimeout(r, 420));
+  }
+  if (mode === 'dropping'){
+    mode = 'idle'; setTransport(); stopEverything();
+    lcd('nobody heard it. closer, or drop a band.', 'amber');
+  }
+}
+
+/* ---- listening --------------------------------------------------- */
+
+async function startListening(){
+  Audio.wake();
+  mode = 'listening'; setTransport();
+  lcd('finding a line…', 'amber');
+  try{ await Net.connect(); }
+  catch(e){ mode = 'idle'; setTransport(); lcd('no answer from ' + signalHost(), 'hot'); return; }
+
+  lcd('listening on ' + bandById(profile.band).name + '…');
+  try{
+    await Listener.start(bandById(profile.band), onHeard, onLevel);
+  }catch(e){
+    mode = 'idle'; setTransport();
+    lcd(e && e.name === 'NotAllowedError' ? 'no microphone, no listening' : 'this browser will not listen', 'hot');
+  }
+}
+
+function onLevel(rms, peak){
+  const segs = $('meter').children;
+  const lit = Math.max(0, Math.min(segs.length, Math.round((Math.log10(rms + 1e-6) + 3.4) * 7)));
+  for (let i = 0; i < segs.length; i++){
+    segs[i].className = i < lit ? 'on' + (i > 13 ? ' hi' : (i > 9 ? ' mid' : '')) : '';
+  }
+}
+
+function onHeard(res){
+  if (mode !== 'listening') return;
+  paintHeard(res.heard);
+  if (!res.rhythmOk){ lcd('heard a drop, but the rhythm did not match', 'amber'); return; }
+  lcd('pattern confirmed — joining', 'amber');
+  Net.send({ type:'pair-device-join', pairKey:res.pairKey });
+}
+
+/* ---- the open line ----------------------------------------------- */
+
+function openLine(peerId){
+  stopEverything();
+  mode = 'open'; setTransport();
+  paintMe();
+  lcd('line open', 'amber');
+  $('line-label').textContent = 'line open';
+}
+
+function hangUp(){
+  stopEverything();
+  Net.close();
+  try{ sessionStorage.removeItem(SECRET_STORE); }catch(e){}
+  partner = null; mode = 'idle'; setTransport(); paintMe();
+  lcd('off the air');
+  $('inbox').innerHTML = ''; $('inbox-lbl').classList.add('hidden');
+  $('prog-rack').classList.add('hidden');
+}
+
+function showProgress(what, name){
+  $('prog-rack').classList.remove('hidden');
+  $('prog-what').textContent = what;
+  $('prog-name').textContent = name;
+  setProgress(0);
+}
+function setProgress(p){
+  const pct = Math.max(0, Math.min(100, Math.round(p*100)));
+  $('prog-bar').style.right = (100 - pct) + '%';
+  $('prog-pct').textContent = String(pct).padStart(3, '0');
+}
+
+function bytes(n){
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n/1024).toFixed(0) + ' KB';
+  if (n < 1073741824) return (n/1048576).toFixed(1) + ' MB';
+  return (n/1073741824).toFixed(2) + ' GB';
+}
+
+function addItem(build){
+  $('inbox-lbl').classList.remove('hidden');
+  const el = document.createElement('div');
+  el.className = 'item';
+  build(el);
+  $('inbox').prepend(el);
+}
+
+function fileLanded(peer, file){
+  addItem((el) => {
+    const url = URL.createObjectURL(file);
+    if (/^image\//.test(file.type)){
+      const img = document.createElement('img'); img.src = url; img.alt = ''; el.appendChild(img);
+    }
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const b = document.createElement('b'); b.textContent = file.name;
+    const em = document.createElement('em'); em.textContent = peer.name + ' · ' + bytes(file.size);
+    meta.append(b, em); el.appendChild(meta);
+    const a = document.createElement('a'); a.className = 'get'; a.href = url;
+    a.download = file.name; a.textContent = 'save'; el.appendChild(a);
+  });
+  notify(peer.name + ' sent you ' + file.name);
+}
+
+function textLanded(peer, text){
+  addItem((el) => {
+    const pre = document.createElement('pre'); pre.textContent = text; el.appendChild(pre);
+    const btn = document.createElement('button'); btn.className = 'tiny'; btn.textContent = 'copy';
+    btn.addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { btn.textContent = 'copied'; });
+    });
+    el.appendChild(btn);
+  });
+  notify(peer.name + ' sent you some text');
+}
+
+// The real thing arrives with the service worker; until then it lands
+// on the readout, which is where you are already looking.
+function notify(line){ lcd(line, 'amber'); }
+
+/* ---- events off the network -------------------------------------- */
+
+Net.on['pair-key'] = (key) => { dropRuns = 0; runDrops(key); };
+Net.on['paired'] = (peerId) => openLine(peerId);
+Net.on['key-bad'] = () => { if (mode === 'listening') lcd('that drop was stale — play it again', 'amber'); };
+Net.on['key-throttled'] = () => lcd('too many tries at once — wait a moment', 'amber');
+Net.on['peer-ready'] = (peer) => {
+  partner = peer;
+  $('line-label').textContent = peer.name + ' on the line';
+  lcd(peer.name + ' is on the line', 'amber');
+};
+Net.on['peer-named'] = (peer) => {
+  if (peer !== partner) return;
+  $('line-label').textContent = peer.name + ' on the line';
+  lcd(peer.name + ' is on the line', 'amber');
+};
+Net.on['peer-left'] = () => {
+  if (mode !== 'open') return;
+  partner = null;
+  $('line-label').textContent = 'they hung up';
+  lcd('they hung up', 'hot');
+};
+Net.on['sending'] = (e) => showProgress('sending to ' + e.peer.name, e.name + ' · ' + bytes(e.total));
+Net.on['incoming'] = (e) => showProgress('from ' + e.peer.name, e.name + ' · ' + bytes(e.total));
+Net.on['progress'] = (e) => setProgress(e.progress);
+Net.on['file-in'] = (e) => fileLanded(e.peer, e.file);
+Net.on['files-in'] = () => { setProgress(1); };
+Net.on['files-out'] = (e) => { setProgress(1); notify('sent to ' + e.peer.name); };
+Net.on['text-in'] = (e) => textLanded(e.peer, e.text);
+Net.on['refused'] = (e) => {
+  setProgress(0);
+  lcd(e.reason === 'ios-memory-limit' ? 'too big for an iPhone to hold — send it in pieces'
+    : (e.reason === 'mismatch' ? 'what arrived was not what was offered' : 'they turned it down'), 'hot');
+};
+Net.on['closed'] = () => { if (mode === 'open'){ mode = 'idle'; setTransport(); lcd('line dropped', 'hot'); } };
+
+/* ---- console wiring ---------------------------------------------- */
+
+function wireConsole(){
+  const meter = $('meter');
+  for (let i = 0; i < 18; i++) meter.appendChild(document.createElement('i'));
+
+  $('drop').addEventListener('click', dropTheBeat);
+  $('listen').addEventListener('click', startListening);
+  $('cancel').addEventListener('click', () => {
+    stopEverything(); mode = 'idle'; setTransport(); paintMe(); lcd('off the air');
+  });
+  $('hangup').addEventListener('click', hangUp);
+  $('edit').addEventListener('click', () => {
+    stopEverything(); mode = 'idle'; setTransport();
+    draft.name = profile.name; draft.beat = profile.beat.slice(); draft.band = profile.band;
+    $('name-in').value = profile.name;
+    paintPads(); paintBands(); show('scr-build');
+  });
+
+  const sendFiles = (files) => {
+    if (!partner || !files || !files.length) return;
+    partner.sendFiles(files);
+  };
+  $('pick').addEventListener('change', (e) => { sendFiles(e.target.files); e.target.value = ''; });
+  $('pick-img').addEventListener('change', (e) => { sendFiles(e.target.files); e.target.value = ''; });
+  $('dz').addEventListener('dragover', (e) => { e.preventDefault(); $('dz').classList.add('hot'); });
+  $('dz').addEventListener('dragleave', () => $('dz').classList.remove('hot'));
+  $('dz').addEventListener('drop', (e) => {
+    e.preventDefault(); $('dz').classList.remove('hot');
+    sendFiles(e.dataTransfer.files);
+  });
+  $('send-text').addEventListener('click', () => {
+    const t = $('ta').value;
+    if (!partner || !t.trim()) return;
+    partner.sendText(t);
+    $('ta').value = '';
+    lcd('text sent to ' + partner.name, 'amber');
+  });
+
+  const sig = $('sig-in');
+  sig.value = signalHost() === DEFAULT_SIGNAL ? '' : signalHost();
+  sig.addEventListener('change', () => {
+    const v = sig.value.trim();
+    try{
+      if (v) localStorage.setItem(SIG_STORE, v); else localStorage.removeItem(SIG_STORE);
+    }catch(e){}
+    Net.close();
+    lcd('signal set to ' + signalHost());
+  });
+}
+
 function showConsole(){
-  // The console arrives with the transfer layer. Until then, land back
-  // on the builder with the kept profile loaded.
-  show('scr-build');
-  $('name-in').value = profile.name;
-  draft.name = profile.name; draft.beat = profile.beat.slice(); draft.band = profile.band;
-  paintPads(); paintBands();
+  paintMe();
+  mode = 'idle'; setTransport();
+  lcd('off the air');
+  show('scr-console');
 }
 
 function boot(){
   buildBuilder();
+  wireConsole();
   profile = loadProfile();
   if (profile){
-    $('name-in').value = profile.name;
     draft.name = profile.name; draft.beat = profile.beat.slice(); draft.band = profile.band;
+    $('name-in').value = profile.name;
     paintPads(); paintBands();
-    show('scr-build');
+    showConsole();
   } else {
     show('scr-intro');
   }
@@ -735,8 +1545,8 @@ boot();
 
 // For testing without a room: render a frame, push it through the very
 // same decoder, and see what comes back out.
-window.beatdrop = { BANDS, packFrame, unpackFrame, Decoder, Audio, Listener,
-                    SYM, STEPS, FRAME_SECS, N_WIN, rollBeat, crc4 };
+window.beatdrop = { BANDS, packFrame, unpackFrame, Decoder, Audio, Listener, Net, Peer,
+                    SYM, STEPS, FRAME_SECS, N_WIN, rollBeat, crc4, signalUrl };
 </script>
 </body>
 </html>
