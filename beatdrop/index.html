@@ -344,6 +344,11 @@ textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
       <p class="lbl hidden" id="inbox-lbl"><i>&bull;</i> landed</p>
       <div class="inbox" id="inbox"></div>
 
+      <div class="ident" id="alerts-row" style="margin-top:.8rem">
+        <div class="who"><em id="alerts-note"></em></div>
+        <button class="tiny hidden" id="alerts-on">turn on alerts</button>
+      </div>
+
       <button class="btn ghost sm" id="hangup" style="margin-top:.8rem">hang up</button>
     </div>
 
@@ -1359,6 +1364,7 @@ function openLine(peerId){
   stopEverything();
   mode = 'open'; setTransport();
   paintMe();
+  paintAlerts();
   lcd('line open', 'amber');
   $('line-label').textContent = 'line open';
 }
@@ -1428,9 +1434,64 @@ function textLanded(peer, text){
   notify(peer.name + ' sent you some text');
 }
 
-// The real thing arrives with the service worker; until then it lands
-// on the readout, which is where you are already looking.
-function notify(line){ lcd(line, 'amber'); }
+/* ---- alerts -------------------------------------------------------
+ * Safari only grants notifications to a web app that has been added to
+ * the home screen, so on an iPhone in the browser there is nothing to
+ * ask for and asking would just fail. Say what is needed instead, and
+ * let the readout carry the news in the meantime.
+ * ------------------------------------------------------------------ */
+
+const Alerts = {
+  reg:null,
+
+  get supported(){ return 'Notification' in window && 'serviceWorker' in navigator; },
+  get installed(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+           || navigator.standalone === true;
+  },
+  get ios(){ return /iPad|iPhone|iPod/.test(navigator.userAgent)
+                    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); },
+  get state(){ return this.supported ? Notification.permission : 'unavailable'; },
+
+  async ask(){
+    if (!this.supported) return 'unavailable';
+    try{ return await Notification.requestPermission(); }
+    catch(e){ return 'denied'; }
+  },
+
+  async fire(title, body){
+    if (!this.supported || Notification.permission !== 'granted') return false;
+    try{
+      if (!this.reg) this.reg = await navigator.serviceWorker.ready;
+      await this.reg.showNotification(title, {
+        body, icon:'icon-192.png', badge:'icon-192.png', tag:'beatdrop', renotify:true
+      });
+      return true;
+    }catch(e){ return false; }
+  }
+};
+
+function paintAlerts(){
+  const btn = $('alerts-on'), note = $('alerts-note');
+  const st = Alerts.state;
+  if (st === 'granted'){ btn.classList.add('hidden'); note.textContent = 'alerts on'; return; }
+  if (!Alerts.supported && Alerts.ios && !Alerts.installed){
+    btn.classList.add('hidden');
+    note.textContent = 'alerts need this on your home screen';
+    return;
+  }
+  if (st === 'denied'){ btn.classList.add('hidden'); note.textContent = 'alerts refused'; return; }
+  if (st === 'unavailable'){ btn.classList.add('hidden'); note.textContent = ''; return; }
+  btn.classList.remove('hidden');
+  note.textContent = Alerts.ios && !Alerts.installed ? 'on the home screen these also arrive closed' : '';
+}
+
+// The readout always says it, because that is where you are looking.
+// The notification is for when you are not.
+function notify(line){
+  lcd(line, 'amber');
+  Alerts.fire('beatdrop', line);
+}
 
 /* ---- events off the network -------------------------------------- */
 
@@ -1507,6 +1568,14 @@ function wireConsole(){
     lcd('text sent to ' + partner.name, 'amber');
   });
 
+  $('alerts-on').addEventListener('click', async () => {
+    // Asked here, on a tap, with a line already open: the first moment
+    // it means anything.
+    await Alerts.ask();
+    paintAlerts();
+    if (Alerts.state === 'granted') Alerts.fire('beatdrop', 'alerts on');
+  });
+
   const sig = $('sig-in');
   sig.value = signalHost() === DEFAULT_SIGNAL ? '' : signalHost();
   sig.addEventListener('change', () => {
@@ -1543,9 +1612,15 @@ function boot(){
 
 boot();
 
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
+  });
+}
+
 // For testing without a room: render a frame, push it through the very
 // same decoder, and see what comes back out.
-window.beatdrop = { BANDS, packFrame, unpackFrame, Decoder, Audio, Listener, Net, Peer,
+window.beatdrop = { BANDS, packFrame, unpackFrame, Decoder, Audio, Listener, Net, Peer, Alerts,
                     SYM, STEPS, FRAME_SECS, N_WIN, rollBeat, crc4, signalUrl };
 </script>
 </body>
