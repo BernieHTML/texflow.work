@@ -75,8 +75,45 @@ sender emits `partition` and stops until the receiver answers
 `message-transfer-complete`. Control messages are text frames, chunks are
 binary; dispatch on `typeof`.
 
-Transfers are auto-accepted, which is what upstream does for devices you have
-paired — and here the pairing was a beat played across a room.
+### What has to be true before anything moves
+
+1. Both devices reach the same signalling server.
+2. They are paired: a drop decoded with a valid CRC, the rhythm heard in the
+   lead-in matching the rhythm in the payload to within one step, and
+   `pair-device-join` accepted — which puts both in the same secret room. Or
+   they are already **saved contacts**, in which case they are already in that
+   room and no beat is needed.
+3. A WebRTC data channel is open.
+4. The sender offers: `request`, carrying the file list, the total size and a
+   thumbnail of the first image.
+5. **The receiver says yes.** The offer is shown as *"bernied_ph wants to send
+   you a photo"* with the thumbnail, the name and the size, and two buttons.
+   Nothing is transferred until Accept is tapped.
+
+Upstream auto-accepts for devices you have paired. beatdrop does not: pairing
+by beat says the two phones are in the same room, which is not the same as the
+person holding the second one wanting what is coming. The only automatic
+refusal left is an iOS device declining anything at or above 200 MiB, which is
+upstream's `ios-memory-limit`.
+
+You can pick what to send *before* pairing. It is held, and goes out the
+instant the line opens — so the first thing the other person sees is the offer
+itself, not a bare connection.
+
+### Contacts
+
+When two devices pair, both are handed the same 256-character room secret by
+`pair-device-joined`, and both learn the other's chosen name over the data
+channel. beatdrop saves the pair of them, on **both** sides.
+
+A saved contact is not a convenience layered on top: it is the pairing itself,
+kept. The secrets are sent as `room-secrets` on every connect, which is how
+PairDrop persists its own paired devices, so the server puts you straight back
+into those rooms. Two saved contacts that are both on the air find each other
+with no beat at all — which is what **go on the air** does.
+
+Hanging up ends the call, not the acquaintance. Contacts are forgotten only by
+tapping **forget**.
 
 ### Pointing it at a server
 
@@ -167,6 +204,12 @@ Verified, on one machine, against a real PairDrop v1.11.3 server:
 - A 3,158,073-byte file arriving byte-for-byte intact — four partitions, so the
   stop-and-wait flow control is exercised — plus images and non-ASCII text in
   both directions, and the username shown on the far end.
+- The offer: a photo staged before pairing, offered the moment the line opened,
+  shown as "bernied_ph wants to send you a photo" with a generated thumbnail,
+  and transferred only on Accept. Declining leaves nothing behind and tells the
+  sender.
+- Contacts saved on both sides, and a later session where the two found each
+  other through the saved room secret alone, with no beat played.
 
 **Not** verified here:
 

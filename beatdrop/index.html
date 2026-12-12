@@ -236,6 +236,35 @@ textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
   border:2px solid #0d0714;box-shadow:var(--bevel);padding:.4rem .5rem;-webkit-appearance:none;appearance:none}
 .sig input:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--ice)}
 
+/* ---- the offer ---- */
+.offer{border:2px solid var(--acid);background:linear-gradient(170deg,#2b2a12,#1a1420);
+  box-shadow:var(--bevel),var(--drop);padding:.85rem;margin:.7rem 0 0}
+.offer .top{display:flex;gap:.7rem;align-items:center}
+.offer img{width:62px;height:62px;object-fit:cover;flex:none;border:2px solid #0d0714}
+.offer .txt{flex:1;min-width:0}
+.offer .txt b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;
+  font-size:1.12rem;line-height:1.1;letter-spacing:.01em;color:var(--ink)}
+.offer .txt em{font-style:normal;display:block;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.08em;color:var(--ink-3);margin-top:.22rem;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.offer .row{margin-top:.75rem}
+
+/* ---- staged ---- */
+.staged{display:flex;align-items:center;gap:.55rem;margin:.5rem 0 0;
+  border:2px solid #0d0714;box-shadow:var(--bevel);background:#0e0817;padding:.5rem .6rem}
+.staged img{width:34px;height:34px;object-fit:cover;flex:none;border:1px solid var(--panel-3)}
+.staged span{flex:1;min-width:0;font-family:var(--mono);font-size:.7rem;color:var(--acid);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---- contacts ---- */
+.contact{display:flex;align-items:center;gap:.6rem;border:2px solid #0d0714;box-shadow:var(--bevel);
+  background:#150e1f;padding:.5rem .6rem;margin:0 0 .42rem}
+.contact b{flex:1;min-width:0;font-family:var(--mono);font-size:.82rem;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#3a2b4c}
+.contact.on .dot{background:var(--lime);box-shadow:0 0 9px var(--lime)}
+.contact.on b{color:var(--lime)}
+
 @media (min-width:470px){
   .btn{font-size:1.6rem}
   .wrap{padding-top:calc(1.4rem + env(safe-area-inset-top))}
@@ -310,6 +339,42 @@ textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
     <div class="lcd" id="lcd">off the air</div>
     <div class="meter hidden" id="meter"></div>
 
+    <!-- someone is offering you something -->
+    <div class="offer hidden" id="offer">
+      <div class="top">
+        <img id="offer-thumb" class="hidden" alt="">
+        <div class="txt">
+          <b id="offer-line">&nbsp;</b>
+          <em id="offer-what">&nbsp;</em>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn acid sm" id="offer-yes">accept</button>
+        <button class="btn ghost sm" id="offer-no">no thanks</button>
+      </div>
+    </div>
+
+    <p class="lbl" id="stage-lbl"><i>&bull;</i> <span id="stage-label">what to send</span></p>
+    <div class="rack lit">
+      <div class="send">
+        <label class="drop" id="dz">
+          drop files here, or tap
+          <input id="pick" type="file" multiple hidden>
+        </label>
+        <div class="row">
+          <label class="btn acid sm" for="pick-img" style="cursor:pointer">photos</label>
+          <input id="pick-img" type="file" accept="image/*" multiple hidden>
+          <button class="btn ghost sm" id="send-text">send text</button>
+        </div>
+        <textarea id="ta" placeholder="text, a link, a block of code" spellcheck="false"></textarea>
+        <div class="staged hidden" id="staged">
+          <img id="staged-thumb" class="hidden" alt="">
+          <span id="staged-what"></span>
+          <button class="tiny" id="staged-clear">clear</button>
+        </div>
+      </div>
+    </div>
+
     <div class="row" id="transport" style="margin-top:.8rem">
       <button class="btn" id="drop">drop the beat</button>
       <button class="btn ice" id="listen">listen</button>
@@ -320,21 +385,6 @@ textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
     <div id="line" class="hidden">
       <div class="checker"></div>
       <p class="lbl"><i>&bull;</i> <span id="line-label">line open</span></p>
-
-      <div class="rack lit">
-        <div class="send">
-          <label class="drop" id="dz">
-            drop files here, or tap
-            <input id="pick" type="file" multiple hidden>
-          </label>
-          <div class="row">
-            <label class="btn acid sm" for="pick-img" style="cursor:pointer">photos</label>
-            <input id="pick-img" type="file" accept="image/*" multiple hidden>
-            <button class="btn ghost sm" id="send-text">send text</button>
-          </div>
-          <textarea id="ta" placeholder="text, a link, a block of code" spellcheck="false"></textarea>
-        </div>
-      </div>
 
       <div class="rack hidden" id="prog-rack">
         <div class="ident">
@@ -353,6 +403,14 @@ textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
       </div>
 
       <button class="btn ghost sm" id="hangup" style="margin-top:.8rem">hang up</button>
+    </div>
+
+    <div id="contacts-wrap" class="hidden">
+      <div class="checker"></div>
+      <p class="lbl"><i>&bull;</i> saved</p>
+      <div id="contacts"></div>
+      <button class="btn ice sm" id="go-live">go on the air</button>
+      <p class="hint">Anyone saved who is also on the air is found without a beat.</p>
     </div>
 
     <div class="sig">
@@ -894,7 +952,41 @@ const Listener = {
 
 const DEFAULT_SIGNAL = 'pairdrop.net';
 const SIG_STORE = 'beatdrop.signal.v1';
-const SECRET_STORE = 'beatdrop.secret.v1';
+const CONTACTS_STORE = 'beatdrop.contacts.v1';
+
+/* ---- contacts ------------------------------------------------------
+ * A contact is a name and the 256-character room secret the server
+ * minted when the two of you paired. PairDrop already keeps its paired
+ * devices this way: send the secrets on connect and the server puts you
+ * back in those rooms. So a saved contact is not a convenience built on
+ * top — it is the pairing itself, kept.
+ *
+ * Both ends save it, because both ends are handed the same secret by
+ * pair-device-joined and both ends learn the other's name over the
+ * channel.
+ * ------------------------------------------------------------------ */
+
+function loadContacts(){
+  try{
+    const list = JSON.parse(localStorage.getItem(CONTACTS_STORE));
+    return Array.isArray(list) ? list.filter((c) => c && c.name && c.secret) : [];
+  }catch(e){ return []; }
+}
+function storeContacts(list){
+  try{ localStorage.setItem(CONTACTS_STORE, JSON.stringify(list.slice(0, 24))); }catch(e){}
+}
+function rememberContact(name, secret){
+  if (!name || !secret) return false;
+  const list = loadContacts();
+  const known = list.some((c) => c.secret === secret && c.name === name);
+  const rest = list.filter((c) => c.secret !== secret && c.name !== name);
+  rest.unshift({ name, secret, at: Date.now() });
+  storeContacts(rest);
+  return !known;                                  // true only the first time
+}
+function forgetContact(secret){
+  storeContacts(loadContacts().filter((c) => c.secret !== secret));
+}
 
 function signalHost(){
   try{ return localStorage.getItem(SIG_STORE) || DEFAULT_SIGNAL; }catch(e){ return DEFAULT_SIGNAL; }
@@ -922,11 +1014,10 @@ const Net = {
       const fail = () => { this._opening = null; bad(new Error('no-signal')); };
       ws.onopen = () => {
         this.ws = ws; this._opening = null;
-        // A room secret from an earlier pairing puts us straight back in
-        // the room with whoever we paired with last.
-        let keep = null;
-        try{ keep = sessionStorage.getItem(SECRET_STORE); }catch(e){}
-        if (keep){ this.roomSecret = keep; this.send({ type:'room-secrets', roomSecrets:[keep] }); }
+        // Every saved contact's secret, so anyone already on the air is
+        // found without a beat being played at all.
+        const secrets = loadContacts().map((c) => c.secret);
+        if (secrets.length) this.send({ type:'room-secrets', roomSecrets:secrets });
         this.fire('open');
         ok();
       };
@@ -968,12 +1059,10 @@ const Net = {
 
       case 'pair-device-initiated':
         this.roomSecret = m.roomSecret; this.pairKey = m.pairKey;
-        try{ sessionStorage.setItem(SECRET_STORE, m.roomSecret); }catch(e){}
         this.fire('pair-key', m.pairKey);
         break;
       case 'pair-device-joined':
         this.roomSecret = m.roomSecret; this.pairKey = null;
-        try{ sessionStorage.setItem(SECRET_STORE, m.roomSecret); }catch(e){}
         this.fire('paired', m.peerId);
         break;
       case 'pair-device-join-key-invalid': this.fire('key-bad'); break;
@@ -1022,7 +1111,7 @@ function Peer(info, caller, roomType, roomId){
 
   this.channel = null;
   this.queue = [];  this.requested = null;  this.chunker = null;  this.busy = false;
-  this.accepted = null;  this.digester = null;  this.received = [];
+  this.accepted = null;  this.offer = null;  this.digester = null;  this.received = [];
   this.gotBytes = 0;  this.lastProgress = 0;
 
   const conn = this.conn = new RTCPeerConnection(Net.rtcConfig);
@@ -1089,15 +1178,39 @@ Peer.prototype.json = function(o){
 
 /* ---- sending ----------------------------------------------------- */
 
+// What the far end gets told it is being offered.
+function describeShare(header, imagesOnly){
+  const n = header.length;
+  if (imagesOnly) return n === 1 ? 'a photo' : n + ' photos';
+  return n === 1 ? 'a file' : n + ' files';
+}
+
+// A small JPEG of the first image, so the offer shows the thing itself
+// rather than a filename. This is PairDrop's own thumbnailDataUrl field.
+async function thumbnail(file){
+  if (!file || !/^image\//.test(file.type) || !window.createImageBitmap) return '';
+  try{
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * scale));
+    c.height = Math.max(1, Math.round(bmp.height * scale));
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    if (bmp.close) bmp.close();
+    return c.toDataURL('image/jpeg', 0.7);
+  }catch(e){ return ''; }
+}
+
 Peer.prototype.sendFiles = async function(files){
   if (!files || !files.length) return;
   const list = [...files];
   const header = list.map((f) => ({ name:f.name, mime:f.type, size:f.size }));
   const totalSize = header.reduce((a, h) => a + h.size, 0);
   const imagesOnly = list.every((f) => /^image\//.test(f.type));
+  const thumb = await thumbnail(list.find((f) => /^image\//.test(f.type)));
   this.requested = list;
-  this.json({ type:'request', header, totalSize, imagesOnly, thumbnailDataUrl:'' });
-  Net.fire('sending', { peer:this, name:header.length === 1 ? header[0].name : header.length + ' files', total:totalSize });
+  this.json({ type:'request', header, totalSize, imagesOnly, thumbnailDataUrl:thumb });
+  Net.fire('sending', { peer:this, name:describeShare(header, imagesOnly), total:totalSize, waiting:true });
 };
 
 Peer.prototype.sendText = function(text){
@@ -1151,21 +1264,40 @@ Peer.prototype._onData = function(data){
   }
 };
 
+// Nothing crosses without a yes. Pairing by beat says the two phones are
+// in the same room; it does not say the person holding the second one
+// wants what is coming.
 Peer.prototype._onRequest = function(m){
-  if (this.accepted){ this.json({ type:'files-transfer-response', accepted:false }); return; }
-  // Paired by beat, so the transfer is already consented to — the same
-  // call PairDrop makes for devices you have paired.
+  if (this.accepted || this.offer){ this.json({ type:'files-transfer-response', accepted:false }); return; }
+
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
   if (ios && m.totalSize >= 209715200){
     this.json({ type:'files-transfer-response', accepted:false, reason:'ios-memory-limit' });
     Net.fire('refused', { peer:this, reason:'ios-memory-limit' });
     return;
   }
-  this.accepted = { header:[...m.header], totalSize:m.totalSize, imagesOnly:m.imagesOnly };
+
+  this.offer = {
+    header:[...m.header], totalSize:m.totalSize,
+    imagesOnly:!!m.imagesOnly, thumb:m.thumbnailDataUrl || ''
+  };
+  Net.fire('offer', { peer:this, offer:this.offer });
+};
+
+Peer.prototype.acceptOffer = function(){
+  if (!this.offer) return;
+  const o = this.offer; this.offer = null;
+  this.accepted = { header:[...o.header], totalSize:o.totalSize, imagesOnly:o.imagesOnly };
   this.gotBytes = 0; this.received = []; this.lastProgress = 0;
   this.json({ type:'files-transfer-response', accepted:true });
-  Net.fire('incoming', { peer:this,
-    name: m.header.length === 1 ? m.header[0].name : m.header.length + ' files', total:m.totalSize });
+  Net.fire('incoming', { peer:this, name:describeShare(o.header, o.imagesOnly), total:o.totalSize });
+};
+
+Peer.prototype.declineOffer = function(){
+  if (!this.offer) return;
+  this.offer = null;
+  this.json({ type:'files-transfer-response', accepted:false });
+  Net.fire('declined', { peer:this });
 };
 
 Peer.prototype._onResponse = function(m){
@@ -1253,6 +1385,7 @@ function show(id){
 
 let mode = 'idle';          // idle | dropping | listening | open
 let partner = null;
+let staged = null;          // {files} or {text}, picked before a line exists
 let dropRuns = 0;
 const MAX_RUNS = 12;        // ~32 seconds of trying, then give up quietly
 
@@ -1291,6 +1424,88 @@ function setTransport(){
   $('cancel').classList.toggle('hidden', idle || mode === 'open');
   $('meter').classList.toggle('hidden', mode !== 'listening');
   $('line').classList.toggle('hidden', mode !== 'open');
+  $('stage-label').textContent = mode === 'open' ? 'send' : 'what to send';
+  $('drop').textContent = staged && mode !== 'open' ? 'drop the beat to send' : 'drop the beat';
+  paintContacts();
+}
+
+/* ---- what is queued to go ---------------------------------------- */
+
+async function stageShare(what){
+  staged = what;
+  const el = $('staged'), thumb = $('staged-thumb');
+  thumb.classList.add('hidden'); thumb.removeAttribute('src');
+  if (!what){ el.classList.add('hidden'); setTransport(); return; }
+
+  if (what.files){
+    const list = [...what.files];
+    const imagesOnly = list.every((f) => /^image\//.test(f.type));
+    const total = list.reduce((a, f) => a + f.size, 0);
+    $('staged-what').textContent = describeShare(list, imagesOnly) + ' \u00b7 ' + bytes(total);
+    const pic = list.find((f) => /^image\//.test(f.type));
+    if (pic){
+      const url = await thumbnail(pic);
+      if (url && staged === what){ thumb.src = url; thumb.classList.remove('hidden'); }
+    }
+  } else {
+    $('staged-what').textContent = 'text \u00b7 ' + what.text.length + ' characters';
+  }
+  el.classList.remove('hidden');
+  setTransport();
+}
+
+// Paired already: go now. Not yet: hold it, and the drop sends it.
+function offerOrStage(what){
+  if (partner){
+    if (what.files) partner.sendFiles(what.files); else partner.sendText(what.text);
+    if (what.text) lcd('text sent to ' + partner.name, 'amber');
+    return;
+  }
+  stageShare(what);
+  lcd('ready \u2014 drop the beat, or listen for theirs');
+}
+
+function flushStaged(peer){
+  if (!staged) return;
+  const what = staged;
+  stageShare(null);
+  if (what.files) peer.sendFiles(what.files); else peer.sendText(what.text);
+}
+
+/* ---- the offer ---------------------------------------------------- */
+
+function showOffer(peer, offer){
+  const thumb = $('offer-thumb');
+  if (offer.thumb){ thumb.src = offer.thumb; thumb.classList.remove('hidden'); }
+  else { thumb.classList.add('hidden'); thumb.removeAttribute('src'); }
+  $('offer-line').textContent = peer.name + ' wants to send you ' + describeShare(offer.header, offer.imagesOnly);
+  $('offer-what').textContent = (offer.header.length === 1 ? offer.header[0].name : offer.header.length + ' items')
+    + ' \u00b7 ' + bytes(offer.totalSize);
+  $('offer').classList.remove('hidden');
+  notify(peer.name + ' wants to send you ' + describeShare(offer.header, offer.imagesOnly));
+}
+function hideOffer(){ $('offer').classList.add('hidden'); }
+
+/* ---- contacts ----------------------------------------------------- */
+
+function paintContacts(){
+  const list = loadContacts();
+  const wrap = $('contacts-wrap'), box = $('contacts');
+  wrap.classList.toggle('hidden', !list.length);
+  $('go-live').classList.toggle('hidden', mode !== 'idle');
+  box.innerHTML = '';
+  const live = Object.values(Net.peers).map((p) => p.name);
+  list.forEach((c) => {
+    const el = document.createElement('div');
+    el.className = 'contact' + (live.indexOf(c.name) >= 0 ? ' on' : '');
+    const dot = document.createElement('span'); dot.className = 'dot';
+    const b = document.createElement('b'); b.textContent = '@' + c.name;
+    const f = document.createElement('button');
+    f.className = 'tiny'; f.textContent = 'forget';
+    f.addEventListener('click', () => { forgetContact(c.secret); paintContacts(); });
+    el.append(dot, b, f);
+    box.appendChild(el);
+  });
 }
 
 function stopEverything(){
@@ -1375,8 +1590,8 @@ function openLine(peerId){
 function hangUp(){
   stopEverything();
   Net.close();
-  try{ sessionStorage.removeItem(SECRET_STORE); }catch(e){}
-  partner = null; mode = 'idle'; setTransport(); paintMe();
+  // The contact stays. Hanging up ends the call, not the acquaintance.
+  partner = null; mode = 'idle'; setTransport(); paintMe(); paintContacts();
   lcd('off the air');
   $('inbox').innerHTML = ''; $('inbox-lbl').classList.add('hidden');
   $('prog-rack').classList.add('hidden');
@@ -1504,29 +1719,45 @@ Net.on['key-bad'] = () => { if (mode === 'listening') lcd('that drop was stale �
 Net.on['key-throttled'] = () => lcd('too many tries at once — wait a moment', 'amber');
 Net.on['peer-ready'] = (peer) => {
   partner = peer;
+  if (mode !== 'open') openLine(peer.id);          // found through a saved contact
   $('line-label').textContent = peer.name + ' on the line';
   lcd(peer.name + ' is on the line', 'amber');
 };
 Net.on['peer-named'] = (peer) => {
+  // Now the name is the one its owner chose, not the server's two-word
+  // stand-in, so it is worth keeping. The room secret is the room this
+  // peer was found in.
+  if (peer.roomType === 'secret' && peer.roomId){
+    const fresh = rememberContact(peer.name, peer.roomId);
+    if (fresh) lcd('@' + peer.name + ' saved', 'amber');
+  }
+  paintContacts();
   if (peer !== partner) return;
   $('line-label').textContent = peer.name + ' on the line';
-  lcd(peer.name + ' is on the line', 'amber');
+  if (peer.offer) showOffer(peer, peer.offer);     // the offer beat the name here
+  else lcd(peer.name + ' is on the line', 'amber');
+  flushStaged(peer);
 };
 Net.on['peer-left'] = () => {
+  paintContacts();
   if (mode !== 'open') return;
-  partner = null;
+  partner = null; hideOffer();
   $('line-label').textContent = 'they hung up';
   lcd('they hung up', 'hot');
 };
-Net.on['sending'] = (e) => showProgress('sending to ' + e.peer.name, e.name + ' · ' + bytes(e.total));
-Net.on['incoming'] = (e) => showProgress('from ' + e.peer.name, e.name + ' · ' + bytes(e.total));
+Net.on['offer'] = (e) => showOffer(e.peer, e.offer);
+Net.on['declined'] = () => { hideOffer(); lcd('turned down', 'amber'); };
+Net.on['sending'] = (e) => showProgress(
+  e.waiting ? 'waiting on ' + e.peer.name : 'sending to ' + e.peer.name,
+  e.name + ' · ' + bytes(e.total));
+Net.on['incoming'] = (e) => { hideOffer(); showProgress('from ' + e.peer.name, e.name + ' · ' + bytes(e.total)); };
 Net.on['progress'] = (e) => setProgress(e.progress);
 Net.on['file-in'] = (e) => fileLanded(e.peer, e.file);
 Net.on['files-in'] = () => { setProgress(1); };
 Net.on['files-out'] = (e) => { setProgress(1); notify('sent to ' + e.peer.name); };
 Net.on['text-in'] = (e) => textLanded(e.peer, e.text);
 Net.on['refused'] = (e) => {
-  setProgress(0);
+  setProgress(0); hideOffer();
   lcd(e.reason === 'ios-memory-limit' ? 'too big for an iPhone to hold — send it in pieces'
     : (e.reason === 'mismatch' ? 'what arrived was not what was offered' : 'they turned it down'), 'hot');
 };
@@ -1551,24 +1782,40 @@ function wireConsole(){
     paintPads(); paintBands(); show('scr-build');
   });
 
-  const sendFiles = (files) => {
-    if (!partner || !files || !files.length) return;
-    partner.sendFiles(files);
-  };
-  $('pick').addEventListener('change', (e) => { sendFiles(e.target.files); e.target.value = ''; });
-  $('pick-img').addEventListener('change', (e) => { sendFiles(e.target.files); e.target.value = ''; });
+  const take = (files) => { if (files && files.length) offerOrStage({ files:[...files] }); };
+  $('pick').addEventListener('change', (e) => { take(e.target.files); e.target.value = ''; });
+  $('pick-img').addEventListener('change', (e) => { take(e.target.files); e.target.value = ''; });
   $('dz').addEventListener('dragover', (e) => { e.preventDefault(); $('dz').classList.add('hot'); });
   $('dz').addEventListener('dragleave', () => $('dz').classList.remove('hot'));
   $('dz').addEventListener('drop', (e) => {
     e.preventDefault(); $('dz').classList.remove('hot');
-    sendFiles(e.dataTransfer.files);
+    take(e.dataTransfer.files);
   });
   $('send-text').addEventListener('click', () => {
     const t = $('ta').value;
-    if (!partner || !t.trim()) return;
-    partner.sendText(t);
+    if (!t.trim()) return;
+    offerOrStage({ text:t });
     $('ta').value = '';
-    lcd('text sent to ' + partner.name, 'amber');
+  });
+  $('staged-clear').addEventListener('click', () => { stageShare(null); lcd('off the air'); });
+
+  $('offer-yes').addEventListener('click', () => {
+    hideOffer();
+    const p = Object.values(Net.peers).find((x) => x.offer);
+    if (p) p.acceptOffer();
+  });
+  $('offer-no').addEventListener('click', () => {
+    hideOffer();
+    const p = Object.values(Net.peers).find((x) => x.offer);
+    if (p) p.declineOffer();
+    lcd('turned it down');
+  });
+
+  // Saved contacts need no beat: connecting rejoins their rooms.
+  $('go-live').addEventListener('click', async () => {
+    lcd('finding a line\u2026', 'amber');
+    try{ await Net.connect(); lcd('on the air \u2014 waiting for someone saved'); }
+    catch(e){ lcd('no answer from ' + signalHost(), 'hot'); }
   });
 
   $('alerts-on').addEventListener('click', async () => {
@@ -1593,7 +1840,7 @@ function wireConsole(){
 
 function showConsole(){
   paintMe();
-  mode = 'idle'; setTransport();
+  mode = 'idle'; hideOffer(); setTransport(); paintContacts();
   lcd('off the air');
   show('scr-console');
 }
@@ -1624,6 +1871,7 @@ if ('serviceWorker' in navigator){
 // For testing without a room: render a frame, push it through the very
 // same decoder, and see what comes back out.
 window.beatdrop = { BANDS, packFrame, unpackFrame, Decoder, Audio, Listener, Net, Peer, Alerts,
+                    loadContacts, forgetContact, rememberContact,
                     SYM, STEPS, FRAME_SECS, N_WIN, rollBeat, crc4, signalUrl };
 </script>
 </body>
