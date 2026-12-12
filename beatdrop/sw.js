@@ -1,7 +1,7 @@
 // Service worker for beatdrop. It does two jobs: keep the page openable
 // when the network is not there, and own the notifications, because a
 // notification on iOS can only be raised through a registration.
-const CACHE = 'beatdrop-v2';
+const CACHE = 'beatdrop-v3';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png',
                './icon-180.png', './icon-maskable-512.png', '/texflowlogo.png'];
 
@@ -36,15 +36,38 @@ self.addEventListener('fetch', (e) => {
     || /\/beatdrop\/(icon-[\w-]+\.png|manifest\.webmanifest)$/.test(url.pathname);
   if (!isDoc && !isAsset) return;
 
-  // Stale-while-revalidate: instant from cache, quietly refreshed for next time.
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const key = isDoc ? './' : e.request;
-    const hit = await cache.match(key, { ignoreSearch: true });
-    const fresh = fetch(e.request).then((res) => {
+    const save = (res) => {
       if (res && res.ok && res.type === 'basic') cache.put(key, res.clone()).catch(() => {});
       return res;
-    }).catch(() => hit);
+    };
+
+    // The document goes to the network first. Two phones have to be
+    // running the same protocol to exchange at all, so handing one of
+    // them a version-behind app out of the cache is worse than making
+    // it wait: it would fail in a way neither person could read. The
+    // race keeps that from costing anything when the network is simply
+    // not there.
+    if (isDoc){
+      const hit = await cache.match(key, { ignoreSearch: true });
+      try{
+        const res = await Promise.race([
+          fetch(e.request).then(save),
+          new Promise((_, no) => setTimeout(() => no(new Error('slow')), 2500))
+        ]);
+        if (res) return res;
+      }catch(err){
+        if (hit) return hit;
+        return fetch(e.request).then(save);
+      }
+      return hit || fetch(e.request).then(save);
+    }
+
+    // Everything else: instant from cache, quietly refreshed for next time.
+    const hit = await cache.match(key, { ignoreSearch: true });
+    const fresh = fetch(e.request).then(save).catch(() => hit);
     return hit || fresh;
   })());
 });
