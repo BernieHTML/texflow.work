@@ -409,8 +409,11 @@ textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
       <div class="checker"></div>
       <p class="lbl"><i>&bull;</i> saved</p>
       <div id="contacts"></div>
-      <button class="btn ice sm" id="go-live">go on the air</button>
-      <p class="hint">Anyone saved who is also on the air is found without a beat.</p>
+      <div class="ident" style="margin-top:.6rem">
+        <div class="who"><em id="standby-note"></em></div>
+        <button class="tiny" id="standby-toggle">standby</button>
+      </div>
+      <p class="hint" id="contacts-hint"></p>
     </div>
 
     <div class="sig">
@@ -988,6 +991,18 @@ function forgetContact(secret){
   storeContacts(loadContacts().filter((c) => c.secret !== secret));
 }
 
+/* Standby: a line held open to the signalling server so saved contacts
+   can see that you are there. It carries no files — those go straight
+   between the two devices — but it does announce you to anyone holding
+   one of your room secrets, which is only ever someone you paired with.
+   One tap turns it off. */
+const STANDBY_STORE = 'beatdrop.standby.v1';
+function standbyOn(){
+  try{ const v = localStorage.getItem(STANDBY_STORE); return v === null ? true : v === '1'; }
+  catch(e){ return true; }
+}
+function setStandby(v){ try{ localStorage.setItem(STANDBY_STORE, v ? '1' : '0'); }catch(e){} }
+
 function signalHost(){
   try{ return localStorage.getItem(SIG_STORE) || DEFAULT_SIGNAL; }catch(e){ return DEFAULT_SIGNAL; }
 }
@@ -999,6 +1014,10 @@ function signalUrl(){
 
 const Net = {
   ws:null, peerId:null, peers:{}, roomSecret:null, pairKey:null,
+  // roomId -> Set of peer ids. A saved contact's room id IS its room
+  // secret, so this says who is reachable before any data channel is
+  // opened, straight off the signalling messages.
+  rooms:{},
   rtcConfig:{ sdpSemantics:'unified-plan', iceServers:[{ urls:'stun:stun.l.google.com:19302' }] },
   on:{},
 
@@ -1023,8 +1042,9 @@ const Net = {
       };
       ws.onerror = fail;
       ws.onclose = () => {
-        this.ws = null;
+        this.ws = null; this.rooms = {};
         Object.keys(this.peers).forEach((id) => this.drop(id));
+        this.fire('presence');
         this.fire('closed');
       };
       ws.onmessage = (e) => this._message(e.data);
@@ -1035,10 +1055,13 @@ const Net = {
   send(msg){ if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(msg)); },
 
   close(){
-    this.pairKey = null;
+    this.pairKey = null; this.rooms = {};
     if (this.ws){ this.send({ type:'disconnect' }); this.ws.close(); this.ws = null; }
     Object.keys(this.peers).forEach((id) => this.drop(id));
   },
+
+  // Is anyone else sitting in this contact's room?
+  here(secret){ return !!(this.rooms[secret] && this.rooms[secret].size); },
 
   drop(id){
     const p = this.peers[id];
@@ -1070,13 +1093,20 @@ const Net = {
       case 'pair-device-canceled':         this.pairKey = null; break;
 
       case 'peers':
+        this.rooms[m.roomId] = new Set((m.peers || []).map((p) => p.id));
+        this.fire('presence');
         // We are the newcomer, so we make the offers.
         (m.peers || []).forEach((info) => this._peer(info, true, m.roomType, m.roomId));
         break;
       case 'peer-joined':
+        if (!this.rooms[m.roomId]) this.rooms[m.roomId] = new Set();
+        this.rooms[m.roomId].add(m.peer.id);
+        this.fire('presence');
         this._peer(m.peer, false, m.roomType, m.roomId);
         break;
       case 'peer-left':
+        if (this.rooms[m.roomId]) this.rooms[m.roomId].delete(m.peerId);
+        this.fire('presence');
         this.drop(m.peerId);
         break;
       case 'signal': {
@@ -1488,22 +1518,68 @@ function hideOffer(){ $('offer').classList.add('hidden'); }
 
 /* ---- contacts ----------------------------------------------------- */
 
+async function goStandby(){
+  if (!standbyOn() || !loadContacts().length) return;
+  paintContacts();
+  try{ await Net.connect(); }catch(e){}
+  paintContacts();
+}
+
+// Someone in a contact's room, with a channel open, is someone you can
+// hand a file to right now.
+function callContact(secret){
+  const peer = Object.values(Net.peers)
+    .find((p) => p.roomId === secret && p.channel && p.channel.readyState === 'open');
+  if (!peer){ lcd('they are there \u2014 still connecting', 'amber'); return; }
+  partner = peer;
+  if (mode !== 'open') openLine(peer.id);
+  $('line-label').textContent = peer.name + ' on the line';
+  lcd(peer.name + ' is on the line', 'amber');
+  flushStaged(peer);
+}
+
 function paintContacts(){
   const list = loadContacts();
   const wrap = $('contacts-wrap'), box = $('contacts');
   wrap.classList.toggle('hidden', !list.length);
-  $('go-live').classList.toggle('hidden', mode !== 'idle');
+  if (!list.length) return;
+
+  const on = standbyOn();
+  const live = Net.ws && Net.ws.readyState === 1;
+  const here = list.filter((c) => Net.here(c.secret)).length;
+  $('standby-toggle').textContent = on ? 'standby on' : 'standby off';
+  $('standby-note').textContent = !on ? 'not announcing you'
+    : (live ? (here ? here + (here === 1 ? ' here now' : ' here now') : 'nobody here yet') : 'connecting\u2026');
+  $('contacts-hint').textContent = on
+    ? 'Standby holds a line to the signal so saved contacts can see you. No files go through it.'
+    : 'Turn standby on to see who is around, and to be seen.';
+
   box.innerHTML = '';
-  const live = Object.values(Net.peers).map((p) => p.name);
   list.forEach((c) => {
+    const present = Net.here(c.secret);
     const el = document.createElement('div');
-    el.className = 'contact' + (live.indexOf(c.name) >= 0 ? ' on' : '');
+    el.className = 'contact' + (present ? ' on' : '');
+
     const dot = document.createElement('span'); dot.className = 'dot';
     const b = document.createElement('b'); b.textContent = '@' + c.name;
+    el.append(dot, b);
+
+    if (present){
+      const open = document.createElement('button');
+      open.className = 'tiny'; open.textContent = staged ? 'send' : 'open';
+      open.addEventListener('click', () => callContact(c.secret));
+      el.appendChild(open);
+    } else {
+      const away = document.createElement('em');
+      away.style.cssText = 'font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink-3)';
+      away.textContent = on ? 'away' : '\u2014';
+      el.appendChild(away);
+    }
+
     const f = document.createElement('button');
     f.className = 'tiny'; f.textContent = 'forget';
     f.addEventListener('click', () => { forgetContact(c.secret); paintContacts(); });
-    el.append(dot, b, f);
+    el.appendChild(f);
     box.appendChild(el);
   });
 }
@@ -1589,6 +1665,7 @@ function openLine(peerId){
 
 function hangUp(){
   stopEverything();
+  setStandby(false);                 // hanging up stops announcing you too
   Net.close();
   // The contact stays. Hanging up ends the call, not the acquaintance.
   partner = null; mode = 'idle'; setTransport(); paintMe(); paintContacts();
@@ -1616,6 +1693,14 @@ function bytes(n){
   return (n/1073741824).toFixed(2) + ' GB';
 }
 
+// Something arriving while you were only on standby still has to be
+// visible: the inbox lives on the line, so show the line it came in on.
+function ensureLine(peer){
+  if (!partner) partner = peer;
+  if (mode !== 'open') openLine(peer.id);
+  $('line-label').textContent = peer.name + ' on the line';
+}
+
 function addItem(build){
   $('inbox-lbl').classList.remove('hidden');
   const el = document.createElement('div');
@@ -1625,6 +1710,7 @@ function addItem(build){
 }
 
 function fileLanded(peer, file){
+  ensureLine(peer);
   addItem((el) => {
     const url = URL.createObjectURL(file);
     if (/^image\//.test(file.type)){
@@ -1641,6 +1727,7 @@ function fileLanded(peer, file){
 }
 
 function textLanded(peer, text){
+  ensureLine(peer);
   addItem((el) => {
     const pre = document.createElement('pre'); pre.textContent = text; el.appendChild(pre);
     const btn = document.createElement('button'); btn.className = 'tiny'; btn.textContent = 'copy';
@@ -1718,8 +1805,12 @@ Net.on['paired'] = (peerId) => openLine(peerId);
 Net.on['key-bad'] = () => { if (mode === 'listening') lcd('that drop was stale — play it again', 'amber'); };
 Net.on['key-throttled'] = () => lcd('too many tries at once — wait a moment', 'amber');
 Net.on['peer-ready'] = (peer) => {
+  paintContacts();
+  // On standby they are simply around. Nothing opens until one of you
+  // reaches for the other — or until they offer you something.
+  if (mode === 'idle') return;
   partner = peer;
-  if (mode !== 'open') openLine(peer.id);          // found through a saved contact
+  if (mode !== 'open') openLine(peer.id);
   $('line-label').textContent = peer.name + ' on the line';
   lcd(peer.name + ' is on the line', 'amber');
 };
@@ -1732,6 +1823,11 @@ Net.on['peer-named'] = (peer) => {
     if (fresh) lcd('@' + peer.name + ' saved', 'amber');
   }
   paintContacts();
+  if (mode === 'idle' && !partner){
+    if (peer.offer) showOffer(peer, peer.offer);   // they reached first
+    else lcd('@' + peer.name + ' is around', 'amber');
+    return;
+  }
   if (peer !== partner) return;
   $('line-label').textContent = peer.name + ' on the line';
   if (peer.offer) showOffer(peer, peer.offer);     // the offer beat the name here
@@ -1761,7 +1857,22 @@ Net.on['refused'] = (e) => {
   lcd(e.reason === 'ios-memory-limit' ? 'too big for an iPhone to hold — send it in pieces'
     : (e.reason === 'mismatch' ? 'what arrived was not what was offered' : 'they turned it down'), 'hot');
 };
-Net.on['closed'] = () => { if (mode === 'open'){ mode = 'idle'; setTransport(); lcd('line dropped', 'hot'); } };
+Net.on['presence'] = () => {
+  paintContacts();
+  // Do not leave the readout claiming someone is around after they left.
+  if (mode !== 'idle' || partner) return;
+  const here = loadContacts().filter((c) => Net.here(c.secret)).length;
+  if (!here && /is around/.test($('lcd').textContent)) lcd('on standby');
+};
+Net.on['closed'] = () => {
+  if (mode === 'open'){ mode = 'idle'; setTransport(); lcd('line dropped', 'hot'); }
+  paintContacts();
+  // Standby is meant to survive a dropped signal. Hanging up turns it
+  // off first, so this never fights the user.
+  if (standbyOn() && loadContacts().length){
+    setTimeout(() => { if (standbyOn() && mode === 'idle') goStandby(); }, 4000);
+  }
+};
 
 /* ---- console wiring ---------------------------------------------- */
 
@@ -1802,7 +1913,11 @@ function wireConsole(){
   $('offer-yes').addEventListener('click', () => {
     hideOffer();
     const p = Object.values(Net.peers).find((x) => x.offer);
-    if (p) p.acceptOffer();
+    if (!p) return;
+    partner = p;
+    if (mode !== 'open') openLine(p.id);
+    $('line-label').textContent = p.name + ' on the line';
+    p.acceptOffer();
   });
   $('offer-no').addEventListener('click', () => {
     hideOffer();
@@ -1811,11 +1926,12 @@ function wireConsole(){
     lcd('turned it down');
   });
 
-  // Saved contacts need no beat: connecting rejoins their rooms.
-  $('go-live').addEventListener('click', async () => {
-    lcd('finding a line\u2026', 'amber');
-    try{ await Net.connect(); lcd('on the air \u2014 waiting for someone saved'); }
-    catch(e){ lcd('no answer from ' + signalHost(), 'hot'); }
+  $('standby-toggle').addEventListener('click', async () => {
+    const next = !standbyOn();
+    setStandby(next);
+    if (next) await goStandby();
+    else if (mode !== 'open') Net.close();
+    paintContacts();
   });
 
   $('alerts-on').addEventListener('click', async () => {
@@ -1841,8 +1957,9 @@ function wireConsole(){
 function showConsole(){
   paintMe();
   mode = 'idle'; hideOffer(); setTransport(); paintContacts();
-  lcd('off the air');
+  lcd(loadContacts().length && standbyOn() ? 'on standby' : 'off the air');
   show('scr-console');
+  goStandby();
 }
 
 function boot(){
@@ -1871,7 +1988,7 @@ if ('serviceWorker' in navigator){
 // For testing without a room: render a frame, push it through the very
 // same decoder, and see what comes back out.
 window.beatdrop = { BANDS, packFrame, unpackFrame, Decoder, Audio, Listener, Net, Peer, Alerts,
-                    loadContacts, forgetContact, rememberContact,
+                    loadContacts, forgetContact, rememberContact, standbyOn, setStandby,
                     SYM, STEPS, FRAME_SECS, N_WIN, rollBeat, crc4, signalUrl };
 </script>
 </body>

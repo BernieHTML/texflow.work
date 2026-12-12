@@ -115,6 +115,33 @@ with no beat at all — which is what **go on the air** does.
 Hanging up ends the call, not the acquaintance. Contacts are forgotten only by
 tapping **forget**.
 
+### Standby, and who is around
+
+With at least one saved contact, the page holds a line to the signalling server
+and shows, per contact, whether they are **here now** or **away** — before any
+line is opened.
+
+That works without a data channel. A peer arrives in a signalling message
+carrying `roomType: 'secret'` and a `roomId`, and for a saved contact that
+`roomId` *is* their room secret. So room membership, tracked straight off
+`peers`, `peer-joined` and `peer-left`, is presence. The name on the far end is
+not needed for it, which matters because the chosen username only crosses later,
+over the channel.
+
+Being on standby does not open anything. A contact showing as here is a contact
+you can tap — **open**, or **send** if you have already picked something out.
+Until then nothing is connected, except that an offer from them will still
+surface, because they reached for you.
+
+Standby announces you to anyone holding one of your room secrets, which is only
+ever someone you have paired with. It carries no files: those go directly
+between the two devices. One tap turns it off, and hanging up turns it off too.
+
+Text is the one thing that does not wait for an Accept. It is small, it cannot
+fill a disk, and upstream does not prompt for it either — but it is still
+attributed and it still opens the line it arrived on, so it cannot land
+unnoticed.
+
 ### Pointing it at a server
 
 The **signal** field at the bottom of the console takes a host. It defaults to
@@ -210,6 +237,11 @@ Verified, on one machine, against a real PairDrop v1.11.3 server:
   sender.
 - Contacts saved on both sides, and a later session where the two found each
   other through the saved room secret alone, with no beat played.
+- Presence: both ends showing the other as here, without a line opening;
+  tapping a present contact opening the line and flushing what was staged; and
+  the row falling back to away once the other end closed. A peer whose socket
+  the server has not yet reaped can show as here for a few seconds, which is
+  PairDrop's five-second keepalive, not a bug in the tracking.
 
 **Not** verified here:
 
