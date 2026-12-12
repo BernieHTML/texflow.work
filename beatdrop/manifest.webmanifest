@@ -1,7 +1,7 @@
 {
   "name": "beatdrop",
   "short_name": "beatdrop",
-  "description": "Pair two devices by playing a short rhythm instead of typing a code, then send files, photos, text and code straight between them.",
+  "description": "A contact card you can only hand over in person. Two phones chirp at each other across a metre of air, swap cards directly, and each signs the meeting.",
   "start_url": ".",
   "scope": ".",
   "id": ".",
@@ -9,10 +9,27 @@
   "orientation": "portrait-primary",
   "background_color": "#0a0610",
   "theme_color": "#0a0610",
-  "categories": ["utilities", "productivity"],
+  "categories": [
+    "utilities",
+    "social",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

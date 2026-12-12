@@ -1,7 +1,7 @@
 // Service worker for beatdrop. It does two jobs: keep the page openable
 // when the network is not there, and own the notifications, because a
 // notification on iOS can only be raised through a registration.
-const CACHE = 'beatdrop-v1';
+const CACHE = 'beatdrop-v2';
 const SHELL = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png',
                './icon-180.png', './icon-maskable-512.png', '/texflowlogo.png'];
 

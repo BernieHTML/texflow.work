@@ -16,7 +16,7 @@ in the published files assumes either one — see **Paths** below.
 | `/products` | The index of everything live. |
 | `/flows/` | Catalogue of the twenty Flows. |
 | `/f/<id>/` | One Flow. A single self-contained HTML file plus its icons, manifest and service worker. |
-| `/beatdrop` | Pairs two devices by sound and opens a direct transfer. A PairDrop-protocol client; see `beatdrop/README.md`. |
+| `/beatdrop` | A contact card handed over by sound, in person. Keys and signatures in the browser, PairDrop's protocol to find the other phone; see `beatdrop/README.md`. |
 | `/psrmap` | Lunar south pole permanently-shadowed-region map. |
 | `/ltec-system` | Interactive Lunar Thermal Energy Conversion model (`/ltec-system/qr` is its QR card). |
 | `/ACSA/` | Australian Crewed Spaceflight Agency pages. |

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>beatdrop &middot; pair two phones by sound &middot; TexFlow</title>
-<meta name="description" content="beatdrop pairs two devices by playing a short rhythm instead of typing a code. One phone drops its beat, the other listens, and the handshake opens a direct transfer for files, photos, text and code.">
+<title>beatdrop &middot; a card you can only hand over in person &middot; TexFlow</title>
+<meta name="description" content="beatdrop is a contact card that cannot be emailed. Two phones chirp at each other across a metre of air, swap cards directly, and each signs the meeting. No account, no server holding your details.">
 <meta name="author" content="B. Dyke">
 <meta name="theme-color" content="#0a0610">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://texflow.work/beatdrop/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TexFlow">
-<meta property="og:title" content="beatdrop — pair two phones by sound">
-<meta property="og:description" content="One phone plays a short rhythm. The other hears it. That opens a direct transfer between them. No code to type.">
+<meta property="og:title" content="beatdrop — a card you can only hand over in person">
+<meta property="og:description" content="Two phones chirp at each other across a metre of air and swap contact cards directly. Proof you actually met.">
 <meta property="og:url" content="https://texflow.work/beatdrop/">
 <meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,572 +24,474 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0610'/%3E%3Crect x='18' y='44' width='11' height='14' fill='%23ff2d87'/%3E%3Crect x='34' y='30' width='11' height='42' fill='%2319e3ff'/%3E%3Crect x='50' y='20' width='11' height='62' fill='%23d7ff32'/%3E%3Crect x='66' y='38' width='11' height='26' fill='%23ffb400'/%3E%3C/svg%3E">
 <style>
 /* ------------------------------------------------------------------ *
- * beatdrop. A drum machine that happens to be a file transfer.
- * No webfonts: Impact and Verdana are on every phone this will meet,
- * and a hall with no signal should not wait on a CDN to look right.
+ * beatdrop — late-nineties cassette-deck colours, no webfonts.
  * ------------------------------------------------------------------ */
 :root{
-  --void:#0a0610;
-  --panel:#1b1026; --panel-2:#2a1a3a; --panel-3:#3d2755;
-  --hot:#ff2d87; --ice:#19e3ff; --acid:#d7ff32; --amber:#ffb400; --lime:#2bff88;
-  --ink:#fff4e8; --ink-2:#cbb9d4; --ink-3:#8d7d9c;
   --display:Impact,'Haettenschweiler','Arial Narrow',Arial,sans-serif;
   --body:Verdana,Geneva,Tahoma,sans-serif;
-  --mono:'Courier New',ui-monospace,monospace;
-  --bevel:inset 2px 2px 0 rgba(255,255,255,.22), inset -2px -2px 0 rgba(0,0,0,.6);
-  --drop:5px 5px 0 rgba(0,0,0,.55);
+  --mono:'Courier New',Courier,monospace;
+  --hot:#ff2d87; --ice:#19e3ff; --acid:#d7ff32; --amber:#ffb400; --lime:#2bff88;
+  --void:#0a0610; --panel:#150d20; --panel-2:#1d1230;
+  --ink:#f3ecff; --ink-2:#bda8d8; --ink-3:#7a6792;
+  --edge:#3a2456;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;background:var(--void)}
-/* The room behind the rack: two blooms, fixed, so scrolling does not drag them. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
 body{
-  font-family:var(--body);color:var(--ink);
-  background:
-    radial-gradient(760px 540px at 88% 2%, rgba(255,45,135,.30), transparent 68%),
-    radial-gradient(700px 580px at -4% 96%, rgba(25,227,255,.24), transparent 70%),
-    radial-gradient(520px 420px at 50% 44%, rgba(215,255,50,.055), transparent 74%),
-    var(--void);
+  background:var(--void);
+  background-image:
+    radial-gradient(70rem 40rem at 12% -8%, rgba(255,45,135,.26), transparent 60%),
+    radial-gradient(60rem 36rem at 92% 4%, rgba(25,227,255,.20), transparent 62%),
+    radial-gradient(50rem 40rem at 50% 108%, rgba(215,255,50,.12), transparent 60%);
   background-attachment:fixed;
-  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
-  min-height:100vh;min-height:100dvh;overflow-x:hidden;position:relative;
-  -webkit-tap-highlight-color:transparent;
+  color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5;
+  min-height:100svh; position:relative;
+  -webkit-text-size-adjust:100%;
 }
-/* A cheap CRT over the top of it. */
-body::after{content:'';position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+body::after{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:9;
+  background:repeating-linear-gradient(to bottom, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+  mix-blend-mode:multiply; opacity:.55;
+}
+.wrap{
+  max-width:30rem; margin:0 auto; position:relative; z-index:1;
+  padding:calc(env(safe-area-inset-top) + 1rem) calc(env(safe-area-inset-right) + 1rem)
+          calc(env(safe-area-inset-bottom) + 2.5rem) calc(env(safe-area-inset-left) + 1rem);
+}
+.hidden{display:none !important}
 
-.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;
-  padding:calc(.9rem + env(safe-area-inset-top)) max(.9rem,env(safe-area-inset-left))
-          calc(2.4rem + env(safe-area-inset-bottom)) max(.9rem,env(safe-area-inset-right))}
+/* ---- the chequer strip ---- */
+.checker{
+  height:9px; margin:0 0 .9rem;
+  background:repeating-conic-gradient(var(--hot) 0% 25%, var(--void) 0% 50%) 0 0/16px 16px;
+  border-top:2px solid var(--edge); border-bottom:2px solid var(--edge);
+}
 
-a{color:var(--ice)}
-::selection{background:var(--hot);color:var(--ink)}
-:focus-visible{outline:3px solid var(--acid);outline-offset:2px}
-
-/* ---- the strip of chequers that runs through everything ---- */
-.checker{height:12px;margin:1.1rem -.9rem;
-  background:repeating-conic-gradient(var(--ink) 0 25%,#120a1c 0 50%) 0 0/12px 12px;opacity:.9}
-
-/* ---- top plate ---- */
-.plate{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.1rem 0 .9rem}
-.mark{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink-2);
-  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
-.mark img{width:26px;height:26px;border-radius:5px;image-rendering:auto}
-.serial{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--ink-3);
-  border:1px solid var(--panel-3);padding:.25rem .5rem;text-transform:uppercase;white-space:nowrap}
-
-/* ---- the wordmark ---- */
-h1{font-family:var(--display);font-weight:400;text-transform:lowercase;
-  font-size:clamp(3.4rem,20vw,5.6rem);line-height:.82;letter-spacing:-.03em;
-  color:var(--ink);text-shadow:3px 3px 0 var(--hot),6px 6px 0 var(--ice);margin:.2rem 0 .7rem}
-.tag{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--ink-2);max-width:34ch}
-.tag b{color:var(--acid);font-weight:400}
-
-h2{font-family:var(--display);font-weight:400;text-transform:uppercase;
-  font-size:1.5rem;line-height:1;letter-spacing:.01em;color:var(--ink)}
-.lbl{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--ink-3);display:flex;align-items:center;gap:.5rem;margin:0 0 .5rem}
-.lbl::after{content:'';flex:1;height:1px;background:var(--panel-3)}
-.lbl i{font-style:normal;color:var(--hot)}
+/* ---- wordmark ---- */
+.plate{text-align:center; margin:0 0 1rem}
+.mark{
+  font-family:var(--display); font-size:clamp(2.6rem,15vw,3.6rem); line-height:.88;
+  letter-spacing:.02em; text-transform:uppercase; margin:0;
+  background:linear-gradient(180deg, var(--acid) 0%, var(--amber) 42%, var(--hot) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  -webkit-text-stroke:2px var(--void);
+  filter:drop-shadow(3px 3px 0 var(--edge));
+}
+.tag{
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--ink-3); margin:.2rem 0 0;
+}
 
 /* ---- panels ---- */
-.rack{background:linear-gradient(170deg,var(--panel-2),var(--panel));
-  border:2px solid #0d0714;box-shadow:var(--bevel),var(--drop);padding:.95rem;margin:0 0 1rem}
-.rack.lit{background:linear-gradient(170deg,#32204a,#1d1129)}
-
-/* ---- chunky buttons ---- */
-.btn{display:block;width:100%;font-family:var(--display);font-weight:400;text-transform:uppercase;
-  font-size:1.45rem;line-height:1;letter-spacing:.015em;padding:.78rem .8rem .68rem;
-  color:#180a12;background:linear-gradient(180deg,#ff72ad,var(--hot) 48%,#c4005d);
-  border:2px solid #0d0714;box-shadow:var(--bevel),var(--drop);cursor:pointer;
-  transition:transform .06s,box-shadow .06s;text-align:center;-webkit-appearance:none;appearance:none}
-.btn:active{transform:translate(4px,4px);box-shadow:var(--bevel),1px 1px 0 rgba(0,0,0,.55)}
-.btn.ice{background:linear-gradient(180deg,#8df2ff,var(--ice) 48%,#0092b4)}
-.btn.acid{background:linear-gradient(180deg,#eeff9b,var(--acid) 48%,#8fae00)}
-.btn[disabled]{background:linear-gradient(180deg,#4a3b58,#2e2339);color:#7b6b8a;cursor:default;
-  box-shadow:var(--bevel)}
-.btn[disabled]:active{transform:none}
-.btn.sm{font-size:1rem;padding:.55rem .7rem .48rem}
-.btn.ghost{background:linear-gradient(180deg,var(--panel-3),#241636);color:var(--ink)}
-.row{display:flex;gap:.55rem}
-.row>*{flex:1;min-width:0}
-/* The two transport buttons stack: full width each, so neither has to
-   break "drop the beat" over two lines, and either is a thumb's reach. */
-#transport{display:grid;grid-template-columns:1fr;gap:.55rem}
-
-/* ---- name field ---- */
-.field{display:flex;align-items:stretch;border:2px solid #0d0714;box-shadow:var(--bevel);
-  background:#0e0817}
-.field span{font-family:var(--mono);font-size:.95rem;color:var(--hot);display:flex;align-items:center;
-  padding:0 .1rem 0 .7rem}
-.field input{flex:1;min-width:0;font-family:var(--mono);font-size:1.05rem;color:var(--ink);
-  background:transparent;border:0;padding:.72rem .7rem .72rem .25rem;-webkit-appearance:none;appearance:none}
-.field input:focus{outline:none}
-.field input::placeholder{color:#5f5070}
-.hint{font-family:var(--mono);font-size:.66rem;color:var(--ink-3);margin:.45rem 0 0;letter-spacing:.03em}
-.hint.warn{color:var(--amber)}
-
-/* ---- the eight pads ---- */
-.pads{display:grid;grid-template-columns:repeat(8,1fr);gap:.34rem}
-.pad{position:relative;aspect-ratio:1;border-radius:50%;border:2px solid #0d0714;cursor:pointer;
-  background:radial-gradient(circle at 36% 28%,#4b3464,#241635 62%,#140c1f);
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -2px 0 rgba(0,0,0,.6);
-  -webkit-appearance:none;appearance:none;transition:transform .07s}
-.pad[aria-pressed=true]{
-  background:radial-gradient(circle at 36% 28%,#fff0bd,var(--amber) 56%,#9c5a00);
-  box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),inset -1px -2px 0 rgba(0,0,0,.4),
-             0 0 14px rgba(255,180,0,.5)}
-.pad:active{transform:scale(.9)}
-.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:.34rem;margin:.42rem 0 0}
-.step{height:5px;background:#1d1129;box-shadow:inset 0 1px 0 rgba(0,0,0,.6)}
-.step.on{background:var(--hot);box-shadow:0 0 8px var(--hot)}
-.count{display:grid;grid-template-columns:repeat(8,1fr);gap:.34rem;margin:.3rem 0 0;
-  font-family:var(--mono);font-size:.56rem;color:var(--ink-3);text-align:center}
-
-/* ---- band selector, cassette-deck style ---- */
-.bands{display:grid;gap:.42rem}
-.band{display:flex;align-items:center;gap:.65rem;text-align:left;padding:.6rem .7rem;
-  background:linear-gradient(180deg,var(--panel-3),#221534);border:2px solid #0d0714;
-  box-shadow:var(--bevel);cursor:pointer;color:var(--ink-2);-webkit-appearance:none;appearance:none;
-  font-family:var(--body);font-size:.84rem;width:100%}
-.band .led{flex:none;width:11px;height:11px;border-radius:50%;background:#140c1f;
-  box-shadow:inset 0 0 0 2px #0d0714}
-.band b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;
-  font-size:1.02rem;letter-spacing:.02em;color:var(--ink);line-height:1.05}
-.band em{font-style:normal;font-family:var(--mono);font-size:.62rem;color:var(--ink-3);letter-spacing:.06em}
-.band[aria-pressed=true]{background:linear-gradient(180deg,#53356f,#2d1c42);color:var(--ink)}
-.band[aria-pressed=true] .led{background:var(--lime);box-shadow:inset 0 0 0 2px #0d0714,0 0 10px var(--lime)}
-.band[aria-pressed=true] em{color:var(--acid)}
-
-/* ---- readouts ---- */
-.lcd{font-family:var(--mono);background:#07120d;border:2px solid #0d0714;box-shadow:var(--bevel);
-  color:var(--lime);padding:.6rem .7rem;font-size:.78rem;letter-spacing:.06em;
-  text-shadow:0 0 7px rgba(43,255,136,.5);min-height:2.6rem;display:flex;align-items:center;gap:.5rem}
-.lcd.amber{color:var(--amber);text-shadow:0 0 7px rgba(255,180,0,.45)}
-.lcd.hot{color:var(--hot);text-shadow:0 0 7px rgba(255,45,135,.5)}
-.lcd b{font-weight:400;color:var(--ink)}
-
-.hidden{display:none !important}
-.foot{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--ink-3);
-  text-align:center;margin:1.3rem 0 0;line-height:1.7}
-.foot a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--panel-3)}
-.foot a:hover{color:var(--ice)}
-
-/* ---- the console ---- */
-.ident{display:flex;align-items:center;gap:.7rem}
-.ident .who{flex:1;min-width:0}
-.ident .who b{display:block;font-family:var(--mono);font-size:1rem;color:var(--ink);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ident .who em{font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--ink-3)}
-.mini{display:flex;gap:3px;margin:.3rem 0 0}
-.mini i{width:11px;height:11px;background:#180f22;box-shadow:inset 0 0 0 1px #0d0714}
-.mini i.on{background:var(--amber);box-shadow:inset 0 0 0 1px #0d0714,0 0 7px rgba(255,180,0,.6)}
-.mini i.live{background:var(--hot);box-shadow:inset 0 0 0 1px #0d0714,0 0 9px var(--hot)}
-.tiny{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--ink-3);background:none;border:1px solid var(--panel-3);padding:.34rem .55rem;
-  cursor:pointer;-webkit-appearance:none;appearance:none;white-space:nowrap}
-.tiny:hover{color:var(--ink);border-color:var(--ice)}
-
-/* level meter */
-.meter{display:flex;gap:2px;height:14px;margin:.5rem 0 0}
-.meter i{flex:1;background:#160e1f;box-shadow:inset 0 0 0 1px #0d0714}
-.meter i.on{background:var(--lime)}
-.meter i.on.mid{background:var(--amber)}
-.meter i.on.hi{background:var(--hot)}
-
-/* progress */
-.bar{height:16px;background:#0e0817;border:2px solid #0d0714;box-shadow:var(--bevel);
-  margin:.55rem 0 0;position:relative;overflow:hidden}
-.bar>i{position:absolute;inset:0 100% 0 0;background:repeating-linear-gradient(90deg,var(--hot) 0 9px,#c4005d 9px 14px);transition:right .12s linear}
-.tape{font-family:var(--mono);font-size:1.5rem;letter-spacing:.1em;color:var(--acid);
-  text-shadow:0 0 8px rgba(215,255,50,.4)}
-
-/* send */
-.send{display:grid;gap:.5rem}
-.drop{border:2px dashed var(--panel-3);padding:.9rem;text-align:center;cursor:pointer;
-  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-.drop.hot{border-color:var(--acid);color:var(--acid)}
-textarea{width:100%;font-family:var(--mono);font-size:.84rem;color:var(--ink);background:#0e0817;
-  border:2px solid #0d0714;box-shadow:var(--bevel);padding:.6rem;resize:vertical;min-height:4.6rem;
-  -webkit-appearance:none;appearance:none}
-textarea:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--acid)}
-
-/* inbox */
-.inbox{display:grid;gap:.5rem}
-.item{border:2px solid #0d0714;box-shadow:var(--bevel);background:#140d1e;padding:.6rem .7rem;
-  display:flex;gap:.6rem;align-items:center}
-.item img{width:46px;height:46px;object-fit:cover;flex:none;border:1px solid var(--panel-3)}
-.item .meta{flex:1;min-width:0}
-.item .meta b{display:block;font-family:var(--mono);font-size:.76rem;color:var(--ink);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .meta em{font-style:normal;font-family:var(--mono);font-size:.6rem;color:var(--ink-3);letter-spacing:.1em}
-.item pre{flex:1;min-width:0;font-family:var(--mono);font-size:.72rem;color:var(--ink-2);
-  white-space:pre-wrap;word-break:break-word;max-height:9rem;overflow:auto;margin:0}
-.item a.get{flex:none;font-family:var(--display);text-transform:uppercase;font-size:.95rem;
-  color:#180a12;background:linear-gradient(180deg,#eeff9b,var(--acid) 48%,#8fae00);
-  border:2px solid #0d0714;box-shadow:var(--bevel);padding:.3rem .55rem .24rem;text-decoration:none}
-
-.sig{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 0}
-.sig label{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-.sig input{flex:1;min-width:0;font-family:var(--mono);font-size:.72rem;color:var(--ink);background:#0e0817;
-  border:2px solid #0d0714;box-shadow:var(--bevel);padding:.4rem .5rem;-webkit-appearance:none;appearance:none}
-.sig input:focus{outline:none;box-shadow:var(--bevel),0 0 0 2px var(--ice)}
-
-/* ---- the offer ---- */
-.offer{border:2px solid var(--acid);background:linear-gradient(170deg,#2b2a12,#1a1420);
-  box-shadow:var(--bevel),var(--drop);padding:.85rem;margin:.7rem 0 0}
-.offer .top{display:flex;gap:.7rem;align-items:center}
-.offer img{width:62px;height:62px;object-fit:cover;flex:none;border:2px solid #0d0714}
-.offer .txt{flex:1;min-width:0}
-.offer .txt b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;
-  font-size:1.12rem;line-height:1.1;letter-spacing:.01em;color:var(--ink)}
-.offer .txt em{font-style:normal;display:block;font-family:var(--mono);font-size:.66rem;
-  letter-spacing:.08em;color:var(--ink-3);margin-top:.22rem;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.offer .row{margin-top:.75rem}
-
-/* ---- staged ---- */
-.staged{display:flex;align-items:center;gap:.55rem;margin:.5rem 0 0;
-  border:2px solid #0d0714;box-shadow:var(--bevel);background:#0e0817;padding:.5rem .6rem}
-.staged img{width:34px;height:34px;object-fit:cover;flex:none;border:1px solid var(--panel-3)}
-.staged span{flex:1;min-width:0;font-family:var(--mono);font-size:.7rem;color:var(--acid);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-/* ---- contacts ---- */
-.contact{display:flex;align-items:center;gap:.6rem;border:2px solid #0d0714;box-shadow:var(--bevel);
-  background:#150e1f;padding:.5rem .6rem;margin:0 0 .42rem}
-.contact b{flex:1;min-width:0;font-family:var(--mono);font-size:.82rem;color:var(--ink);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.contact .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#3a2b4c}
-.contact.on .dot{background:var(--lime);box-shadow:0 0 9px var(--lime)}
-.contact.on b{color:var(--lime)}
-
-@media (min-width:470px){
-  .btn{font-size:1.6rem}
-  .wrap{padding-top:calc(1.4rem + env(safe-area-inset-top))}
+.panel{
+  background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border:2px solid var(--edge); border-radius:4px; padding:1rem; margin:0 0 1rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 4px 0 rgba(0,0,0,.4);
 }
-@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+.lbl{
+  font-family:var(--mono); font-size:.62rem; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--ink-3); margin:0 0 .5rem; display:flex; align-items:center; gap:.5rem;
+}
+.lbl i{color:var(--hot); font-style:normal}
+.lbl::after{content:''; flex:1; height:2px; background:var(--edge)}
+.hint{font-size:.74rem; color:var(--ink-3); margin:.6rem 0 0; line-height:1.45}
+
+/* ---- buttons ---- */
+.btn{
+  display:block; width:100%; border:0; border-radius:3px; cursor:pointer;
+  font-family:var(--display); text-transform:uppercase; letter-spacing:.04em;
+  font-size:1.5rem; padding:.72rem 1rem; color:var(--void);
+  background:var(--acid);
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.33), inset 3px 3px 0 rgba(255,255,255,.42), 0 4px 0 rgba(0,0,0,.45);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:translateY(3px); box-shadow:inset -3px -3px 0 rgba(0,0,0,.33), inset 3px 3px 0 rgba(255,255,255,.42)}
+.btn.hero{font-size:1.9rem; padding:1rem; background:linear-gradient(180deg,var(--hot),#d0176c); color:#fff}
+.btn.ice{background:var(--ice)}
+.btn.sm{font-size:1rem; padding:.5rem .9rem}
+.btn[disabled]{opacity:.42; pointer-events:none}
+.tiny{
+  background:transparent; border:2px solid var(--edge); color:var(--ink-2);
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
+  padding:.3rem .55rem; border-radius:3px; cursor:pointer;
+}
+.tiny:active{background:var(--edge)}
+.row{display:flex; gap:.5rem; align-items:center}
+
+/* ---- fields ---- */
+label.f{display:block; margin:0 0 .7rem}
+label.f span{
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin:0 0 .25rem;
+}
+input.t, textarea.t{
+  width:100%; background:#090512; border:2px solid var(--edge); border-radius:3px;
+  color:var(--ink); font-family:var(--mono); font-size:.95rem; padding:.55rem .6rem;
+}
+input.t:focus, textarea.t:focus{outline:0; border-color:var(--ice)}
+
+/* ---- the card itself ---- */
+.card{
+  position:relative; border:2px solid var(--edge); border-radius:6px; overflow:hidden;
+  background:linear-gradient(145deg,#1b1030 0%,#2a1748 48%,#160d26 100%);
+  box-shadow:0 5px 0 rgba(0,0,0,.45); padding:0; margin:0 0 .75rem;
+}
+.card .foil{display:grid; grid-template-columns:repeat(16,1fr); height:46px}
+.card .foil i{display:block}
+.card .meat{padding:.8rem .9rem .9rem}
+.card .nm{
+  font-family:var(--display); font-size:1.75rem; line-height:1; text-transform:uppercase;
+  color:var(--ink); margin:0; word-break:break-word;
+}
+.card .ln{font-size:.82rem; color:var(--ink-2); margin:.25rem 0 0}
+.card .fp{
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.18em; color:var(--ink-3);
+  margin:.55rem 0 0; text-transform:uppercase;
+}
+.card.mini .foil{height:26px}
+.card.mini .nm{font-size:1.2rem}
+.card.held{cursor:pointer}
+
+/* ---- readout ---- */
+.lcd{
+  background:#04140a; border:2px solid #0d3a1c; border-radius:3px;
+  font-family:var(--mono); font-size:.8rem; color:var(--lime);
+  padding:.6rem .7rem; margin:0 0 1rem; min-height:2.4rem;
+  text-shadow:0 0 7px rgba(43,255,136,.55); word-break:break-word;
+}
+.lcd.amber{color:var(--amber); border-color:#4a3200; background:#160f00; text-shadow:0 0 7px rgba(255,180,0,.5)}
+.lcd.hot{color:var(--hot); border-color:#4a0023; background:#170009; text-shadow:0 0 7px rgba(255,45,135,.5)}
+
+/* ---- meter ---- */
+.meter{height:10px; background:#090512; border:2px solid var(--edge); border-radius:2px; overflow:hidden; margin:.6rem 0 0}
+.meter i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--lime),var(--acid),var(--amber)); transition:width .09s linear}
+
+/* ---- wallet rows ---- */
+.held-list{display:grid; gap:.5rem}
+.detail dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:.3rem .8rem}
+.detail dt{font-family:var(--mono); font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); padding-top:.18rem}
+.detail dd{margin:0; font-size:.9rem; word-break:break-word}
+.detail dd a{color:var(--ice)}
+.seal{
+  font-family:var(--mono); font-size:.58rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--lime); margin:.7rem 0 0; display:flex; gap:.4rem; align-items:flex-start;
+}
+.seal b{color:var(--ink-3); font-weight:400}
+
+/* ---- field editor rows ---- */
+.fieldrow{display:grid; grid-template-columns:7.5rem 1fr auto; gap:.4rem; margin:0 0 .4rem}
+.fieldrow input{min-width:0}
+
+/* ---- foot ---- */
+.foot{
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); text-align:center; margin:1.5rem 0 0; line-height:1.9;
+}
+.foot a{color:var(--ink-2)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <div class="plate">
-    <a class="mark" href="../"><img src="../texflowlogo.png" alt="">texflow</a>
-    <span class="serial" id="serial">bd&nbsp;&middot;&nbsp;mk1</span>
+    <h1 class="mark">beatdrop</h1>
+    <p class="tag">hand it over in person</p>
   </div>
+  <div class="checker"></div>
 
-  <!-- ====================== first run ====================== -->
-  <section id="scr-intro">
-    <h1>beatdrop</h1>
-    <p class="tag">Two phones, one rhythm, <b>nothing to type</b>. One plays its beat, the other hears it, and the line opens.</p>
-    <div class="checker"></div>
-    <button class="btn" id="go-build">build your beat</button>
+  <!-- ================= make your card ================= -->
+  <section id="scr-make" class="hidden">
+    <div class="panel">
+      <p class="lbl"><i>&bull;</i> your card</p>
+      <label class="f"><span>name</span><input class="t" id="f-name" maxlength="28" autocomplete="name" placeholder="Bernie Dyke"></label>
+      <label class="f"><span>one line about you</span><input class="t" id="f-line" maxlength="54" placeholder="builds things at TexFlow"></label>
+      <p class="lbl" style="margin-top:1rem"><i>&bull;</i> behind the card</p>
+      <div id="f-fields"></div>
+      <button class="tiny" id="f-add">add a detail</button>
+      <p class="hint">These stay on this phone. They cross to someone else only when the two of you exchange, face to face.</p>
+    </div>
+    <button class="btn hero" id="f-save">make my card</button>
+    <p class="hint" id="f-err" style="color:var(--hot)"></p>
   </section>
 
-  <!-- ====================== the builder ====================== -->
-  <section id="scr-build" class="hidden">
-    <p class="lbl"><i>01</i> name</p>
-    <div class="rack">
-      <label class="field">
-        <span>@</span>
-        <input id="name-in" type="text" inputmode="text" autocomplete="nickname"
-               autocapitalize="none" spellcheck="false" maxlength="18" placeholder="bernied">
-      </label>
-      <p class="hint" id="name-hint">The other phone shows this name, and nothing else.</p>
+  <!-- ================= wallet ================= -->
+  <section id="scr-wallet" class="hidden">
+    <p class="lbl"><i>&bull;</i> your card</p>
+    <div id="my-card"></div>
+    <div class="row" style="margin:0 0 1rem">
+      <button class="tiny" id="w-edit">edit</button>
+      <button class="tiny" id="w-alerts">alerts</button>
+      <button class="tiny" id="w-signal">signal</button>
     </div>
 
-    <p class="lbl"><i>02</i> your beat</p>
-    <div class="rack" id="pad-rack">
-      <div class="pads" id="pads"></div>
-      <div class="steps" id="steps"></div>
-      <div class="count" id="count"></div>
-      <div class="row" style="margin-top:.75rem">
-        <button class="btn ice sm" id="hear">hear it</button>
-        <button class="btn ghost sm" id="roll">roll me one</button>
+    <button class="btn hero" id="w-go">exchange</button>
+    <div class="meter" id="w-meter" aria-hidden="true"><i></i></div>
+    <p class="hint" id="w-hint">Both of you tap it, phones close together.</p>
+    <div class="lcd" id="lcd" style="margin-top:.9rem">ready</div>
+
+    <div id="signal-wrap" class="panel hidden">
+      <p class="lbl"><i>&bull;</i> signal</p>
+      <input class="t" id="signal-host" spellcheck="false" autocapitalize="off">
+      <p class="hint">Where the two phones find each other once they have heard the chirp. Your card and your details never go through it &mdash; those go straight between the devices. Point it at a box on the local network and nothing leaves the room.</p>
+      <div class="row" style="margin-top:.6rem">
+        <button class="tiny" id="signal-save">save</button>
+        <button class="tiny" id="signal-reset">default</button>
       </div>
-      <p class="hint" id="pad-hint">Tap the pads. Four or five hits beat eight.</p>
+      <p class="lbl" style="margin-top:1rem"><i>&bull;</i> alerts</p>
+      <button class="tiny" id="alerts-on">turn alerts on</button>
+      <p class="hint" id="alerts-note"></p>
     </div>
 
-    <p class="lbl"><i>03</i> band</p>
-    <div class="rack">
-      <div class="bands" id="bands"></div>
-      <p class="hint warn" id="band-hint"></p>
+    <div id="held-wrap" class="hidden">
+      <div class="checker" style="margin-top:1.4rem"></div>
+      <p class="lbl"><i>&bull;</i> <span id="held-count">cards you hold</span></p>
+      <div class="held-list" id="held"></div>
     </div>
-
-    <div class="checker"></div>
-    <button class="btn acid" id="keep">keep it</button>
   </section>
 
-  <!-- ====================== the console ====================== -->
-  <section id="scr-console" class="hidden">
-
-    <div class="rack">
-      <div class="ident">
-        <div class="who">
-          <b id="me-name">@</b>
-          <em id="me-band"></em>
-          <div class="mini" id="me-beat"></div>
-        </div>
-        <button class="tiny" id="edit">edit</button>
-      </div>
+  <!-- ================= one held card ================= -->
+  <section id="scr-detail" class="hidden">
+    <button class="tiny" id="d-back" style="margin:0 0 .8rem">back</button>
+    <div id="d-card"></div>
+    <div class="panel detail">
+      <p class="lbl"><i>&bull;</i> behind the card</p>
+      <dl id="d-fields"></dl>
+      <p class="seal" id="d-seal"></p>
     </div>
-
-    <div class="lcd" id="lcd">off the air</div>
-    <div class="meter hidden" id="meter"></div>
-
-    <!-- someone is offering you something -->
-    <div class="offer hidden" id="offer">
-      <div class="top">
-        <img id="offer-thumb" class="hidden" alt="">
-        <div class="txt">
-          <b id="offer-line">&nbsp;</b>
-          <em id="offer-what">&nbsp;</em>
-        </div>
-      </div>
+    <div class="panel">
+      <p class="lbl"><i>&bull;</i> send them something</p>
       <div class="row">
-        <button class="btn acid sm" id="offer-yes">accept</button>
-        <button class="btn ghost sm" id="offer-no">no thanks</button>
+        <button class="tiny" id="d-file">a file</button>
+        <button class="tiny" id="d-forget">forget this card</button>
       </div>
-    </div>
-
-    <p class="lbl" id="stage-lbl"><i>&bull;</i> <span id="stage-label">what to send</span></p>
-    <div class="rack lit">
-      <div class="send">
-        <label class="drop" id="dz">
-          drop files here, or tap
-          <input id="pick" type="file" multiple hidden>
-        </label>
-        <div class="row">
-          <label class="btn acid sm" for="pick-img" style="cursor:pointer">photos</label>
-          <input id="pick-img" type="file" accept="image/*" multiple hidden>
-          <button class="btn ghost sm" id="send-text">send text</button>
-        </div>
-        <textarea id="ta" placeholder="text, a link, a block of code" spellcheck="false"></textarea>
-        <div class="staged hidden" id="staged">
-          <img id="staged-thumb" class="hidden" alt="">
-          <span id="staged-what"></span>
-          <button class="tiny" id="staged-clear">clear</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="row" id="transport" style="margin-top:.8rem">
-      <button class="btn" id="drop">drop the beat</button>
-      <button class="btn ice" id="listen">listen</button>
-    </div>
-    <button class="btn ghost sm hidden" id="cancel" style="margin-top:.5rem">stop</button>
-
-    <!-- open line -->
-    <div id="line" class="hidden">
-      <div class="checker"></div>
-      <p class="lbl"><i>&bull;</i> <span id="line-label">line open</span></p>
-
-      <div class="rack hidden" id="prog-rack">
-        <div class="ident">
-          <div class="who"><em id="prog-what">sending</em><b id="prog-name"></b></div>
-          <span class="tape" id="prog-pct">000</span>
-        </div>
-        <div class="bar"><i id="prog-bar"></i></div>
-      </div>
-
-      <p class="lbl hidden" id="inbox-lbl"><i>&bull;</i> landed</p>
-      <div class="inbox" id="inbox"></div>
-
-      <div class="ident" id="alerts-row" style="margin-top:.8rem">
-        <div class="who"><em id="alerts-note"></em></div>
-        <button class="tiny hidden" id="alerts-on">turn on alerts</button>
-      </div>
-
-      <button class="btn ghost sm" id="hangup" style="margin-top:.8rem">hang up</button>
-    </div>
-
-    <div id="contacts-wrap" class="hidden">
-      <div class="checker"></div>
-      <p class="lbl"><i>&bull;</i> saved</p>
-      <div id="contacts"></div>
-      <div class="ident" style="margin-top:.6rem">
-        <div class="who"><em id="standby-note"></em></div>
-        <button class="tiny" id="standby-toggle">standby</button>
-      </div>
-      <p class="hint" id="contacts-hint"></p>
-    </div>
-
-    <div class="sig">
-      <label for="sig-in">signal</label>
-      <input id="sig-in" type="text" inputmode="url" autocapitalize="none" spellcheck="false"
-             autocomplete="off" placeholder="pairdrop.net">
+      <input type="file" id="d-picker" multiple class="hidden">
+      <p class="hint" id="d-sendnote">Works when you are both on the air.</p>
     </div>
   </section>
 
   <p class="foot">
-    <a href="../">texflow.work</a> &middot; sound carries only so far &mdash; band one always works
+    texflow.work &middot; <a href="../">home</a> &middot; <a href="README.md">how it works</a><br>
+    a card that cannot be emailed
   </p>
 </div>
 
 <script>
-'use strict';
-/* ==================================================================
- * beatdrop
- * ------------------------------------------------------------------
- * Three parts, in this order below:
- *   1. the profile      — a name, eight steps, a band. localStorage.
- *   2. the acoustic layer — plays a beat, listens for one.
- *   3. the transfer     — a PairDrop client. The beat carries the
- *      pairing code that PairDrop would otherwise have you type.
- * ================================================================== */
+/* ==================================================================== *
+ * beatdrop — a contact card you can only hand over in person.
+ *
+ * The shape of it:
+ *
+ *   1. identity   an ECDSA key pair made on this device. The private
+ *                 half is non-extractable: it can sign, and it can
+ *                 never be read back out, so the card cannot be copied
+ *                 off this phone. The public half IS who you are — the
+ *                 card's face and its chirp are both derived from it.
+ *   2. the chirp  ~1.9 s of tones around 14-15.6 kHz carrying a 24-bit
+ *                 code. Both phones chirp and both listen. Hearing one
+ *                 is the whole proof of proximity: the band barely
+ *                 crosses a room and does not go through a wall.
+ *   3. the room   each phone sits in a room named by the hash of its
+ *                 own code, and joins the room of any code it hears.
+ *                 So only ONE of the two needs to hear the other.
+ *   4. the swap   over a direct connection: cards, then a signature
+ *                 each over the same transcript. Each of you ends up
+ *                 holding the other's card and the other's signature.
+ *
+ * Nothing of yours is stored anywhere but these two phones.
+ * ==================================================================== */
 
 const $ = (id) => document.getElementById(id);
-const STEPS = 8;
 
 /* ---------------------------------------------------------------- *
- * 1. The profile
+ * 1. Identity
  * ---------------------------------------------------------------- */
 
-// Three bands, three names, and the tones behind each. Five tones per
-// band: one for the rhythm, four for the data. Spacing is wide enough
-// that a 1024-sample window can tell them apart, and the whole band
-// sits inside what a phone speaker will actually reproduce.
-const BANDS = [
-  { id:'audible', name:'audible',
-    note:'1.3–2.4 kHz. Everyone in the room hears it. Carries furthest, survives noise.',
-    beat:900,  tones:[1300,1650,2000,2350], gain:0.28 },
-  { id:'slight', name:'slightly audible',
-    note:'13.9–15.4 kHz. A thin hiss to most adults, plain as day to anyone under twenty.',
-    beat:13300, tones:[13900,14400,14900,15400], gain:0.46 },
-  { id:'super', name:'super hearing required',
-    note:'17.9–19.1 kHz. Silent to nearly everyone — and that is the problem: about a metre in a quiet room, less in a loud one, and some speakers and microphones cut it off entirely.',
-    beat:17400, tones:[17900,18300,18700,19100], gain:0.7 }
-];
-const bandById = (id) => BANDS.find((b) => b.id === id) || BANDS[0];
+const enc = (s) => new TextEncoder().encode(s);
 
-const STORE = 'beatdrop.profile.v1';
-let profile = null;
-
-function loadProfile(){
-  try{
-    const raw = localStorage.getItem(STORE);
-    if (!raw) return null;
-    const p = JSON.parse(raw);
-    if (!p || typeof p.name !== 'string' || !Array.isArray(p.beat) || p.beat.length !== STEPS) return null;
-    p.beat = p.beat.map((v) => (v ? 1 : 0));
-    p.beat[0] = 1;                       // the frame has to start with a hit
-    p.band = bandById(p.band).id;
-    return p;
-  }catch(e){ return null; }
+function b64(buf){
+  const b = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
-function saveProfile(p){
-  try{ localStorage.setItem(STORE, JSON.stringify(p)); }catch(e){}
+function unb64(s){
+  s = String(s).replace(/-/g,'+').replace(/_/g,'/');
+  while (s.length % 4) s += '=';
+  const r = atob(s), u = new Uint8Array(r.length);
+  for (let i = 0; i < r.length; i++) u[i] = r.charCodeAt(i);
+  return u;
+}
+function hexOf(bytes){
+  let s = '';
+  for (let i = 0; i < bytes.length; i++) s += bytes[i].toString(16).padStart(2,'0');
+  return s;
+}
+async function sha256(text){
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', enc(text)));
 }
 
-// A beat worth hearing: four or five hits, always one on the downbeat,
-// never two bars that sound the same twice in a row.
-function rollBeat(){
-  const hits = 3 + Math.floor(Math.random()*3);      // 3–5 after the downbeat
-  const beat = [1,0,0,0,0,0,0,0];
-  const slots = [1,2,3,4,5,6,7];
-  for (let i = slots.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [slots[i], slots[j]] = [slots[j], slots[i]];
+/* A keypair outlives localStorage clears less well than it should, so
+   it lives in IndexedDB, which is also the only store that can hold a
+   CryptoKey without ever exposing its bytes. */
+function idb(){
+  return new Promise((ok, bad) => {
+    const r = indexedDB.open('beatdrop', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => bad(r.error);
+  });
+}
+async function idbGet(k){
+  const db = await idb();
+  return new Promise((ok, bad) => {
+    const q = db.transaction('kv','readonly').objectStore('kv').get(k);
+    q.onsuccess = () => ok(q.result); q.onerror = () => bad(q.error);
+  });
+}
+async function idbPut(k, v){
+  const db = await idb();
+  return new Promise((ok, bad) => {
+    const q = db.transaction('kv','readwrite').objectStore('kv').put(v, k);
+    q.onsuccess = () => ok(); q.onerror = () => bad(q.error);
+  });
+}
+
+const Identity = {
+  pair:null, pub:null, digest:null, fp:null,
+
+  async ensure(){
+    if (this.pair) return this;
+    let kp = null;
+    try{ kp = await idbGet('identity'); }catch(e){}
+    if (!kp || !kp.privateKey){
+      // extractable:false applies to the private key. Public keys are
+      // always exportable, which is what we want: one half travels,
+      // the other half never can.
+      kp = await crypto.subtle.generateKey({ name:'ECDSA', namedCurve:'P-256' }, false, ['sign','verify']);
+      await idbPut('identity', kp);
+    }
+    this.pair = kp;
+    this.pub = b64(await crypto.subtle.exportKey('raw', kp.publicKey));
+    this.digest = new Uint8Array(await crypto.subtle.digest('SHA-256', unb64(this.pub)));
+    this.fp = hexOf(this.digest).slice(0, 16);
+    return this;
+  },
+
+  async sign(text){
+    return b64(await crypto.subtle.sign({ name:'ECDSA', hash:'SHA-256' }, this.pair.privateKey, enc(text)));
   }
-  for (let i = 0; i < hits; i++) beat[slots[i]] = 1;
+};
+
+async function digestOf(pub){
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', unb64(pub)));
+}
+async function verifyVouch(pub, sig, text){
+  try{
+    const k = await crypto.subtle.importKey('raw', unb64(pub), { name:'ECDSA', namedCurve:'P-256' }, false, ['verify']);
+    return await crypto.subtle.verify({ name:'ECDSA', hash:'SHA-256' }, k, unb64(sig), enc(text));
+  }catch(e){ return false; }
+}
+
+// Both sides build this string from the same four values and each
+// signs it. Sorting by public key means neither has to agree an order
+// with the other first.
+function transcriptOf(pubA, nonceA, pubB, nonceB){
+  const a = { p:pubA, n:nonceA }, b = { p:pubB, n:nonceB };
+  const [x, y] = a.p < b.p ? [a, b] : [b, a];
+  return 'beatdrop/vouch/1|' + x.p + '|' + x.n + '|' + y.p + '|' + y.n;
+}
+
+function prettyFp(fp){ return (fp.match(/.{1,4}/g) || []).join(' '); }
+
+/* ---------------------------------------------------------------- *
+ * 2. The look and the sound of a key
+ * ------------------------------------------------------------------
+ * Both come straight off the hash of the public key, so a card always
+ * looks and sounds the same, and two different keys do not collide in
+ * any way a person would miss.
+ * ---------------------------------------------------------------- */
+
+const FOIL = ['#ff2d87','#19e3ff','#d7ff32','#ffb400','#2bff88','#7a2cff','#1d1230'];
+
+function foilHtml(digest){
+  const ROWS = 3, HALF = 8;
+  let h = '';
+  for (let r = 0; r < ROWS; r++){
+    const line = [];
+    for (let c = 0; c < HALF; c++) line.push(FOIL[digest[(r*HALF + c) % digest.length] % FOIL.length]);
+    line.concat(line.slice().reverse()).forEach((col) => { h += '<i style="background:' + col + '"></i>'; });
+  }
+  return h;
+}
+
+// Eight steps, always a hit on one, between three and six in all, so
+// every card has a rhythm you could clap back.
+function beatFrom(digest){
+  const beat = [1,0,0,0,0,0,0,0];
+  for (let i = 1; i < 8; i++) beat[i] = (digest[0] >> (7-i)) & 1;
+  const count = () => beat.reduce((a, b) => a + b, 0);
+  for (let i = 1; i < 8 && count() < 3; i++) if (!beat[i]) beat[i] = 1;
+  for (let i = 7; i > 0 && count() > 6; i--) if (beat[i]) beat[i] = 0;
   return beat;
 }
 
 /* ---------------------------------------------------------------- *
- * The builder screen
+ * 3. One band. No picker.
+ * ------------------------------------------------------------------
+ * 14-15.6 kHz: a faint hiss to most adults, clear to anyone young, and
+ * within what a phone speaker and microphone will actually reproduce.
+ * It is chosen as much for how badly it travels as for how quietly:
+ * the range is the proof. A chirp that carried across a hall would
+ * prove nothing about having stood next to someone.
  * ---------------------------------------------------------------- */
 
-const draft = { name:'', beat:rollBeat(), band:'audible' };
+const BAND = { beat:13200, tones:[14100,14600,15100,15600], gain:0.5 };
 
-function paintPads(){
-  const pads = $('pads').children, steps = $('steps').children;
-  for (let i = 0; i < STEPS; i++){
-    pads[i].setAttribute('aria-pressed', draft.beat[i] ? 'true' : 'false');
-    steps[i].classList.remove('on');
+const SYM = 0.08;            // one symbol, 80 ms
+const RAMP = 0.004;          // so a step does not click
+const STEPS = 8;             // the lead-in rhythm
+const SYNC_SYMS = 2, DATA_SYMS = 14;
+const FRAME_SYMS = STEPS + SYNC_SYMS + DATA_SYMS;
+const FRAME_SECS = FRAME_SYMS * SYM;                 // 1.92 s
+const CODE_MAX = 16777216;                           // 24 bits
+
+/* ---- the frame ----------------------------------------------------
+ *   LEAD-IN  8 steps of your own rhythm, on the beat tone.
+ *   SYNC     2 symbols of tone 0 and tone 3 together. No data symbol
+ *            can fake a chord, so the falling edge is a sharp clock.
+ *   DATA     14 symbols of 4-FSK = 28 bits: a 24-bit code and a CRC.
+ * ------------------------------------------------------------------ */
+
+function crc4(bits){
+  let r = 0;
+  for (let i = 0; i < bits.length; i++){
+    const fb = ((r >> 3) & 1) ^ (bits[i] & 1);
+    r = (r << 1) & 0xF;
+    if (fb) r ^= 0b0011;
   }
-  const hits = draft.beat.reduce((a, b) => a + b, 0);
-  $('pad-hint').textContent = hits < 2
-    ? 'One hit is not a beat. Add two or three more.'
-    : (hits > 6 ? 'That is nearly every step. A gappier beat is easier to pick out.' : 'Tap the pads. Four or five hits beat eight.');
-  $('keep').disabled = hits < 2 || !draft.name;
+  return r;
 }
 
-function paintBands(){
-  const b = bandById(draft.band);
-  [...$('bands').children].forEach((el) => {
-    el.setAttribute('aria-pressed', el.dataset.band === draft.band ? 'true' : 'false');
-  });
-  $('band-hint').textContent = b.note;
+function packFrame(code){
+  const n = code & 0xFFFFFF;
+  const bits = [];
+  for (let i = 23; i >= 0; i--) bits.push((n >> i) & 1);
+  const c = crc4(bits);
+  for (let i = 3; i >= 0; i--) bits.push((c >> i) & 1);
+  return bits;                                       // 28
 }
 
-function buildBuilder(){
-  const pads = $('pads'), steps = $('steps'), count = $('count');
-  for (let i = 0; i < STEPS; i++){
-    const pad = document.createElement('button');
-    pad.className = 'pad'; pad.type = 'button';
-    pad.setAttribute('aria-label', 'step ' + (i+1));
-    pad.addEventListener('click', () => {
-      draft.beat[i] = draft.beat[i] ? 0 : 1;
-      if (i === 0) draft.beat[0] = 1;            // the downbeat stays
-      paintPads();
-      if (draft.beat[i]) Audio.tick(bandById(draft.band));
-    });
-    pads.appendChild(pad);
-    const s = document.createElement('div'); s.className = 'step'; steps.appendChild(s);
-    const c = document.createElement('div'); c.textContent = i + 1; count.appendChild(c);
-  }
-  BANDS.forEach((b) => {
-    const el = document.createElement('button');
-    el.className = 'band'; el.type = 'button'; el.dataset.band = b.id;
-    el.innerHTML = '<span class="led"></span><span><b></b><em></em></span>';
-    el.querySelector('b').textContent = b.name;
-    el.querySelector('em').textContent = b.beat + '–' + b.tones[3] + ' Hz';
-    el.addEventListener('click', () => { draft.band = b.id; paintBands(); Audio.tick(b); });
-    $('bands').appendChild(el);
-  });
-  $('name-in').addEventListener('input', (e) => {
-    draft.name = e.target.value.trim().replace(/\s+/g, '').toLowerCase();
-    paintPads();
-  });
-  $('roll').addEventListener('click', () => { draft.beat = rollBeat(); paintPads(); playDraft(); });
-  $('hear').addEventListener('click', playDraft);
-  $('keep').addEventListener('click', () => {
-    if (!draft.name || draft.beat.reduce((a,b)=>a+b,0) < 2) return;
-    profile = { name:draft.name, beat:draft.beat.slice(), band:draft.band };
-    saveProfile(profile);
-    showConsole();
-  });
-  paintPads(); paintBands();
+function unpackFrame(bits){
+  if (bits.length !== 28) return null;
+  if (crc4(bits.slice(0, 24)) !== ((bits[24]<<3)|(bits[25]<<2)|(bits[26]<<1)|bits[27])) return null;
+  let n = 0;
+  for (let i = 0; i < 24; i++) n = (n * 2) + bits[i];
+  return { code: n };
 }
-
-let playing = false;
-async function playDraft(){
-  if (playing) return;
-  playing = true;
-  $('hear').disabled = true;
-  const steps = $('steps').children;
-  await Audio.playBeat(draft.beat, bandById(draft.band), (i) => {
-    for (let k = 0; k < STEPS; k++) steps[k].classList.toggle('on', k === i);
-  });
-  for (let k = 0; k < STEPS; k++) steps[k].classList.remove('on');
-  $('hear').disabled = false;
-  playing = false;
-}
-
-/* ---------------------------------------------------------------- *
- * 2. The acoustic layer — playback. (The listener comes next.)
- * ---------------------------------------------------------------- */
-
-const SYM = 0.10;            // one step, one symbol: 100 ms
-const RAMP = 0.004;          // 4 ms either side, so a step does not click
 
 const Audio = {
   ctx:null,
 
-  // iOS will only give you a working context inside a gesture, and only
-  // once. Every path into sound goes through here.
+  // iOS hands out a working context inside a gesture and not otherwise.
   wake(){
     if (!this.ctx){
       const C = window.AudioContext || window.webkitAudioContext;
@@ -600,7 +502,6 @@ const Audio = {
     return this.ctx;
   },
 
-  // One tone, from t for dur, with a short ramp at each end.
   tone(freq, t, dur, gain, into){
     const ctx = into || this.ctx;
     const osc = ctx.createOscillator(), g = ctx.createGain();
@@ -613,133 +514,46 @@ const Audio = {
     osc.start(t); osc.stop(t + dur + 0.02);
   },
 
-  // A single step, for feedback while tapping.
-  tick(band){
-    const ctx = this.wake(); if (!ctx) return;
-    this.tone(band.beat, ctx.currentTime + 0.01, 0.055, band.gain);
+  // Scheduling only, against whichever context it is given, so that
+  // playing for real and rendering offline under test run the same code.
+  scheduleFrame(ctx, t0, code, beat){
+    for (let i = 0; i < STEPS; i++){
+      if (beat[i]) this.tone(BAND.beat, t0 + i*SYM, SYM*0.78, BAND.gain, ctx);
+    }
+    const ts = t0 + STEPS*SYM;
+    this.tone(BAND.tones[0], ts, SYNC_SYMS*SYM, BAND.gain*0.78, ctx);
+    this.tone(BAND.tones[3], ts, SYNC_SYMS*SYM, BAND.gain*0.78, ctx);
+
+    const td = ts + SYNC_SYMS*SYM;
+    const bits = packFrame(code);
+    for (let s = 0; s < DATA_SYMS; s++){
+      const sym = (bits[s*2] << 1) | bits[s*2 + 1];
+      this.tone(BAND.tones[sym], td + s*SYM, SYM, BAND.gain, ctx);
+    }
+    return t0 + FRAME_SECS;
   },
 
-  // The rhythm on its own: what the beat sounds like, no payload.
-  playBeat(beat, band, onStep){
+  playFrame(code, beat){
     const ctx = this.wake();
-    if (!ctx) return Promise.resolve();
-    const t0 = ctx.currentTime + 0.08;
-    for (let i = 0; i < STEPS; i++){
-      if (beat[i]) this.tone(band.beat, t0 + i*SYM, SYM*0.8, band.gain);
-    }
-    return new Promise((done) => {
-      let i = 0;
-      const tick = () => {
-        const k = Math.floor((ctx.currentTime - t0) / SYM);
-        if (k !== i){ i = k; if (onStep && i >= 0 && i < STEPS) onStep(i); }
-        if (ctx.currentTime < t0 + STEPS*SYM) requestAnimationFrame(tick);
-        else done();
-      };
-      requestAnimationFrame(tick);
-    });
+    if (!ctx) return Promise.resolve(0);
+    const t0 = ctx.currentTime + 0.1;
+    const end = this.scheduleFrame(ctx, t0, code, beat);
+    return new Promise((done) => setTimeout(done, (end - ctx.currentTime)*1000 + 40));
   }
 };
 
 /* ---------------------------------------------------------------- *
- * The frame
- * ------------------------------------------------------------------
- * One drop is 26 symbols of 100 ms = 2.6 seconds:
- *
- *   LEAD-IN   8 steps of your beat, on the band's beat tone.
- *             Step one is always a hit, so a frame always opens loud.
- *   SYNC      2 symbols of tone 0 and tone 3 sounded together. No single
- *             data symbol can fake a chord, so this marker is unambiguous,
- *             and its falling edge is a sharp clock to count from.
- *   DATA      16 symbols of 4-FSK over the four data tones = 32 bits:
- *               20 bits  the PairDrop pairing key (000000-999999)
- *                8 bits  the beat, so the listener can check the rhythm
- *                        it heard against the rhythm the sender claims
- *                4 bits  CRC, x^4 + x + 1
- * ---------------------------------------------------------------- */
-
-const SYNC_SYMS = 2, DATA_SYMS = 16, FRAME_SYMS = STEPS + SYNC_SYMS + DATA_SYMS;
-const FRAME_SECS = FRAME_SYMS * SYM;
-
-function crc4(bits){
-  let r = 0;
-  for (let i = 0; i < bits.length; i++){
-    const fb = ((r >> 3) & 1) ^ (bits[i] & 1);
-    r = (r << 1) & 0xF;
-    if (fb) r ^= 0b0011;
-  }
-  return r;
-}
-
-function packFrame(pairKey, beat){
-  const n = parseInt(pairKey, 10) & 0xFFFFF;
-  const bits = [];
-  for (let i = 19; i >= 0; i--) bits.push((n >> i) & 1);
-  for (let i = 0; i < STEPS; i++) bits.push(beat[i] ? 1 : 0);
-  const c = crc4(bits);
-  for (let i = 3; i >= 0; i--) bits.push((c >> i) & 1);
-  return bits;                                   // 32
-}
-
-function unpackFrame(bits){
-  if (bits.length !== 32) return null;
-  if (crc4(bits.slice(0, 28)) !== ((bits[28]<<3)|(bits[29]<<2)|(bits[30]<<1)|bits[31])) return null;
-  let n = 0;
-  for (let i = 0; i < 20; i++) n = (n << 1) | bits[i];
-  if (n > 999999) return null;
-  return {
-    pairKey: String(n).padStart(6, '0'),
-    beat: bits.slice(20, 28)
-  };
-}
-
-/* Playing a whole frame, payload and all. */
-// Scheduling only, against whichever context it is handed. Playing a
-// frame for real and rendering one offline to test the decoder then run
-// through exactly the same code.
-Audio.scheduleFrame = function(ctx, t0, pairKey, beat, band){
-  for (let i = 0; i < STEPS; i++){
-    if (beat[i]) this.tone(band.beat, t0 + i*SYM, SYM*0.78, band.gain, ctx);
-  }
-  const ts = t0 + STEPS*SYM;
-  this.tone(band.tones[0], ts, SYNC_SYMS*SYM, band.gain*0.78, ctx);
-  this.tone(band.tones[3], ts, SYNC_SYMS*SYM, band.gain*0.78, ctx);
-
-  const td = ts + SYNC_SYMS*SYM;
-  const bits = packFrame(pairKey, beat);
-  for (let s = 0; s < DATA_SYMS; s++){
-    const sym = (bits[s*2] << 1) | bits[s*2 + 1];
-    this.tone(band.tones[sym], td + s*SYM, SYM, band.gain, ctx);
-  }
-  return t0 + FRAME_SECS;
-};
-
-Audio.playFrame = function(pairKey, beat, band, onSymbol){
-  const ctx = this.wake();
-  if (!ctx) return Promise.resolve(0);
-  const t0 = ctx.currentTime + 0.12;
-  const end = this.scheduleFrame(ctx, t0, pairKey, beat, band);
-  return new Promise((done) => {
-    let last = -1;
-    const tick = () => {
-      const k = Math.floor((ctx.currentTime - t0) / SYM);
-      if (k !== last){ last = k; if (onSymbol) onSymbol(k, FRAME_SYMS); }
-      if (ctx.currentTime < end) requestAnimationFrame(tick); else done(end);
-    };
-    requestAnimationFrame(tick);
-  });
-};
-
-/* ---------------------------------------------------------------- *
- * Hearing one
+ * 3b. Hearing one
  * ------------------------------------------------------------------
  * A Goertzel filter per tone over a Hann-windowed 1024-sample slice,
- * roughly every 16 ms, which puts about six looks inside every symbol.
- * Each tone is scored against the noise sitting between the tones, so a
- * loud room raises the floor for everything and the ratios survive.
+ * roughly every 11 ms, which puts about seven looks inside every
+ * symbol. Each tone is scored against the noise sitting between the
+ * tones, so a loud room raises the floor for everything and the
+ * ratios survive it.
  *
  * Decoder.push() takes raw samples from anywhere — the microphone
- * live, or a rendered buffer under test — so the same code is what gets
- * exercised either way.
+ * live, or a rendered buffer under test — so the same code is what
+ * gets exercised either way.
  * ---------------------------------------------------------------- */
 
 const N_WIN = 1024;
@@ -774,6 +588,10 @@ function Decoder(band, onResult, onLevel){
   let state = 'hunt', syncRun = 0, dataAt = 0;
 
   this.reset = function(){ frames = []; state = 'hunt'; syncRun = 0; };
+
+  // Listen before you talk: no point chirping over a frame that is
+  // already arriving.
+  this.busy = function(){ return state !== 'hunt'; };
 
   this.push = function(x, sr, now){
     let floor = 0;
@@ -814,8 +632,8 @@ function Decoder(band, onResult, onLevel){
     }
   };
 
-  // Pull 16 symbols out of the middle half of each slot, then the eight
-  // lead-in steps that ran up to the sync chord.
+  // Pull each data symbol out of the middle half of its slot, then the
+  // eight lead-in steps that ran up to the sync chord.
   function read(dataAt){
     const bits = [];
     for (let s = 0; s < DATA_SYMS; s++){
@@ -833,6 +651,10 @@ function Decoder(band, onResult, onLevel){
     const payload = unpackFrame(bits);
     if (!payload) return null;
 
+    // The rhythm is derived from the sender's public key, which we have
+    // not seen yet, so there is nothing here to check it against. It is
+    // read only to show something moving while a card comes in. The CRC
+    // is what says the code is sound.
     const leadEnd = dataAt - SYNC_SYMS*SYM;
     const heard = [];
     for (let i = 0; i < STEPS; i++){
@@ -844,11 +666,7 @@ function Decoder(band, onResult, onLevel){
       }
       heard.push(n && (sum/n) > PRESENT ? 1 : 0);
     }
-    let diff = 0;
-    for (let i = 0; i < STEPS; i++) if (heard[i] !== payload.beat[i]) diff++;
-
     payload.heard = heard;
-    payload.rhythmOk = diff <= 1;        // one step of slop across a room
     return payload;
   }
 }
@@ -939,69 +757,26 @@ const Listener = {
 
   get running(){ return !!this.dec; }
 };
-
 /* ---------------------------------------------------------------- *
- * 3. The transfer: a PairDrop client
+ * 4. Finding the other phone: a PairDrop client
  * ------------------------------------------------------------------
  * None of PairDrop's code is copied in here. This speaks its wire
  * protocol — the signalling messages, the room model, the WebRTC
- * handshake and the chunked data channel — to a real PairDrop
- * signalling server, checked against upstream v1.11.3.
+ * handshake and the data channel — to a real PairDrop signalling
+ * server, checked against upstream v1.11.3.
  *
- * The only thing beatdrop changes is how the pairing key gets from one
- * device to the other. PairDrop shows you six digits to type. beatdrop
- * plays them.
+ * beatdrop does not use PairDrop's six-digit pairing at all. It uses
+ * the room model directly: a room secret is just an opaque string the
+ * server groups people by, so a room named by the hash of a 24-bit
+ * code is a room only someone who HEARD that code can find. The
+ * server never sees the code, only the hash.
+ *
+ * What crosses this server: which hashed rooms you are in, and the
+ * WebRTC offers. Not your card, not your details, not the chirp.
  * ---------------------------------------------------------------- */
 
 const DEFAULT_SIGNAL = 'pairdrop.net';
 const SIG_STORE = 'beatdrop.signal.v1';
-const CONTACTS_STORE = 'beatdrop.contacts.v1';
-
-/* ---- contacts ------------------------------------------------------
- * A contact is a name and the 256-character room secret the server
- * minted when the two of you paired. PairDrop already keeps its paired
- * devices this way: send the secrets on connect and the server puts you
- * back in those rooms. So a saved contact is not a convenience built on
- * top — it is the pairing itself, kept.
- *
- * Both ends save it, because both ends are handed the same secret by
- * pair-device-joined and both ends learn the other's name over the
- * channel.
- * ------------------------------------------------------------------ */
-
-function loadContacts(){
-  try{
-    const list = JSON.parse(localStorage.getItem(CONTACTS_STORE));
-    return Array.isArray(list) ? list.filter((c) => c && c.name && c.secret) : [];
-  }catch(e){ return []; }
-}
-function storeContacts(list){
-  try{ localStorage.setItem(CONTACTS_STORE, JSON.stringify(list.slice(0, 24))); }catch(e){}
-}
-function rememberContact(name, secret){
-  if (!name || !secret) return false;
-  const list = loadContacts();
-  const known = list.some((c) => c.secret === secret && c.name === name);
-  const rest = list.filter((c) => c.secret !== secret && c.name !== name);
-  rest.unshift({ name, secret, at: Date.now() });
-  storeContacts(rest);
-  return !known;                                  // true only the first time
-}
-function forgetContact(secret){
-  storeContacts(loadContacts().filter((c) => c.secret !== secret));
-}
-
-/* Standby: a line held open to the signalling server so saved contacts
-   can see that you are there. It carries no files — those go straight
-   between the two devices — but it does announce you to anyone holding
-   one of your room secrets, which is only ever someone you paired with.
-   One tap turns it off. */
-const STANDBY_STORE = 'beatdrop.standby.v1';
-function standbyOn(){
-  try{ const v = localStorage.getItem(STANDBY_STORE); return v === null ? true : v === '1'; }
-  catch(e){ return true; }
-}
-function setStandby(v){ try{ localStorage.setItem(STANDBY_STORE, v ? '1' : '0'); }catch(e){} }
 
 function signalHost(){
   try{ return localStorage.getItem(SIG_STORE) || DEFAULT_SIGNAL; }catch(e){ return DEFAULT_SIGNAL; }
@@ -1013,11 +788,8 @@ function signalUrl(){
 }
 
 const Net = {
-  ws:null, peerId:null, peers:{}, roomSecret:null, pairKey:null,
-  // roomId -> Set of peer ids. A saved contact's room id IS its room
-  // secret, so this says who is reachable before any data channel is
-  // opened, straight off the signalling messages.
-  rooms:{},
+  ws:null, peerId:null, peers:{},
+  rooms:{},                       // roomId -> Set of peer ids
   rtcConfig:{ sdpSemantics:'unified-plan', iceServers:[{ urls:'stun:stun.l.google.com:19302' }] },
   on:{},
 
@@ -1033,9 +805,9 @@ const Net = {
       const fail = () => { this._opening = null; bad(new Error('no-signal')); };
       ws.onopen = () => {
         this.ws = ws; this._opening = null;
-        // Every saved contact's secret, so anyone already on the air is
-        // found without a beat being played at all.
-        const secrets = loadContacts().map((c) => c.secret);
+        // The rooms we are listening in: our own code's room, plus the
+        // room of every code we have heard.
+        const secrets = Exchange.rooms();
         if (secrets.length) this.send({ type:'room-secrets', roomSecrets:secrets });
         this.fire('open');
         ok();
@@ -1055,12 +827,14 @@ const Net = {
   send(msg){ if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(msg)); },
 
   close(){
-    this.pairKey = null; this.rooms = {};
+    this.rooms = {};
     if (this.ws){ this.send({ type:'disconnect' }); this.ws.close(); this.ws = null; }
     Object.keys(this.peers).forEach((id) => this.drop(id));
   },
 
-  // Is anyone else sitting in this contact's room?
+  // Ask the server to put us in another room, mid-session.
+  join(secret){ this.send({ type:'room-secrets', roomSecrets:[secret] }); },
+
   here(secret){ return !!(this.rooms[secret] && this.rooms[secret].size); },
 
   drop(id){
@@ -1079,18 +853,6 @@ const Net = {
         if (m.wsConfig && m.wsConfig.rtcConfig) this.rtcConfig = m.wsConfig.rtcConfig;
         break;
       case 'display-name':           this.peerId = m.peerId; break;
-
-      case 'pair-device-initiated':
-        this.roomSecret = m.roomSecret; this.pairKey = m.pairKey;
-        this.fire('pair-key', m.pairKey);
-        break;
-      case 'pair-device-joined':
-        this.roomSecret = m.roomSecret; this.pairKey = null;
-        this.fire('paired', m.peerId);
-        break;
-      case 'pair-device-join-key-invalid': this.fire('key-bad'); break;
-      case 'join-key-rate-limit':          this.fire('key-throttled'); break;
-      case 'pair-device-canceled':         this.pairKey = null; break;
 
       case 'peers':
         this.rooms[m.roomId] = new Set((m.peers || []).map((p) => p.id));
@@ -1127,7 +889,6 @@ const Net = {
     return p;
   }
 };
-
 /* ---- one remote device ------------------------------------------ */
 
 const CHUNK = 64000;       // upstream FileChunker._chunkSize
@@ -1192,7 +953,7 @@ function Peer(info, caller, roomType, roomId){
     ch.onmessage = (ev) => self._onData(ev.data);
     ch.onclose = () => Net.drop(self.id);
     self.channel = ch;
-    if (profile && profile.name) self.json({ type:'display-name-changed', displayName:profile.name });
+    if (myCard && myCard.name) self.json({ type:'display-name-changed', displayName:myCard.name });
     Net.fire('peer-ready', self);
   }
 
@@ -1291,6 +1052,8 @@ Peer.prototype._onData = function(data){
     case 'message-transfer-complete':  break;
     case 'text':                       this._onText(m); break;
     case 'display-name-changed':       if (m.displayName){ this.name = m.displayName; Net.fire('peer-named', this); } break;
+    case 'card':                       Net.fire('card-in', { peer:this, msg:m }); break;
+    case 'vouch':                      Net.fire('vouch-in', { peer:this, msg:m }); break;
   }
 };
 
@@ -1399,356 +1162,238 @@ Peer.prototype._onText = function(m){
 };
 
 /* ---------------------------------------------------------------- *
- * Screens
+ * 5. What you keep
  * ---------------------------------------------------------------- */
 
-function show(id){
-  ['scr-intro','scr-build','scr-console'].forEach((s) => {
-    const el = $(s); if (el) el.classList.toggle('hidden', s !== id);
-  });
-  window.scrollTo(0, 0);
+const CARD_STORE = 'beatdrop.card.v1';
+const HELD_STORE = 'beatdrop.held.v1';
+
+let myCard = null;            // {name, line, fields:[{k,v}], key}
+let myBeat = [1,0,0,0,0,0,0,0];
+let myDigest = null;
+
+function loadCard(){
+  try{
+    const c = JSON.parse(localStorage.getItem(CARD_STORE));
+    if (!c || typeof c.name !== 'string' || !c.name) return null;
+    c.fields = Array.isArray(c.fields) ? c.fields.filter((f) => f && f.k && f.v) : [];
+    return c;
+  }catch(e){ return null; }
+}
+function saveCard(c){ try{ localStorage.setItem(CARD_STORE, JSON.stringify(c)); }catch(e){} }
+
+function loadHeld(){
+  try{
+    const l = JSON.parse(localStorage.getItem(HELD_STORE));
+    return Array.isArray(l) ? l.filter((h) => h && h.card && h.card.key) : [];
+  }catch(e){ return []; }
+}
+function storeHeld(l){ try{ localStorage.setItem(HELD_STORE, JSON.stringify(l.slice(0, 200))); }catch(e){} }
+
+function hold(card, sig, transcript){
+  const list = loadHeld().filter((h) => h.card.key !== card.key);
+  const fresh = !loadHeld().some((h) => h.card.key === card.key);
+  list.unshift({ card, sig, transcript, at: Date.now() });
+  storeHeld(list);
+  return fresh;
+}
+
+// Two people who hold each other's card can both work out the same
+// room name, with nothing more exchanged. That is how you reach
+// someone again afterwards — and nobody else can compute it.
+async function pairRoom(pubA, pubB){
+  const [x, y] = pubA < pubB ? [pubA, pubB] : [pubB, pubA];
+  return hexOf(await sha256('beatdrop/pair/1|' + x + '|' + y));
+}
+// A room named by a code that was heard out loud.
+async function roomFor(code){
+  return hexOf(await sha256('beatdrop/room/1|' + code));
 }
 
 /* ---------------------------------------------------------------- *
- * The console
+ * 6. The exchange
+ * ------------------------------------------------------------------
+ * Both phones do exactly the same thing: chirp a random 24-bit code,
+ * and listen. Each sits in the room named by the hash of its own code
+ * and joins the room of any code it hears, so only ONE of the two has
+ * to hear the other for them to meet. That halves the work in a noisy
+ * room and means neither device has to be "the sender".
  * ---------------------------------------------------------------- */
 
-let mode = 'idle';          // idle | dropping | listening | open
-let partner = null;
-let staged = null;          // {files} or {text}, picked before a line exists
-let dropRuns = 0;
-const MAX_RUNS = 12;        // ~32 seconds of trying, then give up quietly
+const Exchange = {
+  on:false, code:null, myRoom:null, _rooms:[], locked:false, tx:null, giveUp:null,
 
-function lcd(text, cls){
-  const el = $('lcd');
-  el.className = 'lcd' + (cls ? ' ' + cls : '');
-  el.textContent = text;
-}
+  rooms(){ return this._rooms.slice(); },
 
-function paintMe(){
-  $('me-name').textContent = '@' + profile.name;
-  $('me-band').textContent = bandById(profile.band).name;
-  const box = $('me-beat'); box.innerHTML = '';
-  for (let i = 0; i < STEPS; i++){
-    const led = document.createElement('i');
-    if (profile.beat[i]) led.className = 'on';
-    box.appendChild(led);
-  }
-}
+  async start(){
+    if (this.on) return;
+    await Identity.ensure();
+    this.on = true; this.locked = false;
+    this.code = crypto.getRandomValues(new Uint32Array(1))[0] % CODE_MAX;
+    this.myRoom = await roomFor(this.code);
+    this._rooms = [this.myRoom];
 
-function markStep(i){
-  const leds = $('me-beat').children;
-  for (let k = 0; k < STEPS; k++){
-    leds[k].className = (profile.beat[k] ? 'on' : '') + (k === i ? ' live' : '');
-  }
-}
+    lcd('listening… both of you tap it');
+    try{ await Net.connect(); }
+    catch(e){ lcd('no answer from ' + signalHost(), 'hot'); return this.stop(); }
 
-function paintHeard(heard){
-  const box = $('me-beat');
-  for (let k = 0; k < STEPS; k++) box.children[k].className = heard[k] ? 'live' : '';
-}
-
-function setTransport(){
-  const idle = mode === 'idle';
-  $('transport').classList.toggle('hidden', !idle);
-  $('cancel').classList.toggle('hidden', idle || mode === 'open');
-  $('meter').classList.toggle('hidden', mode !== 'listening');
-  $('line').classList.toggle('hidden', mode !== 'open');
-  $('stage-label').textContent = mode === 'open' ? 'send' : 'what to send';
-  $('drop').textContent = staged && mode !== 'open' ? 'drop the beat to send' : 'drop the beat';
-  paintContacts();
-}
-
-/* ---- what is queued to go ---------------------------------------- */
-
-async function stageShare(what){
-  staged = what;
-  const el = $('staged'), thumb = $('staged-thumb');
-  thumb.classList.add('hidden'); thumb.removeAttribute('src');
-  if (!what){ el.classList.add('hidden'); setTransport(); return; }
-
-  if (what.files){
-    const list = [...what.files];
-    const imagesOnly = list.every((f) => /^image\//.test(f.type));
-    const total = list.reduce((a, f) => a + f.size, 0);
-    $('staged-what').textContent = describeShare(list, imagesOnly) + ' \u00b7 ' + bytes(total);
-    const pic = list.find((f) => /^image\//.test(f.type));
-    if (pic){
-      const url = await thumbnail(pic);
-      if (url && staged === what){ thumb.src = url; thumb.classList.remove('hidden'); }
+    try{
+      await Listener.start(BAND, (r) => this.onHeard(r), (rms) => meter(rms));
+    }catch(e){
+      lcd('no microphone, so nothing can be heard', 'hot');
+      return this.stop();
     }
-  } else {
-    $('staged-what').textContent = 'text \u00b7 ' + what.text.length + ' characters';
-  }
-  el.classList.remove('hidden');
-  setTransport();
-}
+    this.chirp();
+    this.giveUp = setTimeout(() => {
+      if (this.on){ lcd('nobody answered. closer, and try again.', 'amber'); this.stop(); }
+    }, 60000);
+  },
 
-// Paired already: go now. Not yet: hold it, and the drop sends it.
-function offerOrStage(what){
-  if (partner){
-    if (what.files) partner.sendFiles(what.files); else partner.sendText(what.text);
-    if (what.text) lcd('text sent to ' + partner.name, 'amber');
-    return;
-  }
-  stageShare(what);
-  lcd('ready \u2014 drop the beat, or listen for theirs');
-}
-
-function flushStaged(peer){
-  if (!staged) return;
-  const what = staged;
-  stageShare(null);
-  if (what.files) peer.sendFiles(what.files); else peer.sendText(what.text);
-}
-
-/* ---- the offer ---------------------------------------------------- */
-
-function showOffer(peer, offer){
-  const thumb = $('offer-thumb');
-  if (offer.thumb){ thumb.src = offer.thumb; thumb.classList.remove('hidden'); }
-  else { thumb.classList.add('hidden'); thumb.removeAttribute('src'); }
-  $('offer-line').textContent = peer.name + ' wants to send you ' + describeShare(offer.header, offer.imagesOnly);
-  $('offer-what').textContent = (offer.header.length === 1 ? offer.header[0].name : offer.header.length + ' items')
-    + ' \u00b7 ' + bytes(offer.totalSize);
-  $('offer').classList.remove('hidden');
-  notify(peer.name + ' wants to send you ' + describeShare(offer.header, offer.imagesOnly));
-}
-function hideOffer(){ $('offer').classList.add('hidden'); }
-
-/* ---- contacts ----------------------------------------------------- */
-
-async function goStandby(){
-  if (!standbyOn() || !loadContacts().length) return;
-  paintContacts();
-  try{ await Net.connect(); }catch(e){}
-  paintContacts();
-}
-
-// Someone in a contact's room, with a channel open, is someone you can
-// hand a file to right now.
-function callContact(secret){
-  const peer = Object.values(Net.peers)
-    .find((p) => p.roomId === secret && p.channel && p.channel.readyState === 'open');
-  if (!peer){ lcd('they are there \u2014 still connecting', 'amber'); return; }
-  partner = peer;
-  if (mode !== 'open') openLine(peer.id);
-  $('line-label').textContent = peer.name + ' on the line';
-  lcd(peer.name + ' is on the line', 'amber');
-  flushStaged(peer);
-}
-
-function paintContacts(){
-  const list = loadContacts();
-  const wrap = $('contacts-wrap'), box = $('contacts');
-  wrap.classList.toggle('hidden', !list.length);
-  if (!list.length) return;
-
-  const on = standbyOn();
-  const live = Net.ws && Net.ws.readyState === 1;
-  const here = list.filter((c) => Net.here(c.secret)).length;
-  $('standby-toggle').textContent = on ? 'standby on' : 'standby off';
-  $('standby-note').textContent = !on ? 'not announcing you'
-    : (live ? (here ? here + (here === 1 ? ' here now' : ' here now') : 'nobody here yet') : 'connecting\u2026');
-  $('contacts-hint').textContent = on
-    ? 'Standby holds a line to the signal so saved contacts can see you. No files go through it.'
-    : 'Turn standby on to see who is around, and to be seen.';
-
-  box.innerHTML = '';
-  list.forEach((c) => {
-    const present = Net.here(c.secret);
-    const el = document.createElement('div');
-    el.className = 'contact' + (present ? ' on' : '');
-
-    const dot = document.createElement('span'); dot.className = 'dot';
-    const b = document.createElement('b'); b.textContent = '@' + c.name;
-    el.append(dot, b);
-
-    if (present){
-      const open = document.createElement('button');
-      open.className = 'tiny'; open.textContent = staged ? 'send' : 'open';
-      open.addEventListener('click', () => callContact(c.secret));
-      el.appendChild(open);
-    } else {
-      const away = document.createElement('em');
-      away.style.cssText = 'font-style:normal;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;color:var(--ink-3)';
-      away.textContent = on ? 'away' : '\u2014';
-      el.appendChild(away);
+  async chirp(){
+    if (!this.on) return;
+    // Listen before you talk: no sense chirping over a frame already
+    // on its way in.
+    if (!this.locked && Listener.dec && Listener.dec.busy()){
+      this.tx = setTimeout(() => this.chirp(), 220);
+      return;
     }
+    await Audio.playFrame(this.code, myBeat);
+    if (!this.on) return;
+    // Once we have heard them we only need them to hear us, so stop
+    // leaving gaps and fill the air until the connection comes up.
+    const gap = this.locked ? 120 : 700 + Math.random()*1500;
+    this.tx = setTimeout(() => this.chirp(), gap);
+  },
 
-    const f = document.createElement('button');
-    f.className = 'tiny'; f.textContent = 'forget';
-    f.addEventListener('click', () => { forgetContact(c.secret); paintContacts(); });
-    el.appendChild(f);
-    box.appendChild(el);
-  });
-}
+  async onHeard(r){
+    if (!this.on || r.code === this.code) return;        // that one was us
+    const room = await roomFor(r.code);
+    if (this._rooms.indexOf(room) >= 0) return;
+    this._rooms.push(room);
+    this.locked = true;
+    lcd('heard someone — saying hello', 'amber');
+    Net.join(room);
+  },
 
-function stopEverything(){
-  Listener.stop();
-  dropRuns = 0;
-  if (Net.pairKey) Net.send({ type:'pair-device-cancel' });
-}
-
-/* ---- playing ----------------------------------------------------- */
-
-async function dropTheBeat(){
-  Audio.wake();
-  mode = 'dropping'; setTransport();
-  lcd('finding a line…', 'amber');
-  try{ await Net.connect(); }
-  catch(e){ mode = 'idle'; setTransport(); lcd('no answer from ' + signalHost(), 'hot'); return; }
-  lcd('asking for a key…', 'amber');
-  Net.send({ type:'pair-device-initiate' });
-}
-
-async function runDrops(pairKey){
-  const band = bandById(profile.band);
-  while (mode === 'dropping' && dropRuns < MAX_RUNS){
-    dropRuns++;
-    lcd('dropping — ' + dropRuns + ' of ' + MAX_RUNS + ', hold the phones close');
-    await Audio.playFrame(pairKey, profile.beat, band, (k) => markStep(k < STEPS ? k : -1));
-    markStep(-1);
-    if (mode !== 'dropping') return;
-    await new Promise((r) => setTimeout(r, 420));
+  stop(){
+    this.on = false; this.locked = false;
+    clearTimeout(this.tx); clearTimeout(this.giveUp);
+    Listener.stop();
+    meter(0);
+    paintGo();
   }
-  if (mode === 'dropping'){
-    mode = 'idle'; setTransport(); stopEverything();
-    lcd('nobody heard it. closer, or drop a band.', 'amber');
-  }
+};
+
+function meter(rms){
+  const bar = $('w-meter').firstElementChild;
+  bar.style.width = Math.max(0, Math.min(100, rms*420)) + '%';
 }
 
-/* ---- listening --------------------------------------------------- */
+/* ---------------------------------------------------------------- *
+ * 7. The swap itself
+ * ------------------------------------------------------------------
+ * Both sides send their card with a fresh nonce, then each signs one
+ * transcript built from both keys and both nonces and sends the
+ * signature. A signature over the other side's nonce cannot be made
+ * in advance or replayed from an earlier meeting, so holding it is
+ * evidence that their device was awake and present just now.
+ * ---------------------------------------------------------------- */
 
-async function startListening(){
-  Audio.wake();
-  mode = 'listening'; setTransport();
-  lcd('finding a line…', 'amber');
-  try{ await Net.connect(); }
-  catch(e){ mode = 'idle'; setTransport(); lcd('no answer from ' + signalHost(), 'hot'); return; }
-
-  lcd('listening on ' + bandById(profile.band).name + '…');
-  try{
-    await Listener.start(bandById(profile.band), onHeard, onLevel);
-  }catch(e){
-    mode = 'idle'; setTransport();
-    lcd(e && e.name === 'NotAllowedError' ? 'no microphone, no listening' : 'this browser will not listen', 'hot');
-  }
+function openWith(peer){
+  if (peer.nonce) return;
+  peer.nonce = b64(crypto.getRandomValues(new Uint8Array(16)));
+  peer.json({ type:'card', card: myCard, nonce: peer.nonce });
 }
 
-function onLevel(rms, peak){
-  const segs = $('meter').children;
-  const lit = Math.max(0, Math.min(segs.length, Math.round((Math.log10(rms + 1e-6) + 3.4) * 7)));
-  for (let i = 0; i < segs.length; i++){
-    segs[i].className = i < lit ? 'on' + (i > 13 ? ' hi' : (i > 9 ? ' mid' : '')) : '';
-  }
-}
+Net.on['peer-ready'] = (peer) => { openWith(peer); };
 
-function onHeard(res){
-  if (mode !== 'listening') return;
-  paintHeard(res.heard);
-  if (!res.rhythmOk){ lcd('heard a drop, but the rhythm did not match', 'amber'); return; }
-  lcd('pattern confirmed — joining', 'amber');
-  Net.send({ type:'pair-device-join', pairKey:res.pairKey });
-}
+Net.on['card-in'] = async ({ peer, msg }) => {
+  const card = msg && msg.card;
+  if (!card || typeof card.name !== 'string' || !card.key || !msg.nonce) return;
+  if (card.key === Identity.pub) return;                 // our own card back
+  openWith(peer);
+  peer.theirCard = card;
+  // Set synchronously: the signature below is awaited, and their vouch
+  // may land while we are still in it.
+  peer.transcript = transcriptOf(Identity.pub, peer.nonce, card.key, msg.nonce);
+  peer.json({ type:'vouch', sig: await Identity.sign(peer.transcript) });
+  settle(peer);
+};
 
-/* ---- the open line ----------------------------------------------- */
+Net.on['vouch-in'] = ({ peer, msg }) => {
+  if (msg && msg.sig) peer.theirSig = msg.sig;
+  settle(peer);
+};
 
-function openLine(peerId){
-  stopEverything();
-  mode = 'open'; setTransport();
-  paintMe();
-  paintAlerts();
-  lcd('line open', 'amber');
-  $('line-label').textContent = 'line open';
-}
+async function settle(peer){
+  if (peer.settled || peer.settling) return;
+  if (!peer.theirCard || !peer.theirSig || !peer.transcript) return;
+  peer.settling = true;
+  const ok = await verifyVouch(peer.theirCard.key, peer.theirSig, peer.transcript);
+  peer.settling = false;
+  if (!ok){ lcd('that card did not check out', 'hot'); return; }
+  peer.settled = true;
 
-function hangUp(){
-  stopEverything();
-  setStandby(false);                 // hanging up stops announcing you too
+  const fresh = hold(peer.theirCard, peer.theirSig, peer.transcript);
+  Exchange.stop();
   Net.close();
-  // The contact stays. Hanging up ends the call, not the acquaintance.
-  partner = null; mode = 'idle'; setTransport(); paintMe(); paintContacts();
-  lcd('off the air');
-  $('inbox').innerHTML = ''; $('inbox-lbl').classList.add('hidden');
-  $('prog-rack').classList.add('hidden');
+  lcd(peer.theirCard.name + ' — card held' + (fresh ? '' : ' (updated)'));
+  Alerts.fire('beatdrop', peer.theirCard.name + ' handed you their card');
+  paintHeld();
 }
 
-function showProgress(what, name){
-  $('prog-rack').classList.remove('hidden');
-  $('prog-what').textContent = what;
-  $('prog-name').textContent = name;
-  setProgress(0);
-}
-function setProgress(p){
-  const pct = Math.max(0, Math.min(100, Math.round(p*100)));
-  $('prog-bar').style.right = (100 - pct) + '%';
-  $('prog-pct').textContent = String(pct).padStart(3, '0');
+/* ---------------------------------------------------------------- *
+ * 8. Reaching someone again
+ * ---------------------------------------------------------------- */
+
+let sendTo = null;            // {entry, files} while a send is in flight
+
+async function sendToHeld(entry, files){
+  sendTo = { entry, files };
+  const room = await pairRoom(Identity.pub, entry.card.key);
+  Exchange._rooms = [room];
+  lcd('looking for ' + entry.card.name + '…', 'amber');
+  try{ await Net.connect(); Net.join(room); }
+  catch(e){ lcd('no answer from ' + signalHost(), 'hot'); sendTo = null; }
 }
 
-function bytes(n){
-  if (n < 1024) return n + ' B';
-  if (n < 1048576) return (n/1024).toFixed(0) + ' KB';
-  if (n < 1073741824) return (n/1048576).toFixed(1) + ' MB';
-  return (n/1073741824).toFixed(2) + ' GB';
-}
+Net.on['peer-named'] = (peer) => {
+  if (sendTo && peer.channel && peer.channel.readyState === 'open'){
+    const f = sendTo.files; sendTo = null;
+    lcd('sending to ' + peer.name + '…', 'amber');
+    peer.sendFiles(f);
+  }
+};
 
-// Something arriving while you were only on standby still has to be
-// visible: the inbox lives on the line, so show the line it came in on.
-function ensureLine(peer){
-  if (!partner) partner = peer;
-  if (mode !== 'open') openLine(peer.id);
-  $('line-label').textContent = peer.name + ' on the line';
-}
+// You only ever share a room with someone whose card you hold, because
+// the room name is computed from both keys. So there is nobody else it
+// could be, and nothing to ask about.
+Net.on['offer'] = ({ peer }) => peer.acceptOffer();
+Net.on['incoming'] = ({ peer, name }) => lcd(peer.name + ' is sending ' + name, 'amber');
+Net.on['progress'] = ({ out, progress }) => meter(Math.min(1, progress) * 0.24);
+Net.on['files-out'] = ({ peer }) => { lcd('sent to ' + peer.name); meter(0); };
+Net.on['file-in'] = ({ peer, file }) => {
+  const url = URL.createObjectURL(file);
+  const a = document.createElement('a');
+  a.href = url; a.download = file.name || 'file'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  lcd(peer.name + ' sent ' + (file.name || 'a file') + ' · ' + bytes(file.size));
+  Alerts.fire('beatdrop', peer.name + ' sent you ' + (file.name || 'a file'));
+  meter(0);
+};
+Net.on['closed'] = () => { if (!Exchange.on) meter(0); };
 
-function addItem(build){
-  $('inbox-lbl').classList.remove('hidden');
-  const el = document.createElement('div');
-  el.className = 'item';
-  build(el);
-  $('inbox').prepend(el);
-}
-
-function fileLanded(peer, file){
-  ensureLine(peer);
-  addItem((el) => {
-    const url = URL.createObjectURL(file);
-    if (/^image\//.test(file.type)){
-      const img = document.createElement('img'); img.src = url; img.alt = ''; el.appendChild(img);
-    }
-    const meta = document.createElement('div'); meta.className = 'meta';
-    const b = document.createElement('b'); b.textContent = file.name;
-    const em = document.createElement('em'); em.textContent = peer.name + ' · ' + bytes(file.size);
-    meta.append(b, em); el.appendChild(meta);
-    const a = document.createElement('a'); a.className = 'get'; a.href = url;
-    a.download = file.name; a.textContent = 'save'; el.appendChild(a);
-  });
-  notify(peer.name + ' sent you ' + file.name);
-}
-
-function textLanded(peer, text){
-  ensureLine(peer);
-  addItem((el) => {
-    const pre = document.createElement('pre'); pre.textContent = text; el.appendChild(pre);
-    const btn = document.createElement('button'); btn.className = 'tiny'; btn.textContent = 'copy';
-    btn.addEventListener('click', () => {
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { btn.textContent = 'copied'; });
-    });
-    el.appendChild(btn);
-  });
-  notify(peer.name + ' sent you some text');
-}
-
-/* ---- alerts -------------------------------------------------------
- * Safari only grants notifications to a web app that has been added to
- * the home screen, so on an iPhone in the browser there is nothing to
- * ask for and asking would just fail. Say what is needed instead, and
- * let the readout carry the news in the meantime.
- * ------------------------------------------------------------------ */
+/* ---------------------------------------------------------------- *
+ * 9. Alerts
+ * ------------------------------------------------------------------
+ * On iOS these arrive only for a web app that has been added to the
+ * home screen, and only after the permission has been asked for from
+ * a tap. In a tab they do not arrive at all, so the button says so
+ * rather than failing quietly.
+ * ---------------------------------------------------------------- */
 
 const Alerts = {
   reg:null,
-
   get supported(){ return 'Notification' in window && 'serviceWorker' in navigator; },
   get installed(){
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
@@ -1760,8 +1405,7 @@ const Alerts = {
 
   async ask(){
     if (!this.supported) return 'unavailable';
-    try{ return await Notification.requestPermission(); }
-    catch(e){ return 'denied'; }
+    try{ return await Notification.requestPermission(); }catch(e){ return 'denied'; }
   },
 
   async fire(title, body){
@@ -1776,220 +1420,284 @@ const Alerts = {
   }
 };
 
+function bytes(n){
+  if (n < 1024) return n + ' B';
+  if (n < 1048576) return (n/1024).toFixed(0) + ' KB';
+  if (n < 1073741824) return (n/1048576).toFixed(1) + ' MB';
+  return (n/1073741824).toFixed(2) + ' GB';
+}
+
+/* ---------------------------------------------------------------- *
+ * 10. Screens
+ * ---------------------------------------------------------------- */
+
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+function show(id){
+  ['scr-make','scr-wallet','scr-detail'].forEach((s) => $(s).classList.toggle('hidden', s !== id));
+  window.scrollTo(0, 0);
+}
+
+function lcd(text, cls){
+  const el = $('lcd');
+  el.textContent = text;
+  el.className = 'lcd' + (cls ? ' ' + cls : '');
+}
+
+const digestCache = {};
+async function digestFor(pub){
+  if (!digestCache[pub]) digestCache[pub] = await digestOf(pub);
+  return digestCache[pub];
+}
+
+function cardHtml(card, digest, mini){
+  return '<div class="card' + (mini ? ' mini' : '') + '">'
+       +   '<div class="foil">' + foilHtml(digest) + '</div>'
+       +   '<div class="meat">'
+       +     '<p class="nm">' + esc(card.name) + '</p>'
+       +     (card.line ? '<p class="ln">' + esc(card.line) + '</p>' : '')
+       +     '<p class="fp">' + prettyFp(hexOf(digest).slice(0,16)) + '</p>'
+       +   '</div>'
+       + '</div>';
+}
+
+function paintMyCard(){
+  if (!myCard || !myDigest) return;
+  $('my-card').innerHTML = cardHtml(myCard, myDigest, false);
+}
+
+function paintGo(){
+  const b = $('w-go');
+  b.textContent = Exchange.on ? 'stop' : 'exchange';
+  b.classList.toggle('ice', Exchange.on);
+  $('w-hint').textContent = Exchange.on
+    ? 'Hold the phones close. It is quiet on purpose — most adults will not hear it.'
+    : 'Both of you tap it, phones close together.';
+}
+
+const when = (t) => {
+  const d = new Date(t);
+  const days = Math.floor((Date.now() - t) / 86400000);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  if (days < 30) return days + ' days ago';
+  return d.toLocaleDateString(undefined, { day:'numeric', month:'short', year:'numeric' });
+};
+
+async function paintHeld(){
+  const list = loadHeld();
+  $('held-wrap').classList.toggle('hidden', !list.length);
+  $('held-count').textContent = list.length === 1 ? '1 card you hold' : list.length + ' cards you hold';
+  const box = $('held');
+  box.innerHTML = '';
+  for (const h of list){
+    const d = await digestFor(h.card.key);
+    const el = document.createElement('div');
+    el.innerHTML = cardHtml(h.card, d, true);
+    const card = el.firstElementChild;
+    card.classList.add('held');
+    const met = document.createElement('p');
+    met.className = 'fp';
+    met.textContent = 'met ' + when(h.at);
+    card.querySelector('.meat').appendChild(met);
+    card.addEventListener('click', () => openDetail(h));
+    box.appendChild(card);
+  }
+}
+
+/* ---- making or editing your own card ---- */
+
+function fieldRowEl(k, v){
+  const row = document.createElement('div');
+  row.className = 'fieldrow';
+  row.innerHTML = '<input class="t k" maxlength="18" placeholder="email" value="' + esc(k) + '">'
+                + '<input class="t v" maxlength="90" placeholder="you@example.com" value="' + esc(v) + '">'
+                + '<button class="tiny rm" title="remove">&times;</button>';
+  row.querySelector('.rm').addEventListener('click', () => row.remove());
+  return row;
+}
+
+function showMake(){
+  const c = myCard || { name:'', line:'', fields:[] };
+  $('f-name').value = c.name || '';
+  $('f-line').value = c.line || '';
+  const box = $('f-fields');
+  box.innerHTML = '';
+  const rows = (c.fields && c.fields.length) ? c.fields : [{ k:'email', v:'' }];
+  rows.forEach((f) => box.appendChild(fieldRowEl(f.k, f.v)));
+  $('f-err').textContent = '';
+  $('f-save').textContent = myCard ? 'save my card' : 'make my card';
+  show('scr-make');
+}
+
+function showWallet(){
+  paintMyCard(); paintGo(); paintHeld(); paintAlerts();
+  show('scr-wallet');
+}
+
+/* ---- one card you hold ---- */
+
+let viewing = null;
+
+async function openDetail(h){
+  viewing = h;
+  const d = await digestFor(h.card.key);
+  $('d-card').innerHTML = cardHtml(h.card, d, false);
+  const dl = $('d-fields');
+  dl.innerHTML = '';
+  const fields = h.card.fields || [];
+  if (!fields.length){
+    dl.innerHTML = '<dt>&mdash;</dt><dd>They put nothing behind the card.</dd>';
+  } else {
+    fields.forEach((f) => {
+      const dt = document.createElement('dt'); dt.textContent = f.k;
+      const dd = document.createElement('dd');
+      const v = String(f.v);
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+        const a = document.createElement('a'); a.href = 'mailto:' + v; a.textContent = v; dd.appendChild(a);
+      } else if (/^https?:\/\//i.test(v)){
+        const a = document.createElement('a'); a.href = v; a.rel = 'noopener noreferrer';
+        a.target = '_blank'; a.textContent = v; dd.appendChild(a);
+      } else dd.textContent = v;
+      dl.append(dt, dd);
+    });
+  }
+  $('d-seal').innerHTML = '✓&nbsp; <span>signed in person, ' + esc(when(h.at))
+                        + '<br><b>' + esc(prettyFp(hexOf(d).slice(0,16))) + '</b></span>';
+  show('scr-detail');
+}
+
+/* ---- settings ---- */
+
 function paintAlerts(){
   const btn = $('alerts-on'), note = $('alerts-note');
   const st = Alerts.state;
-  if (st === 'granted'){ btn.classList.add('hidden'); note.textContent = 'alerts on'; return; }
   if (!Alerts.supported && Alerts.ios && !Alerts.installed){
-    btn.classList.add('hidden');
-    note.textContent = 'alerts need this on your home screen';
+    btn.disabled = true; btn.textContent = 'add to home screen first';
+    note.textContent = 'iOS only gives alerts to a web app that has been added to the home screen.';
     return;
   }
-  if (st === 'denied'){ btn.classList.add('hidden'); note.textContent = 'alerts refused'; return; }
-  if (st === 'unavailable'){ btn.classList.add('hidden'); note.textContent = ''; return; }
-  btn.classList.remove('hidden');
-  note.textContent = Alerts.ios && !Alerts.installed ? 'on the home screen these also arrive closed' : '';
+  btn.disabled = st === 'granted' || st === 'denied' || st === 'unavailable';
+  btn.textContent = st === 'granted' ? 'alerts on'
+                  : st === 'denied' ? 'alerts blocked'
+                  : st === 'unavailable' ? 'no alerts here' : 'turn alerts on';
+  note.textContent = Alerts.ios && !Alerts.installed
+    ? 'On the home screen these also arrive with the app closed.' : '';
 }
 
-// The readout always says it, because that is where you are looking.
-// The notification is for when you are not.
-function notify(line){
-  lcd(line, 'amber');
-  Alerts.fire('beatdrop', line);
-}
+/* ---------------------------------------------------------------- *
+ * 11. Wiring
+ * ---------------------------------------------------------------- */
 
-/* ---- events off the network -------------------------------------- */
+function wire(){
+  $('f-add').addEventListener('click', () => $('f-fields').appendChild(fieldRowEl('', '')));
 
-Net.on['pair-key'] = (key) => { dropRuns = 0; runDrops(key); };
-Net.on['paired'] = (peerId) => openLine(peerId);
-Net.on['key-bad'] = () => { if (mode === 'listening') lcd('that drop was stale — play it again', 'amber'); };
-Net.on['key-throttled'] = () => lcd('too many tries at once — wait a moment', 'amber');
-Net.on['peer-ready'] = (peer) => {
-  paintContacts();
-  // On standby they are simply around. Nothing opens until one of you
-  // reaches for the other — or until they offer you something.
-  if (mode === 'idle') return;
-  partner = peer;
-  if (mode !== 'open') openLine(peer.id);
-  $('line-label').textContent = peer.name + ' on the line';
-  lcd(peer.name + ' is on the line', 'amber');
-};
-Net.on['peer-named'] = (peer) => {
-  // Now the name is the one its owner chose, not the server's two-word
-  // stand-in, so it is worth keeping. The room secret is the room this
-  // peer was found in.
-  if (peer.roomType === 'secret' && peer.roomId){
-    const fresh = rememberContact(peer.name, peer.roomId);
-    if (fresh) lcd('@' + peer.name + ' saved', 'amber');
-  }
-  paintContacts();
-  if (mode === 'idle' && !partner){
-    if (peer.offer) showOffer(peer, peer.offer);   // they reached first
-    else lcd('@' + peer.name + ' is around', 'amber');
-    return;
-  }
-  if (peer !== partner) return;
-  $('line-label').textContent = peer.name + ' on the line';
-  if (peer.offer) showOffer(peer, peer.offer);     // the offer beat the name here
-  else lcd(peer.name + ' is on the line', 'amber');
-  flushStaged(peer);
-};
-Net.on['peer-left'] = () => {
-  paintContacts();
-  if (mode !== 'open') return;
-  partner = null; hideOffer();
-  $('line-label').textContent = 'they hung up';
-  lcd('they hung up', 'hot');
-};
-Net.on['offer'] = (e) => showOffer(e.peer, e.offer);
-Net.on['declined'] = () => { hideOffer(); lcd('turned down', 'amber'); };
-Net.on['sending'] = (e) => showProgress(
-  e.waiting ? 'waiting on ' + e.peer.name : 'sending to ' + e.peer.name,
-  e.name + ' · ' + bytes(e.total));
-Net.on['incoming'] = (e) => { hideOffer(); showProgress('from ' + e.peer.name, e.name + ' · ' + bytes(e.total)); };
-Net.on['progress'] = (e) => setProgress(e.progress);
-Net.on['file-in'] = (e) => fileLanded(e.peer, e.file);
-Net.on['files-in'] = () => { setProgress(1); };
-Net.on['files-out'] = (e) => { setProgress(1); notify('sent to ' + e.peer.name); };
-Net.on['text-in'] = (e) => textLanded(e.peer, e.text);
-Net.on['refused'] = (e) => {
-  setProgress(0); hideOffer();
-  lcd(e.reason === 'ios-memory-limit' ? 'too big for an iPhone to hold — send it in pieces'
-    : (e.reason === 'mismatch' ? 'what arrived was not what was offered' : 'they turned it down'), 'hot');
-};
-Net.on['presence'] = () => {
-  paintContacts();
-  // Do not leave the readout claiming someone is around after they left.
-  if (mode !== 'idle' || partner) return;
-  const here = loadContacts().filter((c) => Net.here(c.secret)).length;
-  if (!here && /is around/.test($('lcd').textContent)) lcd('on standby');
-};
-Net.on['closed'] = () => {
-  if (mode === 'open'){ mode = 'idle'; setTransport(); lcd('line dropped', 'hot'); }
-  paintContacts();
-  // Standby is meant to survive a dropped signal. Hanging up turns it
-  // off first, so this never fights the user.
-  if (standbyOn() && loadContacts().length){
-    setTimeout(() => { if (standbyOn() && mode === 'idle') goStandby(); }, 4000);
-  }
-};
-
-/* ---- console wiring ---------------------------------------------- */
-
-function wireConsole(){
-  const meter = $('meter');
-  for (let i = 0; i < 18; i++) meter.appendChild(document.createElement('i'));
-
-  $('drop').addEventListener('click', dropTheBeat);
-  $('listen').addEventListener('click', startListening);
-  $('cancel').addEventListener('click', () => {
-    stopEverything(); mode = 'idle'; setTransport(); paintMe(); lcd('off the air');
-  });
-  $('hangup').addEventListener('click', hangUp);
-  $('edit').addEventListener('click', () => {
-    stopEverything(); mode = 'idle'; setTransport();
-    draft.name = profile.name; draft.beat = profile.beat.slice(); draft.band = profile.band;
-    $('name-in').value = profile.name;
-    paintPads(); paintBands(); show('scr-build');
+  $('f-save').addEventListener('click', async () => {
+    const name = $('f-name').value.trim();
+    if (!name){ $('f-err').textContent = 'A card needs a name on it.'; return; }
+    const fields = [];
+    $('f-fields').querySelectorAll('.fieldrow').forEach((r) => {
+      const k = r.querySelector('.k').value.trim(), v = r.querySelector('.v').value.trim();
+      if (k && v) fields.push({ k, v });
+    });
+    myCard = { name, line: $('f-line').value.trim(), fields, key: Identity.pub };
+    saveCard(myCard);
+    showWallet();
+    lcd('card ready');
   });
 
-  const take = (files) => { if (files && files.length) offerOrStage({ files:[...files] }); };
-  $('pick').addEventListener('change', (e) => { take(e.target.files); e.target.value = ''; });
-  $('pick-img').addEventListener('change', (e) => { take(e.target.files); e.target.value = ''; });
-  $('dz').addEventListener('dragover', (e) => { e.preventDefault(); $('dz').classList.add('hot'); });
-  $('dz').addEventListener('dragleave', () => $('dz').classList.remove('hot'));
-  $('dz').addEventListener('drop', (e) => {
-    e.preventDefault(); $('dz').classList.remove('hot');
-    take(e.dataTransfer.files);
-  });
-  $('send-text').addEventListener('click', () => {
-    const t = $('ta').value;
-    if (!t.trim()) return;
-    offerOrStage({ text:t });
-    $('ta').value = '';
-  });
-  $('staged-clear').addEventListener('click', () => { stageShare(null); lcd('off the air'); });
-
-  $('offer-yes').addEventListener('click', () => {
-    hideOffer();
-    const p = Object.values(Net.peers).find((x) => x.offer);
-    if (!p) return;
-    partner = p;
-    if (mode !== 'open') openLine(p.id);
-    $('line-label').textContent = p.name + ' on the line';
-    p.acceptOffer();
-  });
-  $('offer-no').addEventListener('click', () => {
-    hideOffer();
-    const p = Object.values(Net.peers).find((x) => x.offer);
-    if (p) p.declineOffer();
-    lcd('turned it down');
+  $('w-edit').addEventListener('click', showMake);
+  $('w-signal').addEventListener('click', () => $('signal-wrap').classList.toggle('hidden'));
+  $('w-alerts').addEventListener('click', () => {
+    $('signal-wrap').classList.remove('hidden');
+    $('alerts-on').scrollIntoView({ behavior:'smooth', block:'center' });
   });
 
-  $('standby-toggle').addEventListener('click', async () => {
-    const next = !standbyOn();
-    setStandby(next);
-    if (next) await goStandby();
-    else if (mode !== 'open') Net.close();
-    paintContacts();
+  $('w-go').addEventListener('click', () => {
+    if (Exchange.on){ Exchange.stop(); Net.close(); lcd('stopped'); return; }
+    Audio.wake();                       // must happen inside the tap, for iOS
+    Exchange.start().then(paintGo);
+    paintGo();
   });
 
+  $('signal-host').value = signalHost();
+  $('signal-save').addEventListener('click', () => {
+    const v = $('signal-host').value.trim();
+    try{ localStorage.setItem(SIG_STORE, v || DEFAULT_SIGNAL); }catch(e){}
+    $('signal-host').value = signalHost();
+    lcd('signal set to ' + signalHost());
+  });
+  $('signal-reset').addEventListener('click', () => {
+    try{ localStorage.removeItem(SIG_STORE); }catch(e){}
+    $('signal-host').value = signalHost();
+    lcd('signal back to ' + DEFAULT_SIGNAL);
+  });
   $('alerts-on').addEventListener('click', async () => {
-    // Asked here, on a tap, with a line already open: the first moment
-    // it means anything.
     await Alerts.ask();
     paintAlerts();
     if (Alerts.state === 'granted') Alerts.fire('beatdrop', 'alerts on');
   });
 
-  const sig = $('sig-in');
-  sig.value = signalHost() === DEFAULT_SIGNAL ? '' : signalHost();
-  sig.addEventListener('change', () => {
-    const v = sig.value.trim();
-    try{
-      if (v) localStorage.setItem(SIG_STORE, v); else localStorage.removeItem(SIG_STORE);
-    }catch(e){}
-    Net.close();
-    lcd('signal set to ' + signalHost());
+  $('d-back').addEventListener('click', () => { viewing = null; showWallet(); });
+  $('d-forget').addEventListener('click', () => {
+    if (!viewing) return;
+    storeHeld(loadHeld().filter((h) => h.card.key !== viewing.card.key));
+    viewing = null; showWallet(); lcd('card dropped');
+  });
+  $('d-file').addEventListener('click', () => $('d-picker').click());
+  $('d-picker').addEventListener('change', (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (!files.length || !viewing) return;
+    const to = viewing;
+    showWallet();
+    sendToHeld(to, files);
   });
 }
 
-function showConsole(){
-  paintMe();
-  mode = 'idle'; hideOffer(); setTransport(); paintContacts();
-  lcd(loadContacts().length && standbyOn() ? 'on standby' : 'off the air');
-  show('scr-console');
-  goStandby();
-}
+/* ---------------------------------------------------------------- *
+ * 12. Boot
+ * ---------------------------------------------------------------- */
 
-function boot(){
-  buildBuilder();
-  wireConsole();
-  profile = loadProfile();
-  if (profile){
-    draft.name = profile.name; draft.beat = profile.beat.slice(); draft.band = profile.band;
-    $('name-in').value = profile.name;
-    paintPads(); paintBands();
-    showConsole();
-  } else {
-    show('scr-intro');
+async function boot(){
+  wire();
+  if (!window.crypto || !crypto.subtle){
+    lcd('this needs a secure page (https) to make a key', 'hot');
+    show('scr-wallet');
+    return;
   }
-  $('go-build').addEventListener('click', () => { Audio.wake(); show('scr-build'); $('name-in').focus(); });
+  await Identity.ensure();
+  myDigest = Identity.digest;
+  myBeat = beatFrom(myDigest);
+  myCard = loadCard();
+  if (myCard){
+    // The key is the identity; the stored card only quotes it.
+    if (myCard.key !== Identity.pub){ myCard.key = Identity.pub; saveCard(myCard); }
+    showWallet();
+    lcd('ready');
+  } else {
+    showMake();
+  }
 }
 
 boot();
 
 if ('serviceWorker' in navigator){
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
-  });
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
-// For testing without a room: render a frame, push it through the very
-// same decoder, and see what comes back out.
-window.beatdrop = { BANDS, packFrame, unpackFrame, Decoder, Audio, Listener, Net, Peer, Alerts,
-                    loadContacts, forgetContact, rememberContact, standbyOn, setStandby,
-                    SYM, STEPS, FRAME_SECS, N_WIN, rollBeat, crc4, signalUrl };
+/* A door for the tests: everything they drive, and nothing the page
+   needs from the outside. */
+window.beatdrop = {
+  BAND, SYM, STEPS, DATA_SYMS, FRAME_SECS, CODE_MAX, N_WIN,
+  packFrame, unpackFrame, crc4, Decoder, Audio, Listener,
+  Identity, transcriptOf, verifyVouch, b64, unb64, sha256, hexOf,
+  beatFrom, foilHtml, roomFor, pairRoom,
+  Net, Peer, Exchange, Alerts,
+  loadCard, saveCard, loadHeld, storeHeld, hold, signalUrl, signalHost
+};
 </script>
 </body>
 </html>
