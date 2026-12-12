@@ -113,6 +113,9 @@ h2{font-family:var(--display);font-weight:400;text-transform:uppercase;
 .btn.ghost{background:linear-gradient(180deg,var(--panel-3),#241636);color:var(--ink)}
 .row{display:flex;gap:.55rem}
 .row>*{flex:1;min-width:0}
+/* The two transport buttons stack: full width each, so neither has to
+   break "drop the beat" over two lines, and either is a thumb's reach. */
+#transport{display:grid;grid-template-columns:1fr;gap:.55rem}
 
 /* ---- name field ---- */
 .field{display:flex;align-items:stretch;border:2px solid #0d0714;box-shadow:var(--bevel);
