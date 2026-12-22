@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vespera Dynamics</title>
+<link rel="canonical" href="https://texflow.work/vesperadynamics/">
+<link rel="icon" href="assets/logo-mark.png" type="image/png">
+
+<!-- Link preview: what people see when the page is shared.
+     TODO: add descriptions, and swap og:image for a 1200x630 branded card
+     (then change twitter:card to summary_large_image). -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://texflow.work/vesperadynamics/">
+<meta property="og:title" content="Vespera Dynamics">
+<meta property="og:image" content="https://texflow.work/vesperadynamics/assets/logo.png">
+<meta name="twitter:card" content="summary">
+
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#pitch">Skip the intro</a>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Vespera Dynamics, back to top">
+    <img src="assets/logo-mark.png" alt="" width="420" height="330">
+  </a>
+  <nav aria-label="Sections">
+    <a href="#pitch">About</a>
+    <a href="#scirv">SCIRV</a>
+    <a href="#offer">What we offer</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="button" type="button" data-share>Share this idea</button>
+</header>
+
+<main id="top">
+
+  <!-- 1. INTRO: scrolls from the Moon in orbit down to SCIRV in use.
+       main.js sets --progress (0 to 1) and data-stage (1 to 3) on .intro.
+       The real 3D scene replaces .moon-slot inside .intro-stage. -->
+  <section class="intro" data-stage="1" aria-label="Intro">
+    <div class="intro-stage">
+      <div class="moon-slot" aria-hidden="true"></div>
+      <div class="intro-frame" data-frame="1">
+        <h1>Vespera Dynamics</h1>
+        <p class="slot">Tagline</p>
+        <p class="note">Scene 1: the Moon from orbit</p>
+      </div>
+      <div class="intro-frame" data-frame="2">
+        <p class="slot">Short line of text</p>
+        <p class="note">Scene 2: descent to the surface</p>
+      </div>
+      <div class="intro-frame" data-frame="3">
+        <p class="slot">Short line of text</p>
+        <p class="note">Scene 3: a rover charging at SCIRV</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ELEVATOR PITCH -->
+  <section class="section" id="pitch">
+    <h2>About Vespera Dynamics</h2>
+    <div class="slot slot-text">Elevator pitch</div>
+  </section>
+
+  <!-- 3. SCIRV VISUALS: model goes in assets/models, renders in assets/renders -->
+  <section class="section" id="scirv">
+    <h2>SCIRV on the lunar surface</h2>
+    <div class="slot slot-wide">Main 3D visual: SCIRV in operation</div>
+    <div class="grid grid-3">
+      <figure>
+        <div class="slot slot-media">Charging unit visual</div>
+        <figcaption class="slot">Caption</figcaption>
+      </figure>
+      <figure>
+        <div class="slot slot-media">Charging handle visual</div>
+        <figcaption class="slot">Caption</figcaption>
+      </figure>
+      <figure>
+        <div class="slot slot-media">3D printed handle photo</div>
+        <figcaption class="slot">Caption</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. VALUE PROPOSITION: add or remove .offer blocks as needed -->
+  <section class="section" id="offer">
+    <h2>What we offer</h2>
+    <div class="slot slot-text">Value proposition</div>
+    <div class="grid grid-2">
+      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
+      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
+      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
+      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
+    </div>
+  </section>
+
+  <!-- 5. TEAM: photos go in assets/team -->
+  <section class="section" id="team">
+    <h2>Our team</h2>
+    <ul class="team">
+      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
+      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
+      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
+      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
+      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
+    </ul>
+  </section>
+
+  <!-- 6. SHARE -->
+  <section class="section" id="share">
+    <h2>Share this idea</h2>
+    <div class="slot">Reason to share</div>
+    <button class="button" type="button" data-share>Share this idea</button>
+  </section>
+
+  <!-- 7. CONTACT: GitHub Pages is static, so a form would need an outside form service -->
+  <section class="section" id="contact">
+    <h2>Contact us</h2>
+    <div class="slot slot-text">Contact method: email link or form</div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <img src="assets/logo.png" alt="Vespera Dynamics logo" width="551" height="554" loading="lazy">
+  <p class="slot">Footer text</p>
+</footer>
+
+<p class="toast" role="status" aria-live="polite" data-toast></p>
+
+<script src="main.js" defer></script>
+</body>
+</html>
