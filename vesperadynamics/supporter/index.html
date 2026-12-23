@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your supporter card | Vespera Dynamics</title>
+<meta name="description" content="Support Vespera Dynamics and the Moon Base, and get your own supporter card.">
+<meta name="theme-color" content="#050706">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Support Vespera Dynamics and the Moon Base">
+<meta property="og:image" content="https://texflow.work/vesperadynamics/assets/share-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="supporter-page">
+
+<header class="site-header">
+  <a class="brand" href="../" aria-label="Vespera Dynamics, back to the site">
+    <img src="../assets/logo-mark-light.svg" alt="" width="836" height="650">
+  </a>
+  <a class="button button-quiet" href="../">Back to the site</a>
+</header>
+
+<main class="supporter">
+  <canvas class="supporter-card" width="1080" height="1560" role="img" aria-label="Your Vespera Dynamics supporter card"></canvas>
+
+  <div class="supporter-text" data-before>
+    <h1>Support Vespera Dynamics</h1>
+    <p>Share the project and this card becomes yours.</p>
+    <button class="button" type="button" data-share>Share this idea</button>
+  </div>
+
+  <div class="supporter-text" data-after hidden>
+    <h1>Congratulations!</h1>
+    <p data-message></p>
+    <form data-name-form>
+      <label for="name">Name on your card</label>
+      <input id="name" name="name" type="text" maxlength="28" autocomplete="name">
+      <p class="hint">Optional. Your name stays on this device.</p>
+    </form>
+    <button class="button" type="button" data-save>Save card</button>
+    <details>
+      <summary>Add it to Apple Wallet</summary>
+      <ol>
+        <li>Save the card, open it full screen in Photos and take a screenshot.</li>
+        <li>Tap Add to Wallet and follow the steps.</li>
+      </ol>
+      <p>This needs iOS 27 or later on an iPhone with Apple Intelligence. On any other phone, show the card from your photos.</p>
+    </details>
+  </div>
+</main>
+
+<p class="toast" role="status" aria-live="polite" data-toast></p>
+<script type="module" src="../js/supporter.js"></script>
+</body>
+</html>

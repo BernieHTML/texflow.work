@@ -4,20 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vespera Dynamics</title>
+<meta name="theme-color" content="#050706">
 <link rel="canonical" href="https://texflow.work/vesperadynamics/">
-<link rel="icon" href="assets/logo-mark.png" type="image/png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 
-<!-- Link preview: what people see when the page is shared.
-     TODO: add descriptions, and swap og:image for a 1200x630 branded card
-     (then change twitter:card to summary_large_image). -->
+<!-- Link preview: what people see when the page is shared. -->
+<meta name="description" content="The future of charging LRVs on the Moon: a Standardised Charging Interface for Roving Vehicles (SCIRV), by five students from Australia.">
+<meta property="og:description" content="The future of charging LRVs on the Moon: a Standardised Charging Interface for Roving Vehicles (SCIRV), by five students from Australia.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://texflow.work/vesperadynamics/">
 <meta property="og:title" content="Vespera Dynamics">
-<meta property="og:image" content="https://texflow.work/vesperadynamics/assets/logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://texflow.work/vesperadynamics/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An astronaut charging a rover from a SCIRV unit on the Moon, under the Vespera Dynamics name">
+<meta name="twitter:card" content="summary_large_image">
 
 <script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
 
@@ -25,12 +38,11 @@
 
 <header class="site-header">
   <a class="brand" href="#top" aria-label="Vespera Dynamics, back to top">
-    <img src="assets/logo-mark.png" alt="" width="420" height="330">
+    <img src="assets/logo-mark-light.svg" alt="" width="836" height="650">
   </a>
   <nav aria-label="Sections">
     <a href="#pitch">About</a>
     <a href="#scirv">SCIRV</a>
-    <a href="#offer">What we offer</a>
     <a href="#team">Team</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -39,100 +51,133 @@
 
 <main id="top">
 
-  <!-- 1. INTRO: scrolls from the Moon in orbit down to SCIRV in use.
-       main.js sets --progress (0 to 1) and data-stage (1 to 3) on .intro.
-       The real 3D scene replaces .moon-slot inside .intro-stage. -->
-  <section class="intro" data-stage="1" aria-label="Intro">
-    <div class="intro-stage">
-      <div class="moon-slot" aria-hidden="true"></div>
-      <div class="intro-frame" data-frame="1">
-        <h1>Vespera Dynamics</h1>
-        <p class="slot">Tagline</p>
-        <p class="note">Scene 1: the Moon from orbit</p>
-      </div>
-      <div class="intro-frame" data-frame="2">
-        <p class="slot">Short line of text</p>
-        <p class="note">Scene 2: descent to the surface</p>
-      </div>
-      <div class="intro-frame" data-frame="3">
-        <p class="slot">Short line of text</p>
-        <p class="note">Scene 3: a rover charging at SCIRV</p>
-      </div>
+  <!-- 1 to 3 share one stage: NASA footage of the Moon, then the 3D scene in
+       js/journey.js. It stays put while the sections below scroll over it. -->
+  <div class="voyage">
+    <div class="stage">
+      <video class="footage" muted loop playsinline preload="metadata" poster="assets/footage/moon-orion.webp" aria-hidden="true" tabindex="-1">
+        <source src="assets/footage/moon-orion.mp4" type="video/mp4">
+      </video>
+      <canvas class="journey" role="img" aria-label="3D scene of a Moon base: a pressurised rover backs up to a SCIRV charging unit and an astronaut plugs the charging handle into it"></canvas>
     </div>
-  </section>
 
-  <!-- 2. ELEVATOR PITCH -->
-  <section class="section" id="pitch">
-    <h2>About Vespera Dynamics</h2>
-    <div class="slot slot-text">Elevator pitch</div>
-  </section>
+    <!-- 1. INTRO: js/main.js sets data-frame-on to choose the visible line -->
+    <section class="intro" data-frame-on="1" aria-label="Intro">
+      <div class="intro-frames">
+        <div class="intro-frame intro-title" data-frame="1">
+          <h1 aria-label="Vespera Dynamics">
+        <svg viewBox="128 971 408 61" aria-hidden="true"><path d="M153.57 1030.2 128.64 972.6H142.8L164.55 1023.72H156.27L178.39 972.6H191.36L166.49 1030.2Z M196.77 1030.2V972.6H240.11V983.15H209.74V1019.65H241.23V1030.2ZM208.78 1006.06V995.86H236.63V1006.06Z M271.05 1031.15Q264.17 1031.15 257.84 1029.3Q251.51 1027.45 247.66 1024.5L252.1 1014.6Q255.75 1017.25 260.84 1018.95Q265.92 1020.65 271.11 1020.65Q275.15 1020.65 277.61 1019.84Q280.07 1019.02 281.23 1017.6Q282.39 1016.17 282.39 1014.36Q282.39 1012.01 280.55 1010.62Q278.72 1009.22 275.75 1008.34Q272.78 1007.47 269.2 1006.69Q265.62 1005.91 262.03 1004.79Q258.43 1003.66 255.46 1001.85Q252.49 1000.03 250.66 997.05Q248.83 994.07 248.83 989.46Q248.83 984.58 251.47 980.54Q254.11 976.5 259.48 974.07Q264.85 971.65 273.01 971.65Q278.39 971.65 283.65 972.93Q288.91 974.22 292.92 976.72L288.84 986.64Q284.87 984.35 280.8 983.25Q276.73 982.15 272.9 982.15Q268.96 982.15 266.48 983.06Q264.01 983.97 262.89 985.47Q261.78 986.96 261.78 988.83Q261.78 991.14 263.61 992.53Q265.44 993.91 268.41 994.75Q271.38 995.58 274.98 996.37Q278.57 997.16 282.15 998.26Q285.73 999.36 288.7 1001.15Q291.67 1002.93 293.5 1005.9Q295.34 1008.87 295.34 1013.39Q295.34 1018.19 292.67 1022.23Q290 1026.27 284.62 1028.71Q279.24 1031.15 271.05 1031.15Z M304.61 1030.2V972.6H329.38Q337.14 972.6 342.74 975.1Q348.33 977.61 351.36 982.3Q354.39 986.98 354.39 993.44Q354.39 999.85 351.36 1004.52Q348.33 1009.19 342.74 1011.71Q337.14 1014.23 329.38 1014.23H311.86L317.7 1008.36V1030.2ZM317.7 1009.77 311.86 1003.56H328.72Q334.93 1003.56 338.06 1000.89Q341.18 998.23 341.18 993.44Q341.18 988.6 338.06 985.94Q334.93 983.27 328.72 983.27H311.86L317.7 977.06Z M363.77 1030.2V972.6H407.11V983.15H376.74V1019.65H408.23V1030.2ZM375.78 1006.06V995.86H403.63V1006.06Z M418.07 1030.2V972.6H442.54Q454.54 972.6 461.2 978.16Q467.85 983.71 467.85 993.44Q467.85 999.85 464.82 1004.48Q461.79 1009.11 456.2 1011.59Q450.6 1014.06 442.85 1014.06H425.32L431.16 1008.36V1030.2ZM454.83 1030.2 440.37 1009.27H454.35L468.93 1030.2ZM431.16 1009.77 425.32 1003.61H442.18Q448.39 1003.61 451.52 1000.92Q454.64 998.23 454.64 993.44Q454.64 988.6 451.52 985.94Q448.39 983.27 442.18 983.27H425.32L431.16 977.06Z M471.32 1030.2 497.01 972.6H509.93L535.68 1030.2H522.04L500.79 979.28H505.98L484.74 1030.2ZM484.11 1017.78 487.55 1007.83H517.36L520.85 1017.78Z"/></svg>
+        <svg viewBox="565 971 462 61" aria-hidden="true"><path d="M565.61 1030.2V972.6H591.67Q601.09 972.6 608.23 976.17Q615.37 979.75 619.38 986.19Q623.39 992.64 623.39 1001.4Q623.39 1010.13 619.38 1016.59Q615.37 1023.05 608.23 1026.63Q601.09 1030.2 591.67 1030.2ZM578.7 1019.47H591.05Q596.88 1019.47 601.15 1017.26Q605.43 1015.04 607.81 1010.97Q610.18 1006.9 610.18 1001.4Q610.18 995.82 607.81 991.79Q605.43 987.76 601.15 985.54Q596.88 983.33 591.05 983.33H578.7Z M645.45 1030.2V1006.75L648.44 1014.67L623.11 972.6H637.01L656.47 1005.02H648.53L668.09 972.6H680.89L655.62 1014.67L658.55 1006.75V1030.2Z M686.66 1030.2V972.6H697.44L731.66 1014.39H726.43V972.6H739.34V1030.2H728.56L694.34 988.41H699.57V1030.2Z M744.82 1030.2 770.51 972.6H783.43L809.18 1030.2H795.54L774.29 979.28H779.48L758.24 1030.2ZM757.61 1017.78 761.05 1007.83H790.86L794.35 1017.78Z M814.64 1030.2V972.6H825.42L850.02 1013.42H844.32L868.47 972.6H879.24L879.36 1030.2H867.11L867 991.48H869.33L849.87 1024.03H844.01L824.16 991.48H826.89V1030.2Z M893.95 1030.2V972.6H907.05V1030.2Z M949.25 1031.15Q942.54 1031.15 936.84 1028.97Q931.14 1026.79 926.95 1022.79Q922.76 1018.78 920.43 1013.34Q918.09 1007.91 918.09 1001.4Q918.09 994.89 920.43 989.46Q922.76 984.02 926.98 980.01Q931.19 976.01 936.89 973.83Q942.6 971.65 949.3 971.65Q956.74 971.65 962.79 974.22Q968.84 976.79 972.91 981.77L964.54 989.55Q961.57 986.18 957.92 984.47Q954.26 982.75 949.93 982.75Q945.84 982.75 942.44 984.1Q939.04 985.45 936.54 987.94Q934.05 990.43 932.67 993.85Q931.3 997.28 931.3 1001.4Q931.3 1005.52 932.67 1008.95Q934.05 1012.37 936.54 1014.86Q939.04 1017.35 942.44 1018.7Q945.84 1020.05 949.93 1020.05Q954.26 1020.05 957.92 1018.33Q961.57 1016.62 964.54 1013.2L972.91 1020.98Q968.84 1025.92 962.79 1028.54Q956.74 1031.15 949.25 1031.15Z M1001.55 1031.15Q994.67 1031.15 988.34 1029.3Q982.01 1027.45 978.16 1024.5L982.6 1014.6Q986.25 1017.25 991.34 1018.95Q996.42 1020.65 1001.61 1020.65Q1005.65 1020.65 1008.11 1019.84Q1010.57 1019.02 1011.73 1017.6Q1012.89 1016.17 1012.89 1014.36Q1012.89 1012.01 1011.05 1010.62Q1009.22 1009.22 1006.25 1008.34Q1003.28 1007.47 999.7 1006.69Q996.12 1005.91 992.53 1004.79Q988.93 1003.66 985.96 1001.85Q982.99 1000.03 981.16 997.05Q979.33 994.07 979.33 989.46Q979.33 984.58 981.97 980.54Q984.61 976.5 989.98 974.07Q995.35 971.65 1003.51 971.65Q1008.89 971.65 1014.15 972.93Q1019.41 974.22 1023.42 976.72L1019.34 986.64Q1015.37 984.35 1011.3 983.25Q1007.23 982.15 1003.4 982.15Q999.46 982.15 996.98 983.06Q994.51 983.97 993.39 985.47Q992.28 986.96 992.28 988.83Q992.28 991.14 994.11 992.53Q995.94 993.91 998.91 994.75Q1001.88 995.58 1005.48 996.37Q1009.07 997.16 1012.65 998.26Q1016.23 999.36 1019.2 1001.15Q1022.17 1002.93 1024 1005.9Q1025.84 1008.87 1025.84 1013.39Q1025.84 1018.19 1023.17 1022.23Q1020.5 1026.27 1015.12 1028.71Q1009.74 1031.15 1001.55 1031.15Z"/></svg>
+      </h1>
+          <p class="tagline">The future of charging LRVs on the Moon <span>Standardised Charging Interface for Roving Vehicles (SCIRV)</span></p>
+        </div>
+      </div>
+    </section>
 
-  <!-- 3. SCIRV VISUALS: model goes in assets/models, renders in assets/renders -->
-  <section class="section" id="scirv">
-    <h2>SCIRV on the lunar surface</h2>
-    <div class="slot slot-wide">Main 3D visual: SCIRV in operation</div>
-    <div class="grid grid-3">
-      <figure>
-        <div class="slot slot-media">Charging unit visual</div>
-        <figcaption class="slot">Caption</figcaption>
-      </figure>
-      <figure>
-        <div class="slot slot-media">Charging handle visual</div>
-        <figcaption class="slot">Caption</figcaption>
-      </figure>
-      <figure>
-        <div class="slot slot-media">3D printed handle photo</div>
-        <figcaption class="slot">Caption</figcaption>
-      </figure>
-    </div>
-  </section>
+    <!-- 2. ELEVATOR PITCH -->
+    <section class="about" id="pitch">
+      <div class="section split">
+        <h2>About Vespera Dynamics</h2>
+        <div class="pitch">
+          <p class="pitch-lead">Vespera Dynamics charging network aims to make the lunar surface an accessible environment for all of humanity.</p>
+          <p>Connected to Regenerative Fuel Cells (RFC), Surface Nuclear Fission Power technology, or Vertical Solar Array Towers, Vespera Dynamics’ Standardised Charging Interface for Roving Vehicles (SCIRV) will power human-controlled and autonomous LTVs, similar to electric vehicle charging networks on Earth.</p>
+          <h3>We aim to</h3>
+          <ul>
+            <li>Improve the practicality of reusable LTVs/rovers for missions of any scale</li>
+            <li>Create a standard for charging lunar surface technology</li>
+            <li>Lower the cost of building energy generation infrastructure on the Moon</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-  <!-- 4. VALUE PROPOSITION: add or remove .offer blocks as needed -->
-  <section class="section" id="offer">
-    <h2>What we offer</h2>
-    <div class="slot slot-text">Value proposition</div>
-    <div class="grid grid-2">
-      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
-      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
-      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
-      <article class="offer"><h3 class="slot">Benefit title</h3><p class="slot slot-text">Description</p></article>
-    </div>
-  </section>
+    <!-- 3. SCIRV: the scene returns, moves in on the plugged-in handle and fades
+         into the interactive connector (js/viewer.js, from the Shapr3D model) -->
+    <section class="closeup" aria-labelledby="scirv-title">
+      <span class="closeup-anchor" id="scirv"></span>
+      <div class="viewer">
+        <canvas role="img" aria-label="3D model of the SCIRV charging handle plugged into the inlet on a rover"></canvas>
+        <h2 id="scirv-title">The SCIRV connector</h2>
+        <div class="viewer-bar">
+          <button class="button" type="button" data-viewer="connect">Disconnect</button>
+          <button class="button button-quiet" type="button" data-viewer="outline">Show outline</button>
+          <p>Drag to turn</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
-  <!-- 5. TEAM: photos go in assets/team -->
+  <!-- 4. TEAM: square photos go in assets/team -->
   <section class="section" id="team">
-    <h2>Our team</h2>
+    <div class="team-intro">
+      <h2>Our team</h2>
+      <p>All attended Space Camp together at U.S. Space and Rocket Center.</p>
+    </div>
     <ul class="team">
-      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
-      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
-      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
-      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
-      <li><div class="slot slot-photo">Photo</div><h3 class="slot">Name</h3><p class="slot slot-text">Description</p></li>
+      <li>
+        <img src="assets/team/bernie-dyke.webp" alt="Bernie Dyke sitting at the controls of a spacecraft simulator in a blue flight suit and headset" width="480" height="480" loading="lazy">
+        <h3>Bernie Dyke</h3>
+        <p>A 16 year old student from the Blue Mountains, Australia, who is completing Recreational Pilot Licence training, is a One Giant Leap Student Ambassador and a lunar thermal energy conversion researcher with a passion for space, aviation, engineering and AI. He hopes to become an astronaut and work on a lunar base.</p>
+      </li>
+      <li>
+        <!-- TODO: add assets/team/emma-giasoumi.webp (square) --><div class="team-initials" aria-hidden="true">EG</div>
+        <h3>Emma Giasoumi</h3>
+        <p>A 17 year old student from Wodonga, Australia, with a passion for science and innovation, a Kwong Lee Dow Scholar at Melbourne University, and an international circus and music performer.</p>
+      </li>
+      <li>
+        <img src="assets/team/wilson-steinbach.webp" alt="Wilson Steinbach in a blue Space Camp flight suit, arms folded" width="480" height="480" loading="lazy">
+        <h3>Wilson Steinbach</h3>
+        <p>A 16 year old student from Freemans Reach, Australia, who is a Student Ambassador for One Giant Leap, is learning to fly and has a passion for physics, mathematics, chemistry, as well as prehistoric life, virtual reality, and anything related to space. He hopes to study Aerospace Engineering and work at the Australian Space Agency.</p>
+      </li>
+      <li>
+        <img src="assets/team/angus-mann.webp" alt="Angus Mann writing notes beside a model rocket in a blue Space Camp flight suit" width="480" height="480" loading="lazy">
+        <h3>Angus Mann</h3>
+        <p>A 15 year old student with a passion for space and physics who became the first Tasmanian and youngest recipient of the EOS Space Camp Scholarship, stargazes with his grandfather’s hand-crafted telescope, and writes articles for Wings Magazine and Astronomical Society of Tasmania. He hopes to become an astronaut and the first Australian on Mars.</p>
+      </li>
+      <li>
+        <img src="assets/team/kyra-loft-morrow.webp" alt="Kyra Loft-Morrow wearing a white spacesuit and headset" width="480" height="480" loading="lazy">
+        <h3>Kyra Loft-Morrow</h3>
+        <p>A 17 year old student based in Sunbury, Australia, with a strong passion for science and space exploration, attending the Young Women in Aerospace and Defence program and science experiences at RMIT and Melbourne University. She is a recipient of the ADF Young Innovators Award and finalist for the AROSE Lunar Rover competition.</p>
+      </li>
     </ul>
   </section>
 
-  <!-- 6. SHARE -->
-  <section class="section" id="share">
-    <h2>Share this idea</h2>
-    <div class="slot">Reason to share</div>
-    <button class="button" type="button" data-share>Share this idea</button>
+  <!-- 5. SHARE: over a real frame of the Moon with a crescent Earth -->
+  <section class="share" id="share">
+    <img src="assets/footage/earth-moon.webp" alt="The cratered Moon with a tiny crescent Earth beyond it, seen from the Orion spacecraft" width="1280" height="720" loading="lazy">
+    <div>
+      <h2>Share this idea</h2>
+      <p>Spread the word! Let’s make lunar technology accessible to all.</p>
+      <button class="button" type="button" data-share>Share this idea</button>
+    </div>
   </section>
 
-  <!-- 7. CONTACT: GitHub Pages is static, so a form would need an outside form service -->
+  <!-- 6. CONTACT -->
   <section class="section" id="contact">
     <h2>Contact us</h2>
-    <div class="slot slot-text">Contact method: email link or form</div>
+<form class="ask" data-ask>
+      <div class="ask-answers" aria-live="polite" data-ask-answers></div>
+      <div class="ask-box">
+        <label class="visually-hidden" for="question">Your question</label>
+        <input id="question" name="question" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" required>
+        <span class="ask-example" aria-hidden="true" data-ask-example>What does the project timeline look like?</span>
+        <button type="submit" aria-label="Send question">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6a4 4 0 0 1-4 4H5m5-5-5 5 5 5"/></svg>
+        </button>
+      </div>
+    </form>
+    <p class="email">Or email <a href="mailto:bernie.dyke@gmail.com?subject=Vespera%20Dynamics">bernie.dyke@gmail.com</a></p>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <img src="assets/logo.png" alt="Vespera Dynamics logo" width="551" height="554" loading="lazy">
-  <p class="slot">Footer text</p>
+  <img src="assets/logo-mark-light.svg" alt="Vespera Dynamics logo" width="836" height="650" loading="lazy">
+  <p>Moon footage: NASA, Artemis I. NASA does not endorse this project.</p>
 </footer>
 
 <p class="toast" role="status" aria-live="polite" data-toast></p>
 
-<script src="main.js" defer></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
