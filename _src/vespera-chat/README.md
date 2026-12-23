@@ -1,16 +1,16 @@
 # Question box and supporter numbers for Vespera Dynamics
 
-The site works without this: the question box gives prepared answers from
-`vesperadynamics/js/answers.js`, and supporter cards have no number. Deploying it
-adds a real model and "You are the Nth person".
+Deployed at https://vespera-chat.vespera-chat.workers.dev. If it is ever down or
+over its daily limit, the question box gives the prepared answers from
+`vesperadynamics/js/answers.js`, and supporter cards have no number.
 
-You need a free Cloudflare account. In this folder:
+To publish a change, in this folder:
 
     npm install
     npx wrangler login
     npx wrangler deploy
 
-Put the address it prints into `vesperadynamics/js/config.js`, then push.
+The site finds the service through `vesperadynamics/js/config.js`.
 
 Answers come from Gemma on Cloudflare's free daily allowance. To use Claude
 instead, make a key in the Claude Console, set a low monthly spend limit, and run

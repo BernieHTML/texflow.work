@@ -1,3 +1,3 @@
-// Address of the service in _src/vespera-chat once it is deployed, for example
-// 'https://vespera-chat.<account>.workers.dev'. Empty means not deployed yet.
-export const SERVICE = '';
+// Address of the service in _src/vespera-chat. Empty turns it off: the question
+// box then uses the prepared answers and cards have no number.
+export const SERVICE = 'https://vespera-chat.vespera-chat.workers.dev';

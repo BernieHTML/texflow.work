@@ -78,7 +78,7 @@ export default {
     if (!success) return reply(429, { error: 'Too many requests' });
 
     if (pathname === '/support') {
-      const counter = env.COUNTER.get(env.COUNTER.idFromName('supporters'));
+      const counter = env.COUNTER.get(env.COUNTER.idFromName('supporters-live'));
       return reply(200, await (await counter.fetch('https://counter/')).json());
     }
     if (pathname !== '/ask') return reply(404, { error: 'Not found' });
