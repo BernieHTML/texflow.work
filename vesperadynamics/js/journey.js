@@ -120,9 +120,9 @@ export async function createJourney(canvas) {
     handle.updateMatrixWorld();
     const hold = (x) => astronaut.group.worldToLocal(handle.localToWorld(V(x, 0, 0)));
     astronaut.group.updateMatrixWorld();
-    astronaut.pose(hold(-0.27), hold(-0.17));
+    astronaut.pose(hold(-0.29), hold(-0.195));
 
-    const tail = handle.localToWorld(V(-0.375, 0.005, 0));
+    const tail = handle.localToWorld(V(-0.322, 0.005, 0));
     cableCurve = new THREE.CatmullRomCurve3([
       reel, reel.clone().add(V(0.14, -0.2, 0.14)), V(-1.95, 0.1, 0.32), V(-1.45, 0.03, 0.62), V(-0.95, 0.03, 0.5),
       V(-0.62, 0.3, 0.3), tail.clone().add(V(-0.05, -0.14, 0.05)), tail,

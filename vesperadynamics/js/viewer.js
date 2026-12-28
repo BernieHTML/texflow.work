@@ -75,7 +75,7 @@ export async function createViewer(canvas, { still }) {
     },
     render() {
       gap += (goal - gap) * 0.07;
-      handle.position.x = INSERTION - gap * (INSERTION + 0.13);
+      handle.position.x = INSERTION - gap * (INSERTION + 0.17);
       controls.update();
       renderer.render(scene, camera);
     },
