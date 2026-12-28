@@ -7,7 +7,7 @@ TEAM
 Vespera Dynamics is a student team in the Conrad Challenge: Bernie Dyke, Emma Giasoumi, Wilson Steinbach, Angus Mann and Kyra Loft-Morrow. All five are Australian students who attended Space Camp together at the U.S. Space and Rocket Center.
 
 GOAL
-The charging network aims to make the lunar surface an accessible environment for all of humanity. The team aims to improve the practicality of reusable rovers for missions of any scale, create a standard for charging lunar surface technology, and lower the cost of building energy infrastructure on the Moon.
+The charging network aims to make the lunar surface an accessible environment for all of humanity. The team aims to improve the practicality of reusable rovers for missions of any scale, create a standard for charging lunar surface technology, and lower the cost of building infrastructure for a sustained human presence on the Moon.
 
 SCIRV
 SCIRV stands for Standardised Charging Interface for Roving Vehicles. It is a charging station for lunar rovers plus a handle and matching inlet that any rover maker can adopt, similar in idea to electric car charging networks on Earth.
