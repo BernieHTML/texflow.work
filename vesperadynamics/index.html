@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vespera Dynamics</title>
+<title>Vespera Dynamics | Charging rovers on the Moon with SCIRV</title>
 <meta name="theme-color" content="#050706">
 <link rel="canonical" href="https://texflow.work/vesperadynamics/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 
 <!-- Link preview: what people see when the page is shared. -->
-<meta name="description" content="The future of charging LRVs on the Moon: a Standardised Charging Interface for Roving Vehicles (SCIRV), by five students from Australia.">
+<meta name="description" content="Vespera Dynamics is designing SCIRV, a standard charging interface and charging network for lunar rovers, by five Australian students in the Conrad Challenge.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:description" content="The future of charging LRVs on the Moon: a Standardised Charging Interface for Roving Vehicles (SCIRV), by five students from Australia.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Vespera Dynamics">
+<meta property="og:locale" content="en_AU">
 <meta property="og:url" content="https://texflow.work/vesperadynamics/">
 <meta property="og:title" content="Vespera Dynamics">
 <meta property="og:image" content="https://texflow.work/vesperadynamics/assets/share-card.jpg">
@@ -19,6 +22,66 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An astronaut charging a rover from a SCIRV unit on the Moon, under the Vespera Dynamics name">
 <meta name="twitter:card" content="summary_large_image">
+
+<!-- The same facts, in the form search engines read. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://texflow.work/vesperadynamics/#organization",
+   "name": "Vespera Dynamics",
+   "url": "https://texflow.work/vesperadynamics/",
+   "logo": "https://texflow.work/vesperadynamics/assets/logo.svg",
+   "image": "https://texflow.work/vesperadynamics/assets/share-card.jpg",
+   "description": "A team of five Australian students in the Conrad Challenge, designing SCIRV, a standard charging interface and charging network for lunar rovers.",
+   "knowsAbout": [
+    "Lunar rover charging",
+    "Lunar terrain vehicles",
+    "Lunar surface power",
+    "Charging standards"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://texflow.work/vesperadynamics/#website",
+   "name": "Vespera Dynamics",
+   "url": "https://texflow.work/vesperadynamics/",
+   "inLanguage": "en-AU",
+   "publisher": {
+    "@id": "https://texflow.work/vesperadynamics/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://texflow.work/vesperadynamics/#webpage",
+   "url": "https://texflow.work/vesperadynamics/",
+   "name": "Vespera Dynamics | Charging rovers on the Moon with SCIRV",
+   "description": "Vespera Dynamics is designing SCIRV, a standard charging interface and charging network for lunar rovers, by five Australian students in the Conrad Challenge.",
+   "inLanguage": "en-AU",
+   "isPartOf": {
+    "@id": "https://texflow.work/vesperadynamics/#website"
+   },
+   "about": [
+    {
+     "@id": "https://texflow.work/vesperadynamics/#organization"
+    },
+    {
+     "@type": "Thing",
+     "@id": "https://texflow.work/vesperadynamics/scirv/#scirv",
+     "name": "SCIRV",
+     "alternateName": "Standardised Charging Interface for Roving Vehicles",
+     "description": "A design for a lunar rover charging station with a standard handle and inlet that any rover maker can adopt.",
+     "url": "https://texflow.work/vesperadynamics/scirv/",
+     "image": "https://texflow.work/vesperadynamics/assets/renders/scirv-docked.webp"
+    }
+   ],
+   "primaryImageOfPage": "https://texflow.work/vesperadynamics/assets/share-card.jpg"
+  }
+ ]
+}
+</script>
 
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,7 +128,8 @@
     <section class="intro" data-frame-on="1" aria-label="Intro">
       <div class="intro-frames">
         <div class="intro-frame intro-title" data-frame="1">
-          <h1 aria-label="Vespera Dynamics">
+          <h1>
+        <span class="visually-hidden">Vespera Dynamics</span>
         <svg viewBox="128 971 408 61" aria-hidden="true"><path d="M153.57 1030.2 128.64 972.6H142.8L164.55 1023.72H156.27L178.39 972.6H191.36L166.49 1030.2Z M196.77 1030.2V972.6H240.11V983.15H209.74V1019.65H241.23V1030.2ZM208.78 1006.06V995.86H236.63V1006.06Z M271.05 1031.15Q264.17 1031.15 257.84 1029.3Q251.51 1027.45 247.66 1024.5L252.1 1014.6Q255.75 1017.25 260.84 1018.95Q265.92 1020.65 271.11 1020.65Q275.15 1020.65 277.61 1019.84Q280.07 1019.02 281.23 1017.6Q282.39 1016.17 282.39 1014.36Q282.39 1012.01 280.55 1010.62Q278.72 1009.22 275.75 1008.34Q272.78 1007.47 269.2 1006.69Q265.62 1005.91 262.03 1004.79Q258.43 1003.66 255.46 1001.85Q252.49 1000.03 250.66 997.05Q248.83 994.07 248.83 989.46Q248.83 984.58 251.47 980.54Q254.11 976.5 259.48 974.07Q264.85 971.65 273.01 971.65Q278.39 971.65 283.65 972.93Q288.91 974.22 292.92 976.72L288.84 986.64Q284.87 984.35 280.8 983.25Q276.73 982.15 272.9 982.15Q268.96 982.15 266.48 983.06Q264.01 983.97 262.89 985.47Q261.78 986.96 261.78 988.83Q261.78 991.14 263.61 992.53Q265.44 993.91 268.41 994.75Q271.38 995.58 274.98 996.37Q278.57 997.16 282.15 998.26Q285.73 999.36 288.7 1001.15Q291.67 1002.93 293.5 1005.9Q295.34 1008.87 295.34 1013.39Q295.34 1018.19 292.67 1022.23Q290 1026.27 284.62 1028.71Q279.24 1031.15 271.05 1031.15Z M304.61 1030.2V972.6H329.38Q337.14 972.6 342.74 975.1Q348.33 977.61 351.36 982.3Q354.39 986.98 354.39 993.44Q354.39 999.85 351.36 1004.52Q348.33 1009.19 342.74 1011.71Q337.14 1014.23 329.38 1014.23H311.86L317.7 1008.36V1030.2ZM317.7 1009.77 311.86 1003.56H328.72Q334.93 1003.56 338.06 1000.89Q341.18 998.23 341.18 993.44Q341.18 988.6 338.06 985.94Q334.93 983.27 328.72 983.27H311.86L317.7 977.06Z M363.77 1030.2V972.6H407.11V983.15H376.74V1019.65H408.23V1030.2ZM375.78 1006.06V995.86H403.63V1006.06Z M418.07 1030.2V972.6H442.54Q454.54 972.6 461.2 978.16Q467.85 983.71 467.85 993.44Q467.85 999.85 464.82 1004.48Q461.79 1009.11 456.2 1011.59Q450.6 1014.06 442.85 1014.06H425.32L431.16 1008.36V1030.2ZM454.83 1030.2 440.37 1009.27H454.35L468.93 1030.2ZM431.16 1009.77 425.32 1003.61H442.18Q448.39 1003.61 451.52 1000.92Q454.64 998.23 454.64 993.44Q454.64 988.6 451.52 985.94Q448.39 983.27 442.18 983.27H425.32L431.16 977.06Z M471.32 1030.2 497.01 972.6H509.93L535.68 1030.2H522.04L500.79 979.28H505.98L484.74 1030.2ZM484.11 1017.78 487.55 1007.83H517.36L520.85 1017.78Z"/></svg>
         <svg viewBox="565 971 462 61" aria-hidden="true"><path d="M565.61 1030.2V972.6H591.67Q601.09 972.6 608.23 976.17Q615.37 979.75 619.38 986.19Q623.39 992.64 623.39 1001.4Q623.39 1010.13 619.38 1016.59Q615.37 1023.05 608.23 1026.63Q601.09 1030.2 591.67 1030.2ZM578.7 1019.47H591.05Q596.88 1019.47 601.15 1017.26Q605.43 1015.04 607.81 1010.97Q610.18 1006.9 610.18 1001.4Q610.18 995.82 607.81 991.79Q605.43 987.76 601.15 985.54Q596.88 983.33 591.05 983.33H578.7Z M645.45 1030.2V1006.75L648.44 1014.67L623.11 972.6H637.01L656.47 1005.02H648.53L668.09 972.6H680.89L655.62 1014.67L658.55 1006.75V1030.2Z M686.66 1030.2V972.6H697.44L731.66 1014.39H726.43V972.6H739.34V1030.2H728.56L694.34 988.41H699.57V1030.2Z M744.82 1030.2 770.51 972.6H783.43L809.18 1030.2H795.54L774.29 979.28H779.48L758.24 1030.2ZM757.61 1017.78 761.05 1007.83H790.86L794.35 1017.78Z M814.64 1030.2V972.6H825.42L850.02 1013.42H844.32L868.47 972.6H879.24L879.36 1030.2H867.11L867 991.48H869.33L849.87 1024.03H844.01L824.16 991.48H826.89V1030.2Z M893.95 1030.2V972.6H907.05V1030.2Z M949.25 1031.15Q942.54 1031.15 936.84 1028.97Q931.14 1026.79 926.95 1022.79Q922.76 1018.78 920.43 1013.34Q918.09 1007.91 918.09 1001.4Q918.09 994.89 920.43 989.46Q922.76 984.02 926.98 980.01Q931.19 976.01 936.89 973.83Q942.6 971.65 949.3 971.65Q956.74 971.65 962.79 974.22Q968.84 976.79 972.91 981.77L964.54 989.55Q961.57 986.18 957.92 984.47Q954.26 982.75 949.93 982.75Q945.84 982.75 942.44 984.1Q939.04 985.45 936.54 987.94Q934.05 990.43 932.67 993.85Q931.3 997.28 931.3 1001.4Q931.3 1005.52 932.67 1008.95Q934.05 1012.37 936.54 1014.86Q939.04 1017.35 942.44 1018.7Q945.84 1020.05 949.93 1020.05Q954.26 1020.05 957.92 1018.33Q961.57 1016.62 964.54 1013.2L972.91 1020.98Q968.84 1025.92 962.79 1028.54Q956.74 1031.15 949.25 1031.15Z M1001.55 1031.15Q994.67 1031.15 988.34 1029.3Q982.01 1027.45 978.16 1024.5L982.6 1014.6Q986.25 1017.25 991.34 1018.95Q996.42 1020.65 1001.61 1020.65Q1005.65 1020.65 1008.11 1019.84Q1010.57 1019.02 1011.73 1017.6Q1012.89 1016.17 1012.89 1014.36Q1012.89 1012.01 1011.05 1010.62Q1009.22 1009.22 1006.25 1008.34Q1003.28 1007.47 999.7 1006.69Q996.12 1005.91 992.53 1004.79Q988.93 1003.66 985.96 1001.85Q982.99 1000.03 981.16 997.05Q979.33 994.07 979.33 989.46Q979.33 984.58 981.97 980.54Q984.61 976.5 989.98 974.07Q995.35 971.65 1003.51 971.65Q1008.89 971.65 1014.15 972.93Q1019.41 974.22 1023.42 976.72L1019.34 986.64Q1015.37 984.35 1011.3 983.25Q1007.23 982.15 1003.4 982.15Q999.46 982.15 996.98 983.06Q994.51 983.97 993.39 985.47Q992.28 986.96 992.28 988.83Q992.28 991.14 994.11 992.53Q995.94 993.91 998.91 994.75Q1001.88 995.58 1005.48 996.37Q1009.07 997.16 1012.65 998.26Q1016.23 999.36 1019.2 1001.15Q1022.17 1002.93 1024 1005.9Q1025.84 1008.87 1025.84 1013.39Q1025.84 1018.19 1023.17 1022.23Q1020.5 1026.27 1015.12 1028.71Q1009.74 1031.15 1001.55 1031.15Z"/></svg>
       </h1>
@@ -87,6 +151,7 @@
             <li>Create a standard for charging lunar surface technology</li>
             <li>Lower the cost of building energy generation infrastructure on the Moon</li>
           </ul>
+          <p><a class="text-link" href="scirv/">How SCIRV works</a></p>
         </div>
       </div>
     </section>
@@ -173,6 +238,7 @@
 
 <footer class="site-footer">
   <img src="assets/logo-mark-light.svg" alt="Vespera Dynamics logo" width="836" height="650" loading="lazy">
+  <p><a class="text-link" href="scirv/">How SCIRV works</a></p>
   <p>Moon footage: NASA, Artemis I. NASA does not endorse this project.</p>
 </footer>
 

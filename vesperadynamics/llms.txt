@@ -1,0 +1,65 @@
+# Vespera Dynamics
+
+> Vespera Dynamics is a team of five Australian students in the Conrad Challenge. They are designing SCIRV, the Standardised Charging Interface for Roving Vehicles: a charging station for lunar rovers, with a handle and inlet that any rover maker can adopt.
+
+SCIRV is a design with a CAD model of the connector. It has not been built or flown, and the figures below are design figures. Company and agency names are examples or context, not partners or endorsements.
+
+## Pages
+
+- [Vespera Dynamics](https://texflow.work/vesperadynamics/): the project, the team, a 3D model of the connector and contact details
+- [What is SCIRV?](https://texflow.work/vesperadynamics/scirv/): how it works, key figures, and questions and answers
+
+## Key figures
+
+- Purpose: Charging crewed and autonomous lunar rovers
+- Output: 120 V DC
+- Power drawn from the grid: About 5 to 7 kW per station
+- Charging time: Within 12 hours
+- Rover battery: Roughly 35 to 53 kWh
+- Station size: 750 mm wide, 420 mm deep, 1650 mm tall
+- Estimated mass: About 40 kg
+- Cooling: 51 cm by 51 cm titanium-water radiator
+- Planned location: Shackleton Crater, lunar south pole
+- Status: Design and CAD model
+
+## Questions and answers
+
+### What is SCIRV?
+
+SCIRV stands for Standardised Charging Interface for Roving Vehicles. It is a design for a lunar rover charging station, plus a charging handle and matching inlet that any rover maker can adopt. The idea is similar to electric car charging networks on Earth.
+
+### How would a rover be charged on the Moon?
+
+An astronaut on a spacewalk takes the charging handle from the station and plugs it into the inlet on the rover. The station changes the lunar base’s AC grid power into 120 V DC, the standard used by NASA and the International Space Station.
+
+### Which rovers is it for?
+
+SCIRV is designed for crewed rovers, from unpressurised crew transporters to long-range pressurised mobile laboratories, and for autonomous rovers. The calculations use a rover of about 0.95 tonnes, in the class of the Artemis Lunar Terrain Vehicles (LTVs).
+
+### How long would charging take?
+
+SCIRV is designed to recharge a rover within 12 hours, drawing about 5 to 7 kW per station from the grid. That covers a battery of roughly 35 to 53 kWh, enough for a 20 km, 8 hour day of driving.
+
+### Where would the stations go?
+
+The planned location is Shackleton Crater near the lunar south pole, close to NASA’s planned Artemis base. The equipment is designed for the extreme cold of permanently shadowed regions and for heat on the sunlit rim.
+
+### Where does the power come from?
+
+Stations connect to the power grid of a lunar base. That power can come from Regenerative Fuel Cells, Fission Surface Power reactors or vertical solar arrays such as NASA’s VSAT.
+
+### Why does the Moon need a charging standard?
+
+With a shared standard, companies do not each have to launch their own chargers, radiators and oversized batteries. That matters because delivering cargo to the Moon is very expensive.
+
+### When could it be ready?
+
+There are three phases. First come engineering test units and certification with commercial lunar test beds. In the early 2030s, the first stations would be delivered alongside power systems on heavy landers. Once the base is running, it would grow into a commercial charging network.
+
+### Has SCIRV been built?
+
+Not yet. SCIRV is currently a design with a CAD model of the connector. Nothing has flown.
+
+### Who is behind it?
+
+Vespera Dynamics is a team of five Australian students in the Conrad Challenge. They all attended Space Camp together at the U.S. Space and Rocket Center.

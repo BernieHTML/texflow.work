@@ -294,6 +294,22 @@ html:not(.js) .journey { display: none; }
 .supporter ol { margin: .25rem 0 .75rem; padding-left: 1.25rem; }
 @media (min-width: 760px) { .supporter { grid-template-columns: 400px minmax(0, 1fr); } }
 
+/* SCIRV facts page */
+.text-link { color: var(--text); text-decoration-color: var(--charge); text-underline-offset: .25em; }
+.text-link:hover { color: var(--charge); }
+.facts-page a.button { display: grid; place-items: center; text-decoration: none; }
+.facts { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); max-width: calc(48rem + 2 * var(--gutter)); margin-inline: auto; padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) 5rem; }
+.facts-intro { display: grid; gap: 1.5rem; }
+.facts h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
+.facts h2 { margin-bottom: 1.5rem; font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+.facts h3 { margin: 2rem 0 .5rem; }
+.facts section p { color: #cdd8d0; }
+.facts img { width: 100%; border-radius: 6px; }
+.facts table { width: 100%; border-collapse: collapse; }
+.facts th, .facts td { padding: .8rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.facts th { width: 42%; padding-right: 1rem; color: var(--soft); font-weight: 500; }
+.facts section .facts-note { margin-top: 1rem; color: var(--soft); font-size: .95rem; }
+
 .site-footer {
   display: flex;
   flex-wrap: wrap;

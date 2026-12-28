@@ -1,0 +1,13 @@
+# TexFlow
+
+> texflow.work hosts static web projects: space and engineering proposals, lunar maps, science lessons and small browser tools.
+
+## Vespera Dynamics
+
+- [Vespera Dynamics](https://texflow.work/vesperadynamics/): five Australian students designing SCIRV, a standard charging interface for lunar rovers
+- [What is SCIRV?](https://texflow.work/vesperadynamics/scirv/): how it works, key figures, and questions and answers
+- [Vespera Dynamics facts as plain text](https://texflow.work/vesperadynamics/llms.txt)
+
+## Everything else
+
+- [Index of everything on the site](https://texflow.work/products/)
