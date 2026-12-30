@@ -1,17 +1,13 @@
-// Loads the Shapr3D export and pulls out the inlet and the handle, each with a
-// finished material. The CAD shapes are not altered. The CAD's block rover is
-// left out: js/rover.js draws the rover instead.
+// Loads the two halves of the connector, taken from the team's Shapr3D export by
+// _src/connector-model/extract.py, and gives them finished materials. The CAD
+// shapes are not altered. Each half's origin is its open mouth: the handle points
+// along +x and the inlet opens toward -x.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { box, standard } from './kit.js';
+import { box, cylinder, turned, standard } from './kit.js';
 
-export const MODEL_URL = 'assets/models/scirv-connector.glb';
-
-// Where the open mouth of each connector half sits in the CAD file (metres).
-// Both halves already face each other along x.
-const HANDLE_MOUTH = new THREE.Vector3(-0.0042, -0.045, -0.3678);
-const INLET_MOUTH = new THREE.Vector3(0.3696, -0.045, -0.4598);
-export const INSERTION = 0.075; // the nose slides into the inlet up to its flange
+const MODEL_URL = new URL('../assets/models/scirv-connector-striped.glb', import.meta.url).href;
+export const INSERTION = 0.075; // the nose slides in until it meets the inlet's keys
 
 // The framing the scroll scene ends on and the interactive viewer starts from.
 // Positions are relative to the inlet's mouth, so the two pictures line up.
@@ -22,65 +18,45 @@ export function connectorView(aspect) {
   return { target, position, distance, fov: 32 };
 }
 
-// Index = mesh index in the export, so CAD colours map to finished materials.
-function materials() {
-  const shell = standard(0x4a9856, 0.45, 0.1);
-  const key = standard(0xd8362a, 0.45, 0.1);
-  return {
-    0: shell, 2: shell, 6: shell,       // handle body and connector shells
-    1: standard(0x1c1f1d, 0.6, 0.3),    // inside the sockets
-    3: key, 4: key, 11: key, 12: key,
-    5: standard(0x1d4fd0, 0.5, 0.1),    // insulating liner
-    7: standard(0x66c956, 0.5, 0.05),   // grip
-    8: standard(0xd0703a, 0.28, 0.95),  // handle pins
-    10: standard(0xe2b53c, 0.28, 0.95), // inlet sockets
-  };
-}
+// The CAD colours, by material name in the model file.
+const materials = () => ({
+  steel: standard(0xd2d5d5, 0.3, 0.85),
+  lining: standard(0xb4b8b8, 0.4, 0.7),
+  body: standard(0x74787a, 0.5, 0.25),
+  collar: standard(0x9a9448, 0.55, 0.15),
+  yellow: standard(0xf5c518, 0.5),
+  black: standard(0x15171a, 0.55),
+  white: standard(0xe8eae8, 0.5),
+  key: standard(0xd8362a, 0.45, 0.1),
+  pin: standard(0xe07a34, 0.28, 0.9),
+  socket: standard(0xe2b53c, 0.28, 0.95),
+});
 
-// The file also holds a block rover (mesh 9 and its wheels) and loose pins.
-function partOf(id, x, y, z) {
-  if (id === 9) return null;
-  if (x > -0.34 && x < 0 && z < -0.2) return 'handle';
-  const fromAxis = Math.hypot(y - INLET_MOUTH.y, z - INLET_MOUTH.z);
-  return x > 0.36 && x < 0.506 && fromAxis < 0.09 ? 'inlet' : null;
+// Shortens the handle's two loose cords to a sleeve, where a scene's own cable
+// takes over. The cable starts at CORD_END.
+export const CORD_END = new THREE.Vector3(-0.44, 0.0123, -0.0033);
+export function sleeveCords(handle) {
+  for (const mesh of handle.children) {
+    const { position } = mesh.geometry.attributes;
+    for (let i = 0; i < position.count; i += 1) if (position.getX(i) < CORD_END.x) position.setX(i, CORD_END.x);
+  }
+  handle.add(turned(cylinder(0.025, 0.045, standard(0x1c1f1d, 0.6, 0.3), CORD_END.x + 0.012, CORD_END.y, CORD_END.z), 0, 0, Math.PI / 2));
 }
 
 export async function loadModel() {
   const gltf = await new GLTFLoader().loadAsync(MODEL_URL);
-  const mats = materials();
-  const parts = { inlet: new THREE.Group(), handle: new THREE.Group() };
-  const meshes = [];
-  gltf.scene.traverse((node) => { if (node.isMesh) meshes.push(node); });
-
-  for (const mesh of meshes) {
-    const id = gltf.parser.associations.get(mesh).meshes;
-    const pos = mesh.geometry.attributes.position;
-    const index = mesh.geometry.index;
-    const buckets = { inlet: [], handle: [] };
-    for (let i = 0; i < index.count; i += 3) {
-      const tri = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
-      const x = tri.reduce((sum, v) => sum + pos.getX(v), 0) / 3;
-      const y = tri.reduce((sum, v) => sum + pos.getY(v), 0) / 3;
-      const z = tri.reduce((sum, v) => sum + pos.getZ(v), 0) / 3;
-      const part = partOf(id, x, y, z);
-      if (part) buckets[part].push(...tri);
-    }
-    for (const [name, tris] of Object.entries(buckets)) {
-      if (!tris.length) continue;
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', pos);
-      geometry.setAttribute('normal', mesh.geometry.attributes.normal);
-      geometry.setIndex(tris);
-      const out = new THREE.Mesh(geometry.toNonIndexed(), mats[id]);
-      out.castShadow = out.receiveShadow = true;
-      parts[name].add(out);
+  const finish = materials();
+  const parts = {};
+  for (const name of ['handle', 'inlet']) {
+    parts[name] = new THREE.Group();
+    const meshes = [];
+    gltf.scene.getObjectByName(name).traverse((node) => { if (node.isMesh) meshes.push(node); });
+    for (const mesh of meshes) {
+      mesh.material = finish[mesh.material.name];
+      mesh.castShadow = mesh.receiveShadow = true;
+      parts[name].add(mesh);
     }
   }
-
-  // Put each connector half's origin at its mouth. The handle points along +x.
-  const recentre = (group, origin) => group.children.forEach((m) => m.geometry.translate(-origin.x, -origin.y, -origin.z));
-  recentre(parts.handle, HANDLE_MOUTH);
-  recentre(parts.inlet, INLET_MOUTH);
 
   // Mounting plate behind the inlet, shown in the scene and in the viewer.
   const plate = box(0.012, 0.24, 0.24, standard(0xc3c9c4, 0.55, 0.35));

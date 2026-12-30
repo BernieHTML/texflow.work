@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { V, paint } from './kit.js';
-import { loadModel, connectorView, INSERTION } from './model.js';
+import { loadModel, sleeveCords, connectorView, INSERTION, CORD_END } from './model.js';
 import { createTerrain, createTracks, height } from './terrain.js';
 import { createBase, layCable, NODE } from './base.js';
 import { createUnit, REEL, GRID_PORT } from './unit.js';
@@ -29,13 +29,6 @@ const CAMERA = [
   [1, V(-0.6, 1.95, 7.2), V(-0.35, 1.45, -0.6)],
 ];
 
-// The light logo mark with dark ink, for the off-white unit.
-async function darkLogo() {
-  const svg = await (await fetch('assets/logo-mark-light.svg')).text();
-  const dark = svg.replace('fill="#edf2ed"', 'fill="#161a18"');
-  return new THREE.TextureLoader().loadAsync(`data:image/svg+xml,${encodeURIComponent(dark)}`);
-}
-
 export async function createJourney(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, ...graphics });
   requireGraphicsChip(renderer);
@@ -45,12 +38,10 @@ export async function createJourney(canvas) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
 
-  const [parts, logo] = await Promise.all([
+  const [parts] = await Promise.all([
     loadModel(),
-    darkLogo(),
     document.fonts.load('600 44px Montserrat').catch(() => {}),
   ]);
-  logo.colorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
@@ -63,7 +54,7 @@ export async function createJourney(canvas) {
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(light ? 1536 : 2560);
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 8, bottom: -8, near: 0.5, far: 45 });
-  sun.shadow.normalBias = 0.012;
+  sun.shadow.normalBias = 0.03;
   sun.shadow.bias = -0.0002;
 
   let dirty = true; // something changed that needs a redraw
@@ -89,7 +80,7 @@ export async function createJourney(canvas) {
   scene.add(rover);
 
   await pause();
-  const { unit, setCharging: chargeUnit } = createUnit(logo);
+  const { unit, setCharging: chargeUnit } = createUnit();
   unit.position.set(-2.55, 0, -0.75);
   unit.rotation.y = 0.32;
   unit.updateMatrixWorld();
@@ -97,7 +88,7 @@ export async function createJourney(canvas) {
   const fromUnit = (point) => unit.localToWorld(point.clone());
 
   // Grid cable lying on the surface from the power node to the unit.
-  const port = fromUnit(GRID_PORT).setY(GRID_PORT.y - 0.05);
+  const port = fromUnit(GRID_PORT);
   const grid = [port, port.clone().add(V(-0.16, -0.05, 0.05)), port.clone().add(V(-0.45, 0, 0.1)).setY(0.04)];
   for (const [x, z] of [[-4.6, -0.2], [-5.9, -1.2], [-5.6, -3.2], [-6.9, -4.6], [-7.1, -5.6]]) grid.push(V(x, height(x, z) + 0.04, z));
   grid.push(V(NODE.x + 0.35, 0.65, NODE.z + 0.9));
@@ -118,6 +109,7 @@ export async function createJourney(canvas) {
   }
 
   const { handle } = parts;
+  sleeveCords(handle);
   scene.add(handle);
   const cable = new THREE.Mesh(new THREE.BufferGeometry(), paint.cable);
   cable.castShadow = cable.receiveShadow = true;
@@ -135,9 +127,9 @@ export async function createJourney(canvas) {
     handle.updateMatrixWorld();
     const hold = (x) => astronaut.group.worldToLocal(handle.localToWorld(V(x, 0, 0)));
     astronaut.group.updateMatrixWorld();
-    astronaut.pose(hold(-0.29), hold(-0.195));
+    astronaut.pose(hold(-0.355), hold(-0.195)); // the near hand sits below the stripes
 
-    const tail = handle.localToWorld(V(-0.322, 0.005, 0));
+    const tail = handle.localToWorld(CORD_END.clone());
     cableCurve = new THREE.CatmullRomCurve3([
       reel, reel.clone().add(V(0.14, -0.2, 0.14)), V(-1.95, 0.1, 0.32), V(-1.45, 0.03, 0.62), V(-0.95, 0.03, 0.5),
       V(-0.62, 0.3, 0.3), tail.clone().add(V(-0.05, -0.14, 0.05)), tail,

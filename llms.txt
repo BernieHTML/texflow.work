@@ -7,6 +7,7 @@
 - [Vespera Dynamics](https://texflow.work/vesperadynamics/): five Australian students designing SCIRV, a standard charging interface for lunar rovers
 - [What is SCIRV?](https://texflow.work/vesperadynamics/scirv/): how it works, key figures, and questions and answers
 - [SCIRV Technical Document](https://texflow.work/vesperadynamics/technical-doc/): the full report, with calculations, prototype designs, business model, costs and references
+- [SCIRV Connector 3D Model](https://texflow.work/vesperadynamics/SCIRV-connector-model/): interactive 3D model of the charging handle and rover inlet
 - [Vespera Dynamics facts as plain text](https://texflow.work/vesperadynamics/llms.txt)
 
 ## Everything else

@@ -127,7 +127,7 @@ html:not(.js) .journey { display: none; }
   padding-bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
   pointer-events: none;
 }
-.viewer-bar button { pointer-events: auto; }
+.viewer-bar .button { pointer-events: auto; }
 .viewer-bar p { margin-left: auto; color: var(--soft); font-size: .95rem; }
 .viewer:not(.is-ready) .viewer-bar { visibility: hidden; }
 .no-3d .viewer:not(.is-ready) canvas { background: url(assets/renders/scirv-docked.webp) center / cover; }

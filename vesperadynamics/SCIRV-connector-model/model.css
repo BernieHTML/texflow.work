@@ -1,0 +1,18 @@
+/* The model fills the window; the controls float over it. */
+html:has(.model-page) { overflow: hidden; }
+.model-page { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+.model-page main { position: fixed; inset: 0; display: block; margin: 0; padding: 0; max-width: none; background: radial-gradient(circle at 50% 45%, #1b2420, var(--space) 70%); }
+.model-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -4px; }
+.model-page canvas:active { cursor: grabbing; }
+.model-still { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12vmin; box-sizing: border-box; object-fit: contain; }
+.model-still[hidden], .model-bar [hidden] { display: none; }
+.model-top, .model-bar { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: .75rem; pointer-events: none; transition: opacity .3s; }
+.model-top { top: 0; padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 1rem max(1.25rem, env(safe-area-inset-left)); }
+.model-top h1 { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
+.model-bar { bottom: 0; flex-wrap: wrap; justify-content: center; padding: 1rem 1.25rem max(1.5rem, env(safe-area-inset-bottom)); }
+.model-top > a, .model-bar > * { pointer-events: auto; }
+/* In full screen everything but the model fades out until the pointer moves. */
+.is-idle { cursor: none; }
+.is-idle canvas { cursor: none; }
+.is-idle :is(.model-top, .model-bar):not(:focus-within) { opacity: 0; }
+.is-idle :is(.model-top, .model-bar):not(:focus-within) > * { pointer-events: none; }
