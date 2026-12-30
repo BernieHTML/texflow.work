@@ -1,6 +1,7 @@
 // The lunar surface: seeded, so it is the same on every visit. Units are metres.
 import * as THREE from 'three';
 import { V } from './kit.js';
+import { light, pause } from './device.js';
 
 let seed = 7;
 export const random = () => {
@@ -29,14 +30,16 @@ const LEVEL = [[-15, -26, 9], [17, -30, 11], [-7.5, -7, 2.5], [4, -44, 5], [24, 
 export function height(x, z) {
   let y = noise(x * 0.06, z * 0.06) * 2.6 + noise(x * 0.24, z * 0.24) * 0.6 + noise(x * 1.1, z * 1.1) * 0.08;
   for (const c of craters) {
-    const d = Math.hypot(x - c.x, z - c.z) / c.r;
+    const dx = x - c.x, dz = z - c.z, reach = c.r * 1.7;
+    if (dx > reach || dx < -reach || dz > reach || dz < -reach) continue; // most craters are nowhere near
+    const d = Math.hypot(dx, dz) / c.r;
     if (d < 1) y += (d * d - 1) * c.r * 0.2 + c.r * 0.06;
     else if (d < 1.7) y += c.r * 0.06 * (1 - (d - 1) / 0.7);
   }
   for (const [lx, lz, r] of LEVEL) y *= step(Math.hypot(x - lx, z - lz), r * 0.7, r * 1.6);
   // Hills on the horizon, higher to the left.
   const far = Math.hypot(x, z);
-  y += step(far, 60, 135) * (5 + noise(x * 0.022 + 3, z * 0.022) * 22 + step(-x, 10, 90) * 11);
+  if (far > 60) y += step(far, 60, 135) * (5 + noise(x * 0.022 + 3, z * 0.022) * 22 + step(-x, 10, 90) * 11);
   // Level ground around the unit and along the rover's path.
   return y * step(Math.hypot(Math.max(0, x - 15, -4 - x), z), 2.2, 8);
 }
@@ -61,24 +64,27 @@ function grainTexture() {
   return texture;
 }
 
-export function createTerrain() {
+export async function createTerrain() {
   const SIZE = 320, HALF = SIZE / 2, CELLS = 300;
   const geometry = new THREE.PlaneGeometry(SIZE, SIZE, CELLS, CELLS).rotateX(-Math.PI / 2);
   const pos = geometry.attributes.position;
   // Pull vertices toward the middle so detail is densest near the unit.
   const pull = (v) => Math.sign(v) * (Math.abs(v) / HALF) ** 2 * HALF;
   for (let i = 0; i < pos.count; i += 1) {
+    if (i % 15000 === 14999) await pause();
     const x = pull(pos.getX(i)), z = pull(pos.getZ(i));
     pos.setXYZ(i, x, height(x, z), z);
     geometry.attributes.uv.setXY(i, x / 3.2, z / 3.2);
   }
   geometry.computeVertexNormals();
+  await pause();
   const grain = grainTexture();
+  await pause();
   const ground = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x77777a, roughness: 1, map: grain, bumpMap: grain, bumpScale: 2.2 }));
   ground.receiveShadow = true;
 
   // Lumpy boulder: nudge every vertex by a value that depends on its position.
-  const boulder = new THREE.IcosahedronGeometry(1, 2);
+  const boulder = new THREE.IcosahedronGeometry(1, light ? 1 : 2);
   const bp = boulder.attributes.position;
   for (let i = 0; i < bp.count; i += 1) {
     const v = V(0, 0, 0).fromBufferAttribute(bp, i);
@@ -86,9 +92,10 @@ export function createTerrain() {
     bp.setXYZ(i, v.x, v.y, v.z);
   }
   boulder.computeVertexNormals();
-  const rocks = new THREE.InstancedMesh(boulder, new THREE.MeshStandardMaterial({ color: 0x66666a, roughness: 1 }), 700);
+  // Rocks beyond the sun's shadow area are drawn separately, without shadows.
+  const ROCKS = 700, near = [], far = [];
   const dummy = new THREE.Object3D();
-  for (let i = 0; i < rocks.count; i += 1) {
+  for (let i = 0; i < ROCKS; i += 1) {
     const angle = random() * Math.PI * 2, distance = 2 + random() ** 1.7 * 60;
     const x = Math.cos(angle) * distance, z = Math.sin(angle) * distance;
     const busy = (Math.abs(z) < 2 && x > -4.5 && x < 16) || LEVEL.some(([lx, lz, r]) => Math.hypot(x - lx, z - lz) < r);
@@ -98,11 +105,18 @@ export function createTerrain() {
     dummy.rotation.set(random() * 6, random() * 6, random() * 6);
     dummy.scale.set(s, s * 0.7, s * 1.1);
     dummy.updateMatrix();
-    rocks.setMatrixAt(i, dummy.matrix);
+    (distance < 28 ? near : far).push(dummy.matrix.clone());
   }
-  rocks.castShadow = rocks.receiveShadow = true;
+  const stone = new THREE.MeshStandardMaterial({ color: 0x66666a, roughness: 1 });
   const group = new THREE.Group();
-  group.add(ground, rocks);
+  group.add(ground);
+  for (const places of [near, far]) {
+    const rocks = new THREE.InstancedMesh(boulder, stone, places.length);
+    places.forEach((matrix, i) => rocks.setMatrixAt(i, matrix));
+    rocks.castShadow = places === near;
+    rocks.receiveShadow = true;
+    group.add(rocks);
+  }
   return group;
 }
 

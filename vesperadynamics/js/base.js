@@ -122,7 +122,7 @@ function earth(onReady) {
     map.colorSpace = THREE.SRGBColorSpace;
     Object.assign(material, { map, needsUpdate: true });
     material.color.set(0xffffff);
-    onReady();
+    onReady(map);
   }, undefined, () => {});
   return globe;
 }

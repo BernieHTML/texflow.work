@@ -23,7 +23,7 @@ const ANSWERS = [
   [['what is scirv', 'scirv stand', 'what does scirv', 'what is vespera', 'what do you do', 'explain', 'goal', 'why'],
     'SCIRV is the Standardised Charging Interface for Roving Vehicles: a charging station for lunar rovers, plus a handle and inlet any rover maker can adopt. The idea is similar to electric car charging networks on Earth.'],
   [['cost', 'price', 'how much', 'expensive', 'funding', 'invest'],
-    'The team hasn\u2019t published prices yet. The main saving is that companies can share stations instead of each launching their own chargers, radiators and oversized batteries.'],
+    'The estimated costs are in the technical document, which you can open from this page. The main saving is that companies can share stations instead of each launching their own chargers, radiators and oversized batteries.'],
 ];
 
 export function preparedAnswer(question) {

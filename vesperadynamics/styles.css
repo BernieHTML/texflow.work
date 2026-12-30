@@ -56,6 +56,7 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.3; }
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s;
 }
+a.button { display: grid; place-items: center; text-decoration: none; }
 .button:hover { background: var(--charge); border-color: var(--charge); }
 .button-quiet { background: transparent; border-color: var(--soft); color: var(--text); }
 .button-quiet:hover { color: var(--space); }
@@ -182,6 +183,9 @@ html:not(.js) .journey { display: none; }
 .pitch ul { display: grid; gap: .75rem; }
 .pitch li { padding-left: 1.4rem; background: linear-gradient(var(--charge), var(--charge)) 0 .8em / .7rem 2px no-repeat; }
 
+.document { gap: 1.5rem; justify-items: start; padding-bottom: 0; }
+.document p { max-width: 40rem; color: #cdd8d0; font-size: 1.15rem; }
+
 .team-intro { display: grid; gap: .9rem; }
 .team-intro p { color: var(--soft); font-size: 1.15rem; }
 .team li {
@@ -266,7 +270,6 @@ html:not(.js) .journey { display: none; }
 
 /* Supporter card page */
 .supporter-page .brand { margin-right: auto; }
-.supporter-page a.button { display: grid; place-items: center; text-decoration: none; }
 .supporter {
   display: grid;
   gap: clamp(2rem, 6vw, 5rem);
@@ -297,7 +300,6 @@ html:not(.js) .journey { display: none; }
 /* SCIRV facts page */
 .text-link { color: var(--text); text-decoration-color: var(--charge); text-underline-offset: .25em; }
 .text-link:hover { color: var(--charge); }
-.facts-page a.button { display: grid; place-items: center; text-decoration: none; }
 /* The Moon base picture stays still behind the page; the text sits on a see-through black panel. */
 .facts-page { background: none; }
 .facts-page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url('assets/renders/scirv-docked.webp') center / cover; }

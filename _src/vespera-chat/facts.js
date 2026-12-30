@@ -1,7 +1,7 @@
 // Everything the question box is allowed to know, taken from the team's technical
 // document. This folder is public, so put nothing here that you would not put on
-// the website. Left out on purpose: prices, and the connector details the team
-// plans to patent.
+// the website. Left out on purpose: prices and detailed
+// connector figures, which people should read in the technical document itself.
 export const FACTS = `
 TEAM
 Vespera Dynamics is a student team in the Conrad Challenge: Bernie Dyke, Emma Giasoumi, Wilson Steinbach, Angus Mann and Kyra Loft-Morrow. All five are Australian students who attended Space Camp together at the U.S. Space and Rocket Center.
@@ -26,6 +26,9 @@ HOW COMPANIES WOULD USE IT
 Vespera Dynamics plans to offer charging as a service to governments and companies. Mining operators and space agencies would pay for the energy they use. Rover companies could pay a monthly fee for access to the stations. Companies could also buy their own stations, and rover makers could license the plug standard.
 Sharing stations means companies do not each have to launch their own chargers, radiators and oversized batteries, which matters because delivering cargo to the Moon is very expensive.
 Mobile units could also rescue stranded rovers.
+
+COSTS AND DETAILED FIGURES
+Estimated costs, calculations and detailed connector specifications are in the team's technical document, which anyone can read at texflow.work/vesperadynamics/technical-doc/
 
 TIMELINE
 Phase 1: engineering test units, and certification with commercial lunar test beds.

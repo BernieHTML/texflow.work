@@ -8,6 +8,7 @@ SCIRV is a design with a CAD model of the connector. It has not been built or fl
 
 - [Vespera Dynamics](https://texflow.work/vesperadynamics/): the project, the team, a 3D model of the connector and contact details
 - [What is SCIRV?](https://texflow.work/vesperadynamics/scirv/): how it works, key figures, and questions and answers
+- [SCIRV Technical Document](https://texflow.work/vesperadynamics/technical-doc/): the full report, with calculations, prototype designs, business model, costs and references
 
 ## Key figures
 

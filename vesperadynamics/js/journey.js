@@ -14,6 +14,7 @@ import { createBase, layCable, NODE } from './base.js';
 import { createUnit, REEL, GRID_PORT } from './unit.js';
 import { createAstronaut } from './astronaut.js';
 import { createRover } from './rover.js';
+import { light, pause, graphics, requireGraphicsChip } from './device.js';
 
 const step = THREE.MathUtils.smoothstep, mix = THREE.MathUtils.lerp;
 const DOCK_Y = 1.0; // height of the rover's inlet
@@ -36,7 +37,8 @@ async function darkLogo() {
 }
 
 export async function createJourney(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, ...graphics });
+  requireGraphicsChip(renderer);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -59,13 +61,20 @@ export async function createJourney(canvas) {
   const sun = new THREE.DirectionalLight(0xfffaf2, 4.4);
   sun.position.set(-15, 7.2, 9.5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2560, 2560);
+  sun.shadow.mapSize.setScalar(light ? 1536 : 2560);
   Object.assign(sun.shadow.camera, { left: -11, right: 11, top: 8, bottom: -8, near: 0.5, far: 45 });
   sun.shadow.normalBias = 0.012;
   sun.shadow.bias = -0.0002;
 
   let dirty = true; // something changed that needs a redraw
-  scene.add(sun, createTerrain(), createBase(() => { dirty = true; }));
+  scene.add(sun, await createTerrain());
+  await pause();
+  scene.add(createBase(async (globe) => {
+    renderer.initTexture(globe);
+    await renderer.compileAsync(scene, camera);
+    dirty = true;
+  }));
+  await pause();
   scene.add(createTracks([
     [[2.6, 0], [8, 0], [14, -0.5], [20, -4], [24, -12]],
     [[14, -0.5], [10, -14], [5, -28], [4, -44], [10, -70]],
@@ -73,11 +82,13 @@ export async function createJourney(canvas) {
     [[-24, -14], [-12, -18], [4, -20], [22, -19], [40, -26]],
   ]));
 
+  await pause();
   const { rover, roll, setCharging: chargeRover } = createRover();
   parts.inlet.position.set(0, DOCK_Y, 0);
   rover.add(parts.inlet);
   scene.add(rover);
 
+  await pause();
   const { unit, setCharging: chargeUnit } = createUnit(logo);
   unit.position.set(-2.55, 0, -0.75);
   unit.rotation.y = 0.32;
@@ -92,15 +103,18 @@ export async function createJourney(canvas) {
   grid.push(V(NODE.x + 0.35, 0.65, NODE.z + 0.9));
   scene.add(layCable(grid, 0.026));
 
+  await pause();
   const astronaut = createAstronaut();
   astronaut.group.position.set(DOCKED.x - 0.76, 0, 0.02);
   scene.add(astronaut.group);
+  await pause();
+  const other = createAstronaut();
+  other.pose(V(0.1, 0.92, 0.4), V(0.16, 0.94, -0.38));
   for (const [x, z, turn] of [[-9.6, -4.9, -0.7], [21.5, -12.5, 0.9], [8, -40, 2]]) {
-    const other = createAstronaut();
-    other.pose(V(0.1, 0.92, 0.4), V(0.16, 0.94, -0.38));
-    other.group.position.set(x, height(x, z), z);
-    other.group.rotation.y = turn;
-    scene.add(other.group);
+    const copy = other.group.clone();
+    copy.position.set(x, height(x, z), z);
+    copy.rotation.y = turn;
+    scene.add(copy);
   }
 
   const { handle } = parts;
@@ -111,7 +125,8 @@ export async function createJourney(canvas) {
   scene.add(cable, ...pulses);
   const reel = fromUnit(REEL);
 
-  let cableCurve, lastPose, progress = 0, zoom = 0;
+  let cableCurve, lastPose, progress, zoom;
+  let sharpness = 1, shadowDue = false, frames = 0, drawn = 0;
 
   function poseHandle(p) {
     const lift = step(p, 0.44, 0.58), insert = step(p, 0.6, 0.72);
@@ -162,6 +177,7 @@ export async function createJourney(canvas) {
 
   return {
     setProgress(p, z = 0) {
+      if (p === progress && z === zoom) return;
       // Nothing in the scene moves outside this range, only the camera.
       const pose = THREE.MathUtils.clamp(p, 0.06, 0.72);
       if (pose !== lastPose) {
@@ -170,7 +186,7 @@ export async function createJourney(canvas) {
         rover.position.x = travel;
         roll(travel);
         poseHandle(p);
-        renderer.shadowMap.needsUpdate = true;
+        shadowDue = true;
       }
       progress = p;
       zoom = z;
@@ -180,13 +196,29 @@ export async function createJourney(canvas) {
     resize() {
       const { clientWidth: w, clientHeight: h } = canvas;
       if (!w || !h) return;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5) * sharpness);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       poseCamera();
       dirty = true;
     },
+    // Below 1 on devices that can't keep up: fewer pixels, shadows less often.
+    setSharpness(value) { sharpness = value; this.resize(); },
+    // Compile and upload everything while hidden, so the first scroll is smooth.
+    async warmUp() {
+      this.setProgress(0.5);
+      await renderer.compileAsync(scene, camera);
+      const culled = [];
+      scene.traverse((node) => { if (node.frustumCulled) { culled.push(node); node.frustumCulled = false; } });
+      this.render(0);
+      culled.forEach((node) => { node.frustumCulled = true; });
+    },
     render(time) {
+      frames += 1;
+      if (shadowDue && (sharpness === 1 || frames % 3 === 0)) {
+        renderer.shadowMap.needsUpdate = true;
+        shadowDue = false;
+      }
       const charge = step(progress, 0.72, 0.8);
       const beat = 0.75 + Math.sin(time / 420) * 0.25;
       chargeRover(charge * beat);
@@ -196,8 +228,10 @@ export async function createJourney(canvas) {
         pulse.position.copy(cableCurve.getPointAt((time / 3200 + i / pulses.length) % 1));
       });
       renderer.render(scene, camera);
-      dirty = false;
+      dirty = shadowDue;
+      drawn = time;
     },
-    get needsDraw() { return dirty || progress > 0.7; },
+    // Once charging, only the lights move: 30 frames a second is plenty on a phone.
+    needsDraw(time) { return dirty || (progress > 0.7 && time - drawn > (light ? 30 : 0)); },
   };
 }
