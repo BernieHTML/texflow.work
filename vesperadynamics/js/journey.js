@@ -11,7 +11,7 @@ import { V, paint } from './kit.js';
 import { loadModel, sleeveCords, connectorView, INSERTION, CORD_END } from './model.js';
 import { createTerrain, createTracks, height } from './terrain.js';
 import { createBase, layCable, NODE } from './base.js';
-import { createUnit, REEL, GRID_PORT } from './unit.js';
+import { createUnit, loadLogo, REEL, GRID_PORT } from './unit.js';
 import { createAstronaut } from './astronaut.js';
 import { createRover } from './rover.js';
 import { light, pause, graphics, requireGraphicsChip } from './device.js';
@@ -38,8 +38,9 @@ export async function createJourney(canvas) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
 
-  const [parts] = await Promise.all([
+  const [parts, logo] = await Promise.all([
     loadModel(),
+    loadLogo(),
     document.fonts.load('600 44px Montserrat').catch(() => {}),
   ]);
 
@@ -80,7 +81,7 @@ export async function createJourney(canvas) {
   scene.add(rover);
 
   await pause();
-  const { unit, setCharging: chargeUnit } = createUnit();
+  const { unit, setCharging: chargeUnit } = createUnit(logo);
   unit.position.set(-2.55, 0, -0.75);
   unit.rotation.y = 0.32;
   unit.updateMatrixWorld();

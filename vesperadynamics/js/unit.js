@@ -120,9 +120,18 @@ function radiator() {
   return group;
 }
 
+// The logo mark with dark ink, for the off-white front.
+export async function loadLogo() {
+  const svg = await (await fetch(new URL('../assets/logo-mark-light.svg', import.meta.url))).text();
+  const dark = svg.replace('fill="#edf2ed"', 'fill="#161a18"');
+  const logo = await new THREE.TextureLoader().loadAsync(`data:image/svg+xml,${encodeURIComponent(dark)}`);
+  logo.colorSpace = THREE.SRGBColorSpace;
+  return logo;
+}
+
 // `stowed` is an optional charging handle to hang in its place on the front, with
 // its cord run to the reel. In the scroll scene the astronaut is holding it.
-export function createUnit(stowed) {
+export function createUnit(logo, stowed) {
   const { white, grey, dark, steel, cable } = paint;
   const body = new THREE.Group();
   body.add(box(0.75, TOP - BASE - 0.38, 0.42, white, 0, (TOP + BASE + 0.38) / 2, 0), skirt());
@@ -181,6 +190,10 @@ export function createUnit(stowed) {
       V(0.085, 0.588, FRONT + 0.056), V(REEL.x, REEL.y - 0.052, FRONT + 0.05),
     ], 0.012, cable, 40));
   }
+
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.264), new THREE.MeshStandardMaterial({ map: logo, transparent: true, roughness: 0.6 }));
+  badge.position.set(0, 1.43, FRONT + 0.002);
+  unit.add(badge);
 
   const lights = [1.035, 0.793].map((y, i) => {
     const material = standard(0x2a2d2b, 0.4, 0, { emissive: i ? 0x3fe07f : 0xff5a3c, emissiveIntensity: 0 });
